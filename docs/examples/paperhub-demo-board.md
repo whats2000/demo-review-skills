@@ -3,7 +3,7 @@
 Example `.claude/demo-board.md` for PaperHub (a paper-aware research chat
 client with a notes pane). Copy this shape into your own project.
 
-- **Board:** https://claude.ai/artifact/2A5BNdWaZEK4LtAJXDviXP  (title "PaperHub 筆記示範"; extend it for non-notes areas too)
+- **Board:** https://claude.ai/artifact/<board-id>  (title "PaperHub 筆記示範"; extend it for non-notes areas too)
 - **Spec to update when a port ships:** `docs/superpowers/specs/2026-05-17-paperhub-srs.md` (the matching bullet, in its own `docs(srs)` commit)
 
 ## Reference apps per area
@@ -19,7 +19,7 @@ client with a notes pane). Copy this shape into your own project.
 
 ## Live app
 - Frontend http://localhost:5173, backend :8000 — **REAL data: read-only browsing only** (no Delete / Remove / Save / Approve clicks, no migrations)
-- Workspace copy for checks that change data: frontend :4173, backend :8110, workspace `D:/paperhub-scratch-h5b1-t11`
+- Workspace copy for checks that change data: frontend :4173, backend :8110, workspace `<workspace-copy-dir>`
 - Migrations: dry run + real run on the copy; the live workspace (`backend/workspace`) only with the user's explicit approval and a backup first
 
 ## Gates
