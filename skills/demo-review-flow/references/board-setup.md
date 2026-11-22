@@ -1,0 +1,82 @@
+# Board setup
+
+Part of demo-review-flow: create a review board for a project, resume one in a new session, and keep the project config.
+
+## Create a board
+
+1. **Copy the template** into your scratchpad (or the folder the person names):
+   `${CLAUDE_PLUGIN_ROOT}/skills/demo-review-flow/assets/board-template.html` → `<scratch>/<project>-board.html`.
+   (Without `CLAUDE_PLUGIN_ROOT`, the file is in this skill's `assets/` folder.)
+2. **Edit only the two marked blocks** in the script:
+   - `BOARD` — `title` (2–4 words, also put it in the `<title>` on line 1), `intro`, `panelTitle` (what the demo panel stands for, e.g. "Notes pane (as shipped)"), `paneWidths` (the user's real pane widths from the config, e.g. `[580,715]`), `defaultFeature`.
+   - `STAGES` — where features ship (a release, sub-plan or milestone), in order. Mark the stage of features that were live before the board with `shipped:true`. Colours `--st-1` … `--st-6`.
+   - Replace the sample `feat()` with your first features (`add-feature.md`). Delete the sample CSS block with it.
+   Title, intro, stage labels and feature text are content: write them in the language the user reviews in. The page chrome localizes itself (en / zh-TW / zh-CN / ja from the browser, with a switcher); do not translate it by hand.
+3. **Load the `artifact-design` skill** (or run the Artifact `quickstart`) as the Artifact tool requires, then **publish** with the Artifact tool:
+   `file_path` = your copy, `icon: "kanban"`, a one-line `description`, and `capabilities: {"db": {}}`. Load the `artifact-capabilities` skill before passing `capabilities` if the tool asks for it.
+4. **Seed `features`** with one ArtifactData `batch` (creating docs needs no `if_version`):
+   ```json
+   {"action":"batch","url":"<board url>","writes":[
+     {"op":"set","collection":"features","doc_id":"table-style","data":{"status":"review","note":"","updatedAt":"2026-11-22T10:00:00Z"}},
+     {"op":"set","collection":"changes","doc_id":"table-style-v1","data":{"feature":"table-style","version":1,"summary":"First demo: style menu in the table toolbar","at":"2026-11-22T10:00:00Z"}}]}
+   ```
+   Features already live before the board need no doc (their `shipped:true` stage shows them as Shipped).
+5. **Write the project config** (below) with the board URL, and tell the user the link.
+
+## Resume a board in a new session
+
+The local copy is gone between sessions; the published page is the source.
+
+1. `Artifact` `action: "read"`, `url` = the board URL from the config. The result names the saved file holding the full page; edit **that** file.
+2. Read every line you did not write in this session before publishing — other sessions and the user may have changed it.
+3. Make your edits (add or revise `feat()` entries).
+4. Publish with `url` = the same board URL and the saved file as `file_path`. Omit `capabilities` and `icon` (a redeploy keeps them). A conflict hands you the newer version: merge onto it, never `force`.
+5. `ArtifactData` `list` `features` and `changes` to see the current state before writing anything.
+
+## Page contract (the template already follows it — keep it when editing)
+
+- No `<!doctype>`, `<html>`, `<head>` or `<body>`; the page starts with `<title>` (a 2–4 word name), then `<style>`, markup, `<script>`.
+- Colours are tokens on `:root`, redefined for dark under `@media (prefers-color-scheme: dark)` with `:root:not([data-theme="light"])`, and again under `:root[data-theme="dark"]`; `body` has an explicit background.
+- External scripts only from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm, unpkg.com, cdn.tailwindcss.com or code.jquery.com, with an exact version at least two weeks old; stylesheets only from Google Fonts; everything else inline.
+- Works at 400 px: 16 px side gutter, no horizontal page scroll.
+- `localStorage` only for per-viewer conveniences (theme, language, a collapsed section), always in try/catch. Review state lives in the `db` capability, never in browser storage.
+- ≤ 16 MB rendered.
+- `window.claude.use("db")` resolves to `null` for a viewer who cannot use it (not signed in, preview): the template then shows default statuses read-only with a notice. Keep that path working.
+
+## Check the page before publishing
+
+After structural edits (not needed for adding a `feat()`), run the page headless — `uv run --with playwright python <script>` from your scratchpad — at 1440 and 400 px, light and dark: no console errors, no horizontal scroll, the demo's clicks/keys work. To exercise the review buttons, inject a fake `window.claude.use` with `add_init_script` in the test; **never put a fake db into the published file**.
+
+## Project config: `.claude/demo-board.md`
+
+One file per project, checked in. Every session reads it first.
+
+```markdown
+# Demo board
+
+- **Board:** https://claude.ai/artifact/<id>  (title "<Board title>")
+- **Spec to update when a port ships:** docs/spec.md
+
+## Reference apps per area
+| Area | Look at first | Then |
+|---|---|---|
+| Notes / editor | Notion | Obsidian (where Notion has nothing) |
+| Find in page | Browsers, VS Code | |
+
+## Widths to check
+- Pane widths the user works at: 580 px, 715 px
+- Also: 400 px (phone), both light and dark
+
+## Live app
+- URL: http://localhost:5173 (API :8000) — **REAL data: read-only browsing only**
+- Workspace copy for checks that change data: app :4173, API :8110, data in /path/to/copy
+- How to start the copy: <command>
+
+## Gates
+- `npm test -- <area>`, `npm run typecheck`, `npm run lint`, `npm run build`
+
+## Notes
+- Board UI language: zh-TW (feature text written in zh-TW)
+```
+
+Keep it short: it is read at the start of every UI session.
