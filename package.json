@@ -1,0 +1,7 @@
+{
+  "name": "demo-review-skills",
+  "version": "0.1.0",
+  "description": "A demo-first design gate and a human-acceptance gate for UI changes: every look-or-operate change is approved as a working demo on a review board, ported only when approved, and closed only when the user accepts it in the real app. Built to pair with superpowers.",
+  "license": "MIT",
+  "type": "module"
+}

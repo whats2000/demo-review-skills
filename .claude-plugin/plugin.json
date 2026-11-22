@@ -1,0 +1,19 @@
+{
+  "name": "demo-review-skills",
+  "description": "A demo-first design gate and a human-acceptance gate for UI changes: every look-or-operate change is approved as a working demo on a review board, ported only when approved, and closed only when the user accepts it in the real app. Built to pair with superpowers.",
+  "version": "0.1.0",
+  "author": {
+    "name": "whats2000"
+  },
+  "homepage": "https://github.com/whats2000/demo-review-skills",
+  "repository": "https://github.com/whats2000/demo-review-skills",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "design-review",
+    "acceptance",
+    "superpowers",
+    "skills"
+  ]
+}
