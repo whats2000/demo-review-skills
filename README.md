@@ -36,20 +36,20 @@ A review board (a claude.ai Artifact page with a shared database) tracks each fe
 Open Claude Code by running `claude` in your terminal, then:
 
 ```bash
-/plugin marketplace add whats2000/nchc-marketplace
-/plugin install demo-review-skills@nchc-marketplace
+/plugin marketplace add whats2000/demo-review-skills
+/plugin install demo-review-skills@demo-review-skills
 ```
 
 ### Updating
 
 ```bash
-/plugin marketplace update nchc-marketplace
-/plugin update demo-review-skills@nchc-marketplace
+/plugin marketplace update demo-review-skills
+/plugin update demo-review-skills@demo-review-skills
 ```
 
 ### Local development
 
-Point a local marketplace at this checkout, install, and restart Claude Code (`/exit`, then `claude`) after editing skill files.
+Add this checkout as a marketplace (`/plugin marketplace add <path-to-checkout>`), install, and restart Claude Code (`/exit`, then `claude`) after editing skill files.
 
 The board needs a claude.ai account with Artifacts and the `db` runtime capability; reviewers open the board signed in to save their decisions (signed-out viewers see it read-only).
 

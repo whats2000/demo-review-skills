@@ -1,0 +1,12 @@
+{
+  "name": "demo-review-skills",
+  "owner": { "name": "whats2000" },
+  "metadata": { "description": "whats2000's demo-first UI review skills for Claude Code." },
+  "plugins": [
+    {
+      "name": "demo-review-skills",
+      "source": "./",
+      "description": "A demo-first design gate and a human-acceptance gate for UI changes, built to pair with superpowers."
+    }
+  ]
+}
