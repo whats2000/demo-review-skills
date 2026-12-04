@@ -16,7 +16,7 @@ Superpowers keeps owning everything mechanical; the board owns "is this what the
 ## Hand-offs, skill by skill
 
 ### superpowers:brainstorming
-- A UI question whose answer is a look, a placement or a motion becomes a **board item** (steps 1–4 of the flow), instead of — or after — a visual-companion mockup. Use the visual companion for quick throwaway comparisons during the conversation; anything that will be built goes to the board, because the board persists across sessions and records the decision.
+- A UI question whose answer is a look, a placement or a motion becomes a **board item** (steps 1–6 of the flow), instead of — or after — a visual-companion mockup. Use the visual companion for quick throwaway comparisons during the conversation; anything that will be built goes to the board, because the board persists across sessions and records the decision.
 - The user's Approve on the board **is** their approval of that part of the design. The design doc does not restate the UI; it links the board items (`<board url>#<id>`) and records their status at the time of writing.
 - Brainstorming's hard gate still holds: no product code for a UI item until it is `approved` on the board.
 

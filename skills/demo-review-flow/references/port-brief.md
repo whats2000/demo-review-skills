@@ -1,6 +1,6 @@
 # Port brief
 
-Part of demo-review-flow, steps 7–8: the brief for the agent that ports an approved demo into the product (or fixes a shipped item), and the evidence it must return.
+Part of demo-review-flow, steps 9–10: the brief for the agent that ports an approved demo into the product (or fixes a shipped item), and the evidence it must return.
 
 ## Before dispatching
 

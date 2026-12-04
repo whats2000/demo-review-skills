@@ -15,10 +15,15 @@ Add or revise a feature demo on this project's review board: `$ARGUMENTS`.
    `note` is the user's request: revise the demo to answer every point.
    Otherwise this is a new feature.
 5. Follow add-feature.md in order: reference apps first (record placement,
-   keys, motion), measure the real UI read-only at the config's widths, then
-   write the `feat()` entry and make it actually work (clicks, keys, motion
-   incl. exits, light + dark, the config widths and 400 px).
+   keys, motion), measure the real UI read-only at the config's widths, fit
+   it into what exists (today's path, existing carriers, each addition with
+   its reason), then write the `feat()` entry (proposal only; a `Decision:`
+   line first when user content is kept/replaced/dropped) and make it
+   actually work (clicks, keys, motion incl. exits, light + dark, the config
+   widths and 400 px). Then the user test (§4b): simulated users do the task
+   on screenshots without hints; redesign until it holds.
 6. Publish back to the same URL, then one pinned `batch`: the next
    `changes/<id>-v<N>` row and `features/<id>` → `review` with `note: ""`.
-7. Give the user the link with `#<id>` and what to look at, then stop. No
+7. Give the user the link with `#<id>`, what to look at and the user-test
+   results (counts and quotes), then stop. No
    product code for this item until it is `approved`.

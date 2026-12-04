@@ -19,13 +19,15 @@ Tests and code review prove the mechanism. They cannot tell you the menu is in t
 
 1. **Reference first.** For the area, look up the apps users already know (config lists them). Record where the control sits, each key, the motion incl. exits. Deviate only with a stated reason. A survey of simulated users picks between options; it never replaces the reference.
 2. **Measure the real UI.** Screenshot the shipped screens the change touches at the user's widths, read-only, and measure gutters, sizes, alignment. Design on that layout.
-3. **Build the demo** as a `feat()` entry that really works: clicks, keys, motion incl. exits, light + dark, narrow width. → `references/add-feature.md`
-4. **Record it:** a `changes` row and `features/<id>` → `review`.
-5. **Hand over and stop.** Link + what to look at. No product code for this item until it is `approved`. "Go ahead unless you object" is not approval. If approval cannot come before a deadline, offer the user what already ships for it — never build ahead.
-6. **Pick up decisions** at the start of every UI session and whenever the user says they reviewed: read `features`. `approved` → 7. `changes` → the `note` is the request → 3. User says they approved but the DB disagrees → the click did not save: say so, set it for them.
-7. **Port at once** — the user does not review plans; their bar is step 9. Set `porting`; brief per `references/port-brief.md`. One porting agent per file area. Migrations run on a workspace copy; on live data only with explicit approval and a backup.
-8. **Ship** only with live evidence (measurements, per-frame motion, both themes, the user's widths): `shipped` + a `changes` line + what to check.
-9. **Verified is the user's call** — their Accept click, or them saying in chat that *this item* is accepted (then you set it). A vague "looks fine" → ask which items. Never on your own judgement.
+3. **Fit it into what exists.** Write down how users do this task in the app today and where their eyes and hands are at that moment; list the existing elements (toolbars, menus, flows, states) that could carry it with a tweak. The design reuses one of those; a new element, a new entry point or a second look for the same thing needs a written reason. Fewer additions is the goal: every extra button makes the UI worse. → `references/add-feature.md` §1b
+4. **Build the demo** as a `feat()` entry that really works: clicks, keys, motion incl. exits, light + dark, narrow width. It shows the proposal only. → `references/add-feature.md`
+5. **Users judge it, not you.** Before handover, simulated users who have not seen the design do real tasks on screenshots of it, with no hints: record where each clicks first, whether they find it, where they stall, what feels out of place. Redesign and retest until it holds; hand over with their results. → `references/add-feature.md` §4b
+6. **Record it:** a `changes` row and `features/<id>` → `review`.
+7. **Hand over and stop.** Link + what to look at. No product code for this item until it is `approved`. "Go ahead unless you object" is not approval. If approval cannot come before a deadline, offer the user what already ships for it — never build ahead.
+8. **Pick up decisions** at the start of every UI session and whenever the user says they reviewed: read `features`. `approved` → 9. `changes` → the `note` is the request → 3. User says they approved but the DB disagrees → the click did not save: say so, set it for them.
+9. **Port at once** — the user does not review plans; their bar is step 11. Set `porting`; brief per `references/port-brief.md`. One porting agent per file area. Migrations run on a workspace copy; on live data only with explicit approval and a backup.
+10. **Ship** only with live evidence (measurements, per-frame motion, both themes, the user's widths): `shipped` + a `changes` line + what to check.
+11. **Verified is the user's call** — their Accept click, or them saying in chat that *this item* is accepted (then you set it). A vague "looks fine" → ask which items. Never on your own judgement.
 
 Statuses, who sets them, the DB schema, writes → `references/lifecycle.md`. Hand-offs with brainstorming, writing-plans, subagent-driven-development, verification and branch finishing → `references/superpowers-integration.md`.
 
@@ -44,6 +46,11 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "Tests, review and build are green, so it's done" | That is `porting` complete. `shipped` needs live evidence; `verified` needs the user. |
 | "'Looks fine I guess' means accepted" | Acceptance is per item. Ask which. |
 | "They'll approve anyway; I'll build ahead for the deadline" | Unapproved code is the wasted kind. Point them to what ships today; port the minute they approve. |
+| "Put a button in each place so it is easy to find" | Each entry point is clutter. Find the one place users already look, or an existing element that can carry it; more buttons make the UI worse. |
+| "This placement is natural / intuitive" | Not yours to judge. Simulated users doing the task without hints decide; report what they did. |
+| "A current-vs-proposed toggle helps them compare" | The current state gets read as the design. Show the proposal only; describe today's behaviour in words. |
+| "Keep the old version too, just in case" | Two looks for one thing is two formats to learn. A changed thing looks exactly like one made that way. |
+| "The quote is replaced — that's in the summary" | Keeping, replacing or dropping the user's content is a decision they must see first: the description opens with it. |
 | "I'll invent a clearer status" | Six statuses only; the page and the user read these. |
 | "Port and demo together to save time" | Only `approved` items get product code. |
 
@@ -51,6 +58,8 @@ On a live app with real data: browse read-only, click only exact labels, never d
 
 - Opening a product component before the demo shows the design.
 - A design with no named reference app, or no measurement of the real UI.
+- A design that adds an entry point, button or display state without first listing what users do today and which existing element could carry it.
+- Handing over a demo no simulated user has tried without hints.
 - `shipped` without live evidence; `verified` without the user's word on that item.
 - Clicking Delete/Remove/Save in an app that holds real data.
 - Two porting agents on the same files; running a migration on live data.

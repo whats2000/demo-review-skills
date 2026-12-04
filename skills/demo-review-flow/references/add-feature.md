@@ -1,6 +1,6 @@
 # Add or revise a feature demo
 
-Part of demo-review-flow, steps 1–4: reference, measure, build the demo, record it.
+Part of demo-review-flow, steps 1–6: reference, measure, fit into what exists, build the demo, user test, record it.
 
 ## 1. Reference first
 
@@ -12,6 +12,18 @@ Record, for the reference app:
 - **Motion** — how it appears, and how it leaves on every close path (button, Esc, outside click, picking an item).
 
 Design from that. A deviation needs a stated reason in the `follow` line. A survey of simulated users can choose between two reference-based options; it never stands in for the reference — a survey-picked global switch is exactly the control nobody could find.
+
+## 1b. Fit it into what exists
+
+A UI gets worse with every element added. Before choosing a placement, write these three lists (they go into the `follow` line in short):
+
+1. **Today's path.** How a user does this task in the app now, step by step, and where their eyes and hands are when the need arises (on the paper? in the note? mid-selection?). Include the workaround they use when the feature is missing.
+2. **Carriers.** Existing elements that could carry the feature with a small tweak: a toolbar that already appears at that moment, a flow that already does something similar, a menu already opened there, a component shown in several places (one change there appears everywhere it is shown).
+3. **Additions.** Every new element, entry point or display state the design still needs, each with the reason no carrier works.
+
+The design takes the carrier users already reach at that moment. One entry point that users find beats three that cover every case. A thing that changes keeps one look: after the change it looks exactly as if it had been made that way, never old + new side by side.
+
+When you do not know where users look, ask simulated users before designing (open questions first, options after) — do not guess.
 
 ## 2. Measure the real UI
 
@@ -41,6 +53,10 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 `try` / `expect` / `follow` are what the user reads while testing, and `expect` later becomes the port's acceptance list — write each `expect` so it can be checked in the real app.
 
+**Content decisions open the description.** When the design keeps, replaces, merges or drops anything the user wrote or saved, `sub` starts with `Decision: …` (in the board's language) naming exactly what is kept and what is lost, and how to get it back. A decision buried in the middle of the text is one the user will approve without seeing.
+
+**Show the proposal only.** No "current / proposed" toggle: the current state gets read as the design. Describe today's behaviour in words in `follow` if the comparison matters.
+
 ## 4. The demo must actually work
 
 Before handing over, operate it yourself in the page (headless is fine):
@@ -49,6 +65,15 @@ Before handing over, operate it yourself in the page (headless is fine):
 - light and dark;
 - each width in `paneWidths` and 400 px: no overflow, nothing clipped;
 - content is the project's real content (real titles, real text), not lorem ipsum.
+
+## 4b. Users judge it
+
+Working is not the same as good, and whether a placement is natural is not yours to decide. Before handing over:
+
+1. Screenshot the demo as a user meets it: at rest, on hover, each step of the task, the edge states (error, lost, empty), the narrow width. Crop out the demo's own controls and any label that gives the answer away.
+2. Give simulated users of the project's real kinds (different devices, habits, patience) **tasks**, not a tour: "this mark is missing the last number — fix it". No hint where the control is.
+3. Record per user: where they clicked first, whether they found it, where they stalled, what felt out of place or cluttered, which existing element they expected to do it.
+4. If users miss it, stall, or call something out of place: redesign (back to §1b) and retest. Hand over only a design that held, with the results in the handover message — counts and quotes, not your verdict.
 
 ## 5. Record it and hand over
 
