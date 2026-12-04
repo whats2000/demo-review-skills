@@ -46,7 +46,7 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "Tests, review and build are green, so it's done" | That is `porting` complete. `shipped` needs live evidence; `verified` needs the user. |
 | "'Looks fine I guess' means accepted" | Acceptance is per item. Ask which. |
 | "They'll approve anyway; I'll build ahead for the deadline" | Unapproved code is the wasted kind. Point them to what ships today; port the minute they approve. |
-| "Put a button in each place so it is easy to find" | Each entry point is clutter. Find the one place users already look, or an existing element that can carry it; more buttons make the UI worse. |
+| "Put a button in each place so it is easy to find" | Ask when users need it and what is on screen then; place it there, quiet for everyone who does not need it. Extra entry points and loud controls make the UI worse. |
 | "This placement is natural / intuitive" | Not yours to judge. Simulated users doing the task without hints decide; report what they did. |
 | "A current-vs-proposed toggle helps them compare" | The current state gets read as the design. Show the proposal only; describe today's behaviour in words. |
 | "Keep the old version too, just in case" | Two looks for one thing is two formats to learn. A changed thing looks exactly like one made that way. |

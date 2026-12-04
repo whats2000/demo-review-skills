@@ -21,6 +21,8 @@ A UI gets worse with every element added. Before choosing a placement, write the
 2. **Carriers.** Existing elements that could carry the feature with a small tweak: a toolbar that already appears at that moment, a flow that already does something similar, a menu already opened there, a component shown in several places (one change there appears everywhere it is shown).
 3. **Additions.** Every new element, entry point or display state the design still needs, each with the reason no carrier works.
 
+Then place it by the **moment of need**: when does a user need this (right after an action? while reviewing? when something breaks?), and what is on screen at that moment. Put the control there, so users find it and know when it applies — and keep it quiet for users who don't need it (the size and weight of its neighbours, no colour, no motion at rest). New elements are fine when the moment calls for them; prominence is what has to be earned.
+
 The design takes the carrier users already reach at that moment. One entry point that users find beats three that cover every case. A thing that changes keeps one look: after the change it looks exactly as if it had been made that way, never old + new side by side.
 
 When you do not know where users look, ask simulated users before designing (open questions first, options after) — do not guess.
@@ -72,7 +74,7 @@ Working is not the same as good, and whether a placement is natural is not yours
 
 1. Screenshot the demo as a user meets it: at rest, on hover, each step of the task, the edge states (error, lost, empty), the narrow width. Crop out the demo's own controls and any label that gives the answer away.
 2. Give simulated users of the project's real kinds (different devices, habits, patience) **tasks**, not a tour: "this mark is missing the last number — fix it". No hint where the control is.
-3. Record per user: where they clicked first, whether they found it, where they stalled, what felt out of place or cluttered, which existing element they expected to do it.
+3. Record per user: where they clicked first, whether they found it, where they stalled, what felt out of place or cluttered, which existing element they expected to do it. Add "no-need" shots (the same screens during ordinary use, when the feature isn't wanted) and ask whether the control draws attention there.
 4. If users miss it, stall, or call something out of place: redesign (back to §1b) and retest. Hand over only a design that held, with the results in the handover message — counts and quotes, not your verdict.
 
 ## 5. Record it and hand over
