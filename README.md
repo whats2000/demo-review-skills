@@ -23,6 +23,7 @@ A review board (a claude.ai Artifact page with a shared database) tracks each fe
 | `skills/demo-review-flow/references/board-setup.md` | Create a board from the template, resume it in a new session, the page contract, the project config |
 | `skills/demo-review-flow/references/add-feature.md` | Reference apps first, measure the real UI, the `feat()` contract, demo checks, record it |
 | `skills/demo-review-flow/references/lifecycle.md` | State machine, who sets each status, DB schema, safe writes, confirming the user's click saved |
+| `skills/demo-review-flow/references/ui-principles.md` | What every demo is designed to and every port is checked against: words, controls, layout, motion, actions that take time, bug hunt, feedback |
 | `skills/demo-review-flow/references/port-brief.md` | The brief for a porting agent: differences first, keep shipped behaviour, live evidence, live-data safety |
 | `skills/demo-review-flow/references/superpowers-integration.md` | Hand-offs with brainstorming, writing-plans, subagent-driven-development, verification, branch finishing |
 | `skills/demo-review-flow/assets/board-template.html` | The generic board: review layer, feature registry, demo panel, one sample feature; UI in en / zh-TW / zh-CN / ja |

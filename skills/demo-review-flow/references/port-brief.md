@@ -9,7 +9,7 @@ Part of demo-review-flow, steps 9–10: the brief for the agent that ports an ap
 - **Ports that already collided** (two agents edited the same files): land the first; rebase the second onto it, resolve, then re-run its gates **and** its live check — the earlier evidence no longer describes the merged code.
 - A large port (backend data, export, migration) gets a written plan first (superpowers:writing-plans), dispatched without waiting for the user to review it.
 - Read the project config for widths, the live app, the workspace copy, gates, the spec file and the product code (where it lives, its stack).
-- **The port lands in the product's codebase.** The demo guards the look and the operation; its code is disposable and never becomes product code. If the project has no product code for this area yet, the first port sets it up in the stack the spec names (no stack named → ask the user), as a planned port of its own.
+- **The port lands in the product's codebase.** The demo guards the look and the operation; its code is disposable and never becomes product code. Approved for porting means developing it into the project, in the framework the user chose, as maintainable code. If the project has no product code for this area yet, the first port sets it up in that framework, as a planned port of its own. No framework chosen yet → ask the user before porting anything.
 
 ## The brief (fill every slot)
 
@@ -27,8 +27,9 @@ Return this list in your report. Anything the demo shows that you cannot
 see in the list will be missed.
 
 ## 2. Rebuild the demo's behaviour in the product; never its code
-Product code: <path>, stack: <stack>. Write the change there, in the
-product's own structure, types and tests. You may read the demo's code to
+Product code: <path>, framework (the user's choice): <framework>. Write
+the change there as maintainable code, in the product's own structure,
+types and tests. You may read the demo's code to
 see how it handled a case; never copy-paste it, move demo files into the
 product, wire the demo to real data, or serve the demo as the product.
 
@@ -38,6 +39,7 @@ persistence, undo, accessibility labels, existing settings, …>.
 If the demo and a shipped behaviour conflict, stop and report it.
 
 ## 3. How
+- Follow ui-principles.md (demo-review-flow references); check the result against it.
 - TDD: failing test first for each `expect` line below, then the code.
 - User-facing text through the project's i18n in every locale it ships.
 - Appear AND disappear animate in the gesture's direction; no instant
