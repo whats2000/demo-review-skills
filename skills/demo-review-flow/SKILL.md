@@ -18,6 +18,8 @@ Tests and code review prove the mechanism. They cannot tell you the menu is in t
 - **Changes how something looks, where it sits, or how it is operated** → this flow. No exception for size or deadline.
 - **Restores behaviour the spec or an approved demo already defines** (crash, wrong data, overflow, regression) → fix directly with TDD, no demo. Tell the user which path you judged it to be.
 - **A bug reported on a shipped board item** → back to `porting`, fix, live check, `shipped`. A fix that changes the look → new demo round.
+- **The approved demos are the reference.** A new demo builds on the approved demos before it. Where the product differs from an approved demo, QA fails and the product is fixed.
+- **A screen built without demos** leaves the user nothing to judge it by: it gets its demos, function by function, before anything else on it changes.
 
 ## The flow
 
