@@ -14,7 +14,7 @@ Part of demo-review-flow: what every demo is designed to and every port is check
 
 - **Columns line up row to row.** In any list, the number, the time and the action each get a fixed slot, with tabular figures. The action slot keeps its width whether a row holds a button or a tag.
 - **The first view equals the reset view.** What "reset layout" produces is exactly what a first load shows.
-- **A saved layout holds only what the user changed.** Save the items the user dragged or resized themselves. Never save a position that changed because something grew, folded, loaded or animated. Saving on every pointer-up stores whatever was mid-motion.
+- **A saved layout holds only what the user changed.** Save the items the user dragged or resized themselves. Never save a position that changed because something grew, folded, loaded or animated.
 
 ## Motion
 
@@ -27,11 +27,11 @@ Part of demo-review-flow: what every demo is designed to and every port is check
 - **Loading lasts until the result is visible,** not until the request returns: the new row is drawn, the deleted row is gone. While waiting, the list keeps showing what it showed when the user clicked. The new state is drawn in the same paint that ends the loading, so the button and the result change together.
 - **Poll only what decides "done".** While waiting, re-read the small list that shows the result, not every item's details, so the check never queues behind heavy requests.
 - **Never submit twice.** Once something is submitted, its control says so and stays disabled until it is withdrawn. That state comes from the server, so it survives a reload.
-- **A handed-off problem leaves the screen.** After the user hands an error to someone else (an agent, a queue, a reviewer), the screen returns to its normal state. A toast says it was sent and where to follow up, with undo; undo brings the error state back.
+- **A handed-off problem leaves the screen.** After the user hands an error to someone else to handle, the screen returns to its normal state. A toast says it was sent and where to follow up, with undo; undo brings the error state back.
 
 ## Before the user sees it
 
-Someone who did not build the screen hunts bugs. They try every control against every state: selection, level, dock, width, zoom, live, offline, reload, interrupted animation, keyboard only. They use real input and take screenshots. Then they answer, and fix:
+Someone who did not build the screen hunts bugs. They try every control against every state the screen has: selection, width, theme, empty, loading, error, offline, reload, interrupted animation, keyboard only. They use real input and take screenshots. Then they answer, and fix:
 
 - Does every interaction behave as expected, and can the layout be adjusted?
 - What is misaligned or misplaced?

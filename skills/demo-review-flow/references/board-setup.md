@@ -68,7 +68,7 @@ One file per project, checked in. Every session reads it first.
 - Also: 400 px (phone), both light and dark
 
 ## Product code
-- Where the ports land: src/web/ — framework the user chose: TypeScript + <framework>, built by `npm run build`
+- Where the ports land: src/web/ — <language + framework the user chose>, built by `npm run build`
 - Demos are never served as the product nor copied into it
 
 ## Live app
