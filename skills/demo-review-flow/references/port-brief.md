@@ -8,7 +8,8 @@ Part of demo-review-flow, steps 9–10: the brief for the agent that ports an ap
 - **One porting agent per file area.** Two agents editing the same components or the same stylesheet collide. If another port touches the same files, queue this one; run ports on disjoint areas in parallel only.
 - **Ports that already collided** (two agents edited the same files): land the first; rebase the second onto it, resolve, then re-run its gates **and** its live check — the earlier evidence no longer describes the merged code.
 - A large port (backend data, export, migration) gets a written plan first (superpowers:writing-plans), dispatched without waiting for the user to review it.
-- Read the project config for widths, the live app, the workspace copy, gates and the spec file.
+- Read the project config for widths, the live app, the workspace copy, gates, the spec file and the product code (where it lives, its stack).
+- **The port lands in the product's codebase.** The demo guards the look and the operation; its code is disposable and never becomes product code. If the project has no product code for this area yet, the first port sets it up in the stack the spec names (no stack named → ask the user), as a planned port of its own.
 
 ## The brief (fill every slot)
 
@@ -25,7 +26,12 @@ disabled), what happens on switching context (another document/chat/tab).
 Return this list in your report. Anything the demo shows that you cannot
 see in the list will be missed.
 
-## 2. Port the demo's design; keep every shipped behaviour it lacks
+## 2. Rebuild the demo's behaviour in the product; never its code
+Product code: <path>, stack: <stack>. Write the change there, in the
+product's own structure, types and tests. You may read the demo's code to
+see how it handled a case; never copy-paste it, move demo files into the
+product, wire the demo to real data, or serve the demo as the product.
+
 The demo is a sketch of the change, not of the whole product. Keep:
 <name the shipped behaviours the demo does not show — keyboard paths,
 persistence, undo, accessibility labels, existing settings, …>.
@@ -83,10 +89,12 @@ not check and why.
 
 ## Reviewing the port's report
 
+- The commits are in the product's codebase and build. A change made to demo files, or demo code pasted into the product, is not a port: send it back.
+
 - Read the differences list against the demo yourself: anything visible in the demo and missing from the list is unported.
 - The evidence must be from the real app, at the user's widths, both themes, with per-frame motion for every transition. "Tests pass" or a single end-state screenshot is not evidence of motion.
 - Missing evidence → the item stays `porting`; send the agent back for the evidence, not for a summary.
 
 ## Mark shipped
 
-Only with that evidence: pinned write `features/<id>` → `shipped` with a `note` saying what shipped and what to check, a `changes` row (`<id>-v<N>`, summary "Shipped: …"), then tell the user to refresh and what to look at. The user's Accept (or their words about this item in chat) makes it `verified`.
+Only with that evidence, taken from the committed product build: pinned write `features/<id>` → `shipped` with a `note` saying what shipped and what to check, a `changes` row (`<id>-v<N>`, summary "Shipped: …"), then tell the user to refresh and what to look at. The user's Accept (or their words about this item in chat) makes it `verified`.

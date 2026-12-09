@@ -20,13 +20,13 @@ Tests and code review prove the mechanism. They cannot tell you the menu is in t
 1. **Reference first.** For the area, look up the apps users already know (config lists them). Record where the control sits, each key, the motion incl. exits. Deviate only with a stated reason. A survey of simulated users picks between options; it never replaces the reference.
 2. **Measure the real UI.** Screenshot the shipped screens the change touches at the user's widths, read-only, and measure gutters, sizes, alignment. Design on that layout.
 3. **Fit it into what exists.** Write down how users do this task in the app today and where their eyes and hands are at that moment; list the existing elements (toolbars, menus, flows, states) that could carry it with a tweak. The design reuses one of those; a new element, a new entry point or a second look for the same thing needs a written reason. Fewer additions is the goal: every extra button makes the UI worse. → `references/add-feature.md` §1b
-4. **Build the demo** as a `feat()` entry that really works: clicks, keys, motion incl. exits, light + dark, narrow width. It shows the proposal only. → `references/add-feature.md`
+4. **Build the demo** as a `feat()` entry that really works: clicks, keys, motion incl. exits, light + dark, narrow width. It shows the proposal only. The demo guards the look and the operation, nothing else: its code is disposable, with zero maintainability, and never becomes product code. → `references/add-feature.md`
 5. **Users judge it, not you.** Before handover, simulated users who have not seen the design do real tasks on screenshots of it, with no hints: record where each clicks first, whether they find it, where they stall, what feels out of place. Redesign and retest until it holds; hand over with their results. → `references/add-feature.md` §4b
 6. **Record it:** a `changes` row and `features/<id>` → `review`.
 7. **Hand over and stop.** Link + what to look at. No product code for this item until it is `approved`. "Go ahead unless you object" is not approval. If approval cannot come before a deadline, offer the user what already ships for it — never build ahead.
 8. **Pick up decisions** at the start of every UI session and whenever the user says they reviewed: read `features`. `approved` → 9. `changes` → the `note` is the request → 3. User says they approved but the DB disagrees → the click did not save: say so, set it for them.
-9. **Port at once** — the user does not review plans; their bar is step 11. Set `porting`; brief per `references/port-brief.md`. One porting agent per file area. Migrations run on a workspace copy; on live data only with explicit approval and a backup.
-10. **Ship** only with live evidence (measurements, per-frame motion, both themes, the user's widths): `shipped` + a `changes` line + what to check.
+9. **Port at once** — the user does not review plans; their bar is step 11. Set `porting`; brief per `references/port-brief.md`. Porting rebuilds the approved behaviour in the product's own codebase and stack (config: Product code), committed with its tests. The demo's code may be read for how a case was handled; it is never copied, moved into the product, wired to real data or served as the product. No product code for the area yet → set it up first, in the stack the spec names (ask if it names none). One porting agent per file area. Migrations run on a workspace copy; on live data only with explicit approval and a backup.
+10. **Ship** only with live evidence (measurements, per-frame motion, both themes, the user's widths) taken from the committed product build: `shipped` + a `changes` line + what to check. A demo running on real data is still a demo, never `shipped`.
 11. **Verified is the user's call** — their Accept click, or them saying in chat that *this item* is accepted (then you set it). A vague "looks fine" → ask which items. Never on your own judgement.
 
 Statuses, who sets them, the DB schema, writes → `references/lifecycle.md`. Hand-offs with brainstorming, writing-plans, subagent-driven-development, verification and branch finishing → `references/superpowers-integration.md`.
@@ -53,6 +53,9 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "The quote is replaced — that's in the summary" | Keeping, replacing or dropping the user's content is a decision they must see first: the description opens with it. |
 | "I'll invent a clearer status" | Six statuses only; the page and the user read these. |
 | "Port and demo together to save time" | Only `approved` items get product code. |
+| "The demo already works on real data; serve it as the app and keep patching it" | The demo guards UI/UX only; its code has zero maintainability. Rebuild the behaviour in the product stack. A demo patched in place is unreviewable, untested code the user believes was shipped. |
+| "Copy the demo's code into the product and clean it up later" | Read it for how a case was handled; write the product code fresh, in the product's structure, with its tests. Copy-paste carries the demo's shortcuts into the product. |
+| "There is no product codebase for this yet, so the demo is it" | Then the first port sets one up, in the stack the spec names. Ask the user if it names none. |
 
 ## Red flags — stop
 
@@ -63,3 +66,5 @@ On a live app with real data: browse read-only, click only exact labels, never d
 - `shipped` without live evidence; `verified` without the user's word on that item.
 - Clicking Delete/Remove/Save in an app that holds real data.
 - Two porting agents on the same files; running a migration on live data.
+- Demo files served as the product, copied or moved into the product tree, or edited as if they were product code.
+- A port with no commit in the product's own codebase, or `shipped` set on evidence taken from a demo.

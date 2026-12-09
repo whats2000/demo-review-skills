@@ -32,7 +32,7 @@ Claude never sets `approved` or `changes` (those are the user's decisions), exce
 
 No `features` doc = `shipped` if the feature's stage has `shipped:true`, else `review`.
 
-**`shipped` means the user can see it in the app they use.** Evidence gathered on a workspace copy readies an item but does not ship it when the live app cannot run it yet (a migration waiting for approval, an unmerged branch): it stays `porting`, with a `note` saying what it waits for (e.g. "Ready; waiting for your OK to back up and run the migration").
+**`shipped` means the user can see it in the app they use, built from the product's committed code.** A demo served on real data is not the app: an item whose only implementation is demo code stays `approved` or `porting`. Evidence gathered on a workspace copy readies an item but does not ship it when the live app cannot run it yet (a migration waiting for approval, an unmerged branch): it stays `porting`, with a `note` saying what it waits for (e.g. "Ready; waiting for your OK to back up and run the migration").
 
 The user calls an item good that is not `shipped` (still `porting`, or `approved`): they saw something else (the demo, an old build). Tell them, and do not set `verified`.
 

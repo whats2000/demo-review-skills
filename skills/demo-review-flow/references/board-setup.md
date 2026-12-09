@@ -67,6 +67,10 @@ One file per project, checked in. Every session reads it first.
 - Pane widths the user works at: 580 px, 715 px
 - Also: 400 px (phone), both light and dark
 
+## Product code
+- Where the ports land: src/web/ — stack: TypeScript + <framework>, built by `npm run build`
+- Demos are never served as the product nor copied into it
+
 ## Live app
 - URL: http://localhost:5173 (API :8000) — **REAL data: read-only browsing only**
 - Workspace copy for checks that change data: app :4173, API :8110, data in /path/to/copy

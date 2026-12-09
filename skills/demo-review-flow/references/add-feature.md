@@ -53,6 +53,8 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 `ctx` gives `onKey`, `onCleanup`, `later` (reduced-motion aware timeout), `toast(msg, action?, fn?)`, `setPanelTop(html)`, `I(icon)`, `H(html)`, `esc`, `$`, `$$`, `mod(e)`, `RM`, `panel`. The template's sample feature is a complete, working example of a menu with enter and exit motion.
 
+**The demo's code is disposable.** Write it to show the behaviour fast and completely; it is never maintained, never served as the product and never copied into it. The port rebuilds the behaviour in the product's codebase.
+
 `try` / `expect` / `follow` are what the user reads while testing, and `expect` later becomes the port's acceptance list — write each `expect` so it can be checked in the real app.
 
 **Content decisions open the description.** When the design keeps, replaces, merges or drops anything the user wrote or saved, `sub` starts with `Decision: …` (in the board's language) naming exactly what is kept and what is lost, and how to get it back. A decision buried in the middle of the text is one the user will approve without seeing.
