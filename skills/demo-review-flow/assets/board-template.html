@@ -52,7 +52,17 @@ svg.i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px oklch(0 0 0 / .1)}
 .langsel{display:flex;align-items:center;gap:5px;background:var(--muted);border-radius:9px;padding:3px 3px 3px 9px;color:var(--muted-fg);font-size:12.5px}
 .langsel select{border:0;border-radius:6px;background:var(--bg);padding:3px 6px;font-size:12.5px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,var(--pane,520px));gap:20px;align-items:start}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 10px minmax(0,var(--pane,520px));gap:20px;column-gap:14px;align-items:start}
+/* the description | demo boundary: drag (or arrow keys) to set the demo pane to any width, for RWD checks */
+.split{position:sticky;top:12px;align-self:start;height:min(760px,calc(100vh - 40px));min-height:480px;margin-top:var(--splitTop,0px);cursor:col-resize;touch-action:none;display:flex;justify-content:center;border-radius:6px;outline:none}
+.split::before{content:'';width:2px;height:100%;border-radius:2px;background:var(--border);transition:background .15s ease-out,width .15s ease-out}
+.split:hover::before,.split:focus-visible::before,.split.drag::before{width:4px;background:var(--accent,#3b82f6)}
+.split-w{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--border-strong);border-radius:6px;padding:2px 6px;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s ease-out}
+.split:hover .split-w,.split:focus-visible .split-w,.split.drag .split-w{opacity:1}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .pn{pointer-events:none}
+.pnow{font-variant-numeric:tabular-nums;margin-left:auto}
+.pn-body{container-type:inline-size}
 .layout[hidden],.boardv[hidden]{display:none}
 /* index */
 .idxcol{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -165,6 +175,14 @@ svg.i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .bcard .bt{font-weight:600;font-size:13px;margin:5px 0 2px;overflow-wrap:anywhere}
 .bcard .bs{font-size:12px;color:var(--muted-fg);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .bempty{font-size:12px;color:var(--faint);padding:6px 4px 8px}
+/* drag a card to another column to change its status */
+.bcard{touch-action:none}
+.bghost{position:fixed;left:0;top:0;z-index:200;margin:0;pointer-events:none;box-shadow:var(--shadow);opacity:.95}
+.bcard.bdragging{opacity:.35}
+body.bdrag{cursor:grabbing;user-select:none}
+.bcol.bdrop{outline:2px dashed var(--c);outline-offset:2px;background:var(--hover)}
+.bcard.bsaving{opacity:.6}
+@media (prefers-reduced-motion:reduce){.bghost{transition:none}}
 .bvt{display:flex;align-items:center;gap:6px;width:100%;margin:2px 0 0;padding:2px 4px 6px;font-size:12.5px;font-weight:600;border-radius:6px;text-align:left}
 .bvt:hover{background:var(--hover)}
 .bvt .bvn{color:var(--muted-fg);font-weight:400}
@@ -184,7 +202,7 @@ svg.i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-widt
  .bvv b{font-variant-numeric:tabular-nums;color:var(--fg)}
 }
 @media (min-width:761px) and (max-width:1099px){.bcol.vcol{grid-column:1/-1}}
-@media (max-width:1180px){.layout{grid-template-columns:230px minmax(0,1fr)}.cap{grid-column:2;position:static}.stage{grid-column:2}}
+@media (max-width:1180px){.layout{grid-template-columns:230px minmax(0,1fr)}.cap{grid-column:2;position:static}.stage{grid-column:2}.split{display:none}}
 @media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}.idx-sel{display:block}.idxcol{position:static;max-height:none}.cap,.stage{grid-column:1}.pn{height:560px;min-height:0}.pn-body{padding:12px 14px 60px}}
 /* ===== sample feature styles (delete with the sample) ===== */
 .smp-bar{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding:0 0 10px;margin-bottom:12px}
@@ -222,6 +240,7 @@ svg.i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <nav class="idx" id="idx"></nav>
     </div>
     <section class="cap" id="cap" aria-live="polite"></section>
+    <div class="split" id="split" role="separator" aria-orientation="vertical" aria-controls="pn" tabindex="0"><span class="split-w" id="splitW"></span></div>
     <section class="stage">
       <div class="panew" id="paneW" hidden></div>
       <div class="pn" id="pn">
@@ -308,7 +327,7 @@ const STR={
   errReadOnly:'You do not have permission to change review status; view only',errQuota:'Review data is full; cannot save',errRetry:'Not saved, please try again',errUnconfirmed:'The save was not confirmed; reload the page and check this item’s status',
   boardIntro:'One card per demo feature. Approve or request changes; Claude ports approved items in order and updates the status here. Click a card to open its feature.',
   noItems:'No items',expand:'Expand',collapseCol:'Collapse',changeReq:'Change request',demoError:'This demo hit an error: {m}',
-  stageNote:'The panel is a simulation; nothing here touches real data.',paneWidth:'Pane width',fill:'Fill',prev:'Previous feature',next:'Next feature',
+  stageNote:'The panel is a simulation; nothing here touches real data.',dragCard:'Click to open · drag to another column to change its status',paneWidth:'Pane width',fill:'Fill',split:'Drag to set the demo pane width · ←/→ 10 px, Shift 50 px · double-click: default',prev:'Previous feature',next:'Next feature',
   st:{review:'Review',changes:'Changes requested',approved:'Approved',porting:'Porting',shipped:'Shipped',verified:'Verified'},
   help:{review:'A new or revised demo waiting for you',changes:'You asked for changes; Claude revises the demo and sends it back to Review',approved:'You approved it; queued to be ported into the app',porting:'Claude is porting it into the app',shipped:'Live in the app; waiting for you to check it there',verified:'You checked it in the app; no longer tracked (Request changes reopens it)'}},
  'zh-TW':{lang:'語言',auto:'自動',viewGroup:'檢視',views:{feat:'功能',board:'審閱看板'},themeGroup:'主題',themes:{'':'系統',light:'淺色',dark:'深色'},
@@ -327,7 +346,7 @@ const STR={
   errReadOnly:'你沒有修改審閱狀態的權限，只能檢視',errQuota:'審閱資料已滿，無法再儲存',errRetry:'沒有存到，請再試一次',errUnconfirmed:'沒有確認到已儲存；請重新整理頁面，檢查這一項的狀態',
   boardIntro:'每個示範功能一張卡片。你核可或要求修改，Claude 依序移植並在這裡更新狀態。點卡片打開那個功能。',
   noItems:'沒有項目',expand:'展開',collapseCol:'收起',changeReq:'修改要求',demoError:'這個示範出錯了：{m}',
-  stageNote:'面板只是示範模擬，不會動到真實資料。',paneWidth:'面板寬度',fill:'填滿',prev:'上一個功能',next:'下一個功能',
+  stageNote:'面板只是示範模擬，不會動到真實資料。',dragCard:'點擊開啟 · 拖到另一欄可改變狀態',paneWidth:'面板寬度',fill:'填滿',split:'拖曳調整展示區寬度 · ←/→ 10 px，Shift 50 px · 雙擊：預設',prev:'上一個功能',next:'下一個功能',
   st:{review:'待審',changes:'需修改',approved:'已核可',porting:'移植中',shipped:'已上線',verified:'已驗收'},
   help:{review:'新的或剛改過的示範，等你看',changes:'你要求修改，Claude 依備註改示範後會送回待審',approved:'你核可了，排隊等移植到應用程式',porting:'Claude 正在移植到應用程式',shipped:'已在應用程式上線，等你在應用程式驗收',verified:'你在應用程式驗收過了，不再追蹤（按『需要修改』可重開）'}},
  'zh-CN':{lang:'语言',auto:'自动',viewGroup:'视图',views:{feat:'功能',board:'审阅看板'},themeGroup:'主题',themes:{'':'系统',light:'浅色',dark:'深色'},
@@ -346,7 +365,7 @@ const STR={
   errReadOnly:'你没有修改审阅状态的权限，只能查看',errQuota:'审阅数据已满，无法再保存',errRetry:'没有保存成功，请再试一次',errUnconfirmed:'没有确认到已保存；请刷新页面，检查这一项的状态',
   boardIntro:'每个演示功能一张卡片。你批准或要求修改，Claude 依次移植并在这里更新状态。点卡片打开那个功能。',
   noItems:'没有项目',expand:'展开',collapseCol:'收起',changeReq:'修改要求',demoError:'这个演示出错了：{m}',
-  stageNote:'面板只是演示模拟，不会改动真实数据。',paneWidth:'面板宽度',fill:'填满',prev:'上一个功能',next:'下一个功能',
+  stageNote:'面板只是演示模拟，不会改动真实数据。',dragCard:'点击打开 · 拖到另一栏可改变状态',paneWidth:'面板宽度',fill:'填满',split:'拖动调整展示区宽度 · ←/→ 10 px，Shift 50 px · 双击：默认',prev:'上一个功能',next:'下一个功能',
   st:{review:'待审',changes:'需修改',approved:'已批准',porting:'移植中',shipped:'已上线',verified:'已验收'},
   help:{review:'新的或刚改过的演示，等你看',changes:'你要求修改，Claude 按备注改演示后会送回待审',approved:'你批准了，排队等待移植到应用',porting:'Claude 正在移植到应用',shipped:'已在应用上线，等你在应用里验收',verified:'你在应用里验收过了，不再跟踪（点“需要修改”可重新打开）'}},
  ja:{lang:'言語',auto:'自動',viewGroup:'表示',views:{feat:'機能',board:'レビューボード'},themeGroup:'テーマ',themes:{'':'システム',light:'ライト',dark:'ダーク'},
@@ -365,7 +384,7 @@ const STR={
   errReadOnly:'レビュー状況を変更する権限がありません（閲覧のみ）',errQuota:'レビューデータが上限に達し、保存できません',errRetry:'保存できませんでした。もう一度お試しください',errUnconfirmed:'保存を確認できませんでした。ページを再読み込みして、この項目の状況を確かめてください',
   boardIntro:'デモ機能ごとに 1 枚のカードです。承認または修正を依頼すると、Claude が順に移植し、ここで状況を更新します。カードを押すとその機能を開きます。',
   noItems:'項目なし',expand:'展開',collapseCol:'閉じる',changeReq:'修正依頼',demoError:'このデモでエラーが発生しました：{m}',
-  stageNote:'パネルはデモ用の再現で、実データには触れません。',paneWidth:'パネル幅',fill:'全幅',prev:'前の機能',next:'次の機能',
+  stageNote:'パネルはデモ用の再現で、実データには触れません。',dragCard:'クリックで開く · 別の列へドラッグで状態を変更',paneWidth:'パネル幅',fill:'全幅',split:'ドラッグで表示領域の幅を調整 · ←/→ 10 px、Shift 50 px · ダブルクリック：既定',prev:'前の機能',next:'次の機能',
   st:{review:'レビュー待ち',changes:'要修正',approved:'承認済み',porting:'移植中',shipped:'リリース済み',verified:'検収済み'},
   help:{review:'新規または直したデモ。確認をお待ちしています',changes:'修正を依頼済み。Claude がメモに沿ってデモを直し、レビュー待ちに戻します',approved:'承認済み。アプリへの移植待ち',porting:'Claude がアプリへ移植中',shipped:'アプリでリリース済み。アプリでの検収待ち',verified:'アプリで検収済み。追跡終了（「修正を依頼」で再開）'}},
 };
@@ -400,12 +419,32 @@ function toast(msg,action,fn){
 }
 /* what every feature's render(host, ctx) receives */
 const CTX={onKey,onCleanup,later,toast,setPanelTop,I,H,esc,$,$$,mod,RM,panel:PN};
-function renderPaneWidths(){const el=$('#paneW');if(!BOARD.paneWidths.length){el.hidden=true;return}el.hidden=false;
+/* the demo pane's width: a preset button, or any width dragged on the splitter; the row always shows the pane's real width */
+function renderPaneWidths(){const el=$('#paneW');el.hidden=false;
   const cur=store.get('pane',0);
-  el.innerHTML=`<span>${esc(t('paneWidth'))}</span><div class="seg">${[...BOARD.paneWidths,0].map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===cur}">${w?w+' px':esc(t('fill'))}</button>`).join('')}</div>`;
+  el.innerHTML=(BOARD.paneWidths.length?`<span>${esc(t('paneWidth'))}</span><div class="seg">${[...BOARD.paneWidths,0].map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===cur}">${w?w+' px':esc(t('fill'))}</button>`).join('')}</div>`:'')+`<span class="pnow" id="pnNow"></span>`;
+  const sp=$('#split');sp.setAttribute('aria-label',t('paneWidth'));sp.title=t('split');
   applyPane(cur)}
-function applyPane(w){const lay=$('#featView');const st=$('.stage');if(w){lay.style.setProperty('--pane',w+'px');st.style.maxWidth=w+'px'}else{lay.style.removeProperty('--pane');st.style.maxWidth=''}
-  $$('#paneW button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===w)));store.set('pane',w)}
+const PANE_MIN=280;
+function paneMax(){const lay=$('#featView').getBoundingClientRect();return Math.max(PANE_MIN,Math.floor(lay.width-250-14*3-10-240))}
+function applyPane(w){const lay=$('#featView');const st=$('.stage');if(w){w=Math.round(Math.min(Math.max(w,PANE_MIN),paneMax()));lay.style.setProperty('--pane',w+'px');st.style.maxWidth=w+'px'}else{lay.style.removeProperty('--pane');st.style.maxWidth=''}
+  $$('#paneW button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===w)));store.set('pane',w);showPaneW()}
+function showPaneW(){const pn=$('#pn'),sp=$('#split');if(!pn||!sp)return;const w=Math.round(pn.getBoundingClientRect().width);$('#splitW').textContent=w+' px';const n=$('#pnNow');if(n)n.textContent=w+' px';
+  sp.setAttribute('aria-valuenow',String(w));sp.setAttribute('aria-valuemin',String(PANE_MIN));sp.setAttribute('aria-valuemax',String(paneMax()));
+  /* the splitter starts where the pane does, below the width row */
+  $('#featView').style.setProperty('--splitTop',(pn.getBoundingClientRect().top-$('.stage').getBoundingClientRect().top)+'px')}
+new ResizeObserver(showPaneW).observe($('#pn'));
+{const sp=$('#split');let drag=null;
+  sp.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();sp.setPointerCapture(e.pointerId);drag={x:e.clientX,w:$('#pn').getBoundingClientRect().width};sp.classList.add('drag');document.body.classList.add('resizing')});
+  sp.addEventListener('pointermove',e=>{if(drag)applyPane(drag.w-(e.clientX-drag.x))});
+  const end=()=>{if(!drag)return;drag=null;sp.classList.remove('drag');document.body.classList.remove('resizing')};
+  sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);sp.addEventListener('lostpointercapture',end);
+  sp.addEventListener('dblclick',()=>applyPane(0));
+  sp.addEventListener('keydown',e=>{const w=$('#pn').getBoundingClientRect().width,d=e.shiftKey?50:10;let n=null;
+    if(e.key==='ArrowLeft')n=w+d;else if(e.key==='ArrowRight')n=w-d;else if(e.key==='Home')n=PANE_MIN;else if(e.key==='End')n=paneMax();
+    else if(e.key==='Enter'){e.preventDefault();applyPane(0);return}
+    if(n!=null){e.preventDefault();applyPane(n)}});
+  addEventListener('resize',()=>{const w=store.get('pane',0);if(w)applyPane(w);else showPaneW()})}
 $('#paneW').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)applyPane(+b.dataset.w)});
 
 /* =====================================================================
@@ -464,7 +503,7 @@ const STAGE=Object.fromEntries(STAGES.map(s=>[s.id,s]));
 const stageOf=f=>STAGE[f.stage]||{id:f.stage,label:f.stage,color:'--st-6'};
 let curId=null;
 function stageChip(f){const s=stageOf(f);return `<span class="chip" style="--c:var(${s.color})">${esc(s.label)}</span>`}
-function statusOf(id){const d=RV.docs[id];if(d&&RS_ORDER.includes(d.status))return d.status;const f=F.find(x=>x.id===id);return f&&stageOf(f).shipped?'shipped':'review'}
+function statusOf(id){if(RV.moving&&RV.moving.id===id)return RV.moving.to;const d=RV.docs[id];if(d&&RS_ORDER.includes(d.status))return d.status;const f=F.find(x=>x.id===id);return f&&stageOf(f).shipped?'shipped':'review'}
 function pdOf(s){return s==='verified'?I('check','pc'):'<span class="pd"></span>'}
 function pill(s,cls=''){return `<span class="rvp${cls?' '+cls:''}" data-rs="${s}">${pdOf(s)}${esc(t('st.'+s))}</span>`}
 function tsOf(x){if(x==null||x==='')return 0;if(typeof x==='number')return x<1e12?x*1000:x;if(typeof x==='object'&&typeof x.seconds==='number')return x.seconds*1000;const v=Date.parse(x);return isNaN(v)?0:v}
@@ -619,10 +658,11 @@ async function writeStatus(id,status,note){
 /* board view */
 function boardCard(f){const c=changesOf(f.id)[0],d=RV.docs[f.id];
   const sum=c?`<span class="rvver">${esc(fmtVer(c.version)||'—')}</span> ${esc(c.summary||'')}`:(d&&d.note?`${esc(d.status==='changes'?t('changeReq'):t('note'))}: ${esc(d.note)}`:esc(t('noHistory')));
-  return `<button type="button" class="bcard" data-id="${esc(f.id)}">${stageChip(f)}<div class="bt">${esc(f.title)}</div><div class="bs">${sum}</div></button>`}
+  return `<button type="button" class="bcard${RV.moving&&RV.moving.id===f.id?' bsaving':''}" data-id="${esc(f.id)}" title="${esc(t('dragCard'))}">${stageChip(f)}<div class="bt">${esc(f.title)}</div><div class="bs">${sum}</div></button>`}
 function renderBoard(){
   const host=$('#board');const visible=RV.view==='board'&&!RM.matches;const first={};
   if(visible)$$('.bcard',host).forEach(c=>first[c.dataset.id]=c.getBoundingClientRect());
+  if(RV.dropFrom){first[RV.dropFrom.id]=RV.dropFrom.rect;RV.dropFrom=null}
   const vo=store.get('boardVerifiedOpen',false);host.classList.toggle('vopen',vo);
   host.innerHTML=RS_ORDER.map(s=>{const fs=F.filter(f=>statusOf(f.id)===s);
     if(s==='verified')return `<section class="bcol vcol${vo?' open':''}" data-rs="verified" aria-label="${esc(t('st.verified'))}"><button type="button" class="bvt" aria-expanded="${vo}" title="${esc((vo?t('collapseCol'):t('expand'))+' · '+t('st.verified'))} (${fs.length})">${pill(s)}<span class="bvn">${fs.length}</span><span class="bvv">${I('check','pc')}<b>${fs.length}</b><span>${esc(t('st.verified'))}</span></span>${I('chevD','chev')}</button><div class="bvx"${vo?'':' inert'}><div>${fs.length?fs.map(boardCard).join(''):`<div class="bempty">${esc(t('noItems'))}</div>`}</div></div></section>`;
@@ -706,7 +746,26 @@ $('#idxSel').addEventListener('change',()=>select($('#idxSel').value));
 $('#board').addEventListener('click',e=>{const tg=e.target.closest('.bvt');if(tg){const o=tg.getAttribute('aria-expanded')!=='true';store.set('boardVerifiedOpen',o);const col=tg.closest('.vcol'),bx=$('.bvx',col);
     tg.setAttribute('aria-expanded',String(o));col.classList.toggle('open',o);$('#board').classList.toggle('vopen',o);if(o)bx.removeAttribute('inert');else bx.setAttribute('inert','');
     if(o)later(230,()=>col.scrollIntoView({block:'nearest',inline:'nearest',behavior:RM.matches?'auto':'smooth'}));return}
-  const b=e.target.closest('.bcard');if(!b)return;select(b.dataset.id,true);showView('feat')});
+  const b=e.target.closest('.bcard');if(!b||$('#board').dataset.swallow)return;select(b.dataset.id,true);showView('feat')});
+/* drag a card to another column: the user's own status change, written like a review click.
+   A drop on 需修改 / Changes opens the card's request form instead, since a change request needs its note. */
+{const host=$('#board');let D=null;
+  host.addEventListener('pointerdown',e=>{const c=e.target.closest('.bcard');if(!c||e.button!==0||!canWrite()||RV.moving)return;D={c,id:c.dataset.id,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false}});
+  addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.pid)return;
+    if(!D.on){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;D.on=true;const r=D.c.getBoundingClientRect();D.dx=D.x-r.left;D.dy=D.y-r.top;D.from=statusOf(D.id);
+      const g=D.c.cloneNode(true);g.classList.add('bghost');g.removeAttribute('title');g.style.width=r.width+'px';document.body.appendChild(g);D.g=g;D.c.classList.add('bdragging');document.body.classList.add('bdrag')}
+    D.g.style.transform=`translate(${e.clientX-D.dx}px,${e.clientY-D.dy}px)${RM.matches?'':' rotate(1.5deg)'}`;
+    const el=document.elementFromPoint(e.clientX,e.clientY),col=el&&el.closest('.bcol');D.to=col&&host.contains(col)&&col.dataset.rs!==D.from?col.dataset.rs:null;
+    $$('.bcol',host).forEach(x=>x.classList.toggle('bdrop',!!D.to&&x===col))});
+  const end=async(e,cancel)=>{if(!D||e.pointerId!==D.pid)return;const d=D;D=null;if(!d.on)return;
+    host.dataset.swallow='1';setTimeout(()=>{delete host.dataset.swallow},0);
+    $$('.bcol',host).forEach(x=>x.classList.remove('bdrop'));document.body.classList.remove('bdrag');d.c.classList.remove('bdragging');
+    const gr=d.g.getBoundingClientRect();d.g.remove();if(cancel||!d.to)return;
+    if(d.to==='changes'){select(d.id,true);showView('feat');later(260,openForm);return}
+    RV.dropFrom={id:d.id,rect:gr};RV.moving={id:d.id,to:d.to};renderBoard();
+    try{await writeStatus(d.id,d.to,'')}finally{RV.moving=null;refreshAll()}};
+  addEventListener('pointerup',e=>end(e,false));addEventListener('pointercancel',e=>end(e,true));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&D&&D.on){const d=D;end({pointerId:d.pid},true)}})}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(h==='board'){showView('board',{keepHash:true});return}
   if(h&&F.some(f=>f.id===h)){if(h!==curId)select(h,true);showView('feat',{keepHash:true})}}
