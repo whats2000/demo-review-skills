@@ -23,7 +23,8 @@ Part of demo-review-flow: what every demo is designed to and every port is check
 
 ## Actions that take time
 
-- **Respond on the click.** The button disables at once and shows a spinner plus "…ing" text. Without it users click again.
+- **Every control answers within 300 ms.** Any button, toggle or menu item, not only the ones that save: pause, resume, stop, refresh, switch. Within 300 ms of the click something on screen says the click landed. If nothing visible happens within 300 ms, the design is wrong, however fast the server is. Check each control against this rule, not just the ones that look slow.
+- **Respond on the click.** The button disables at once and shows a spinner plus "…ing" text, and the status it changes says "…ing" too. Without it users click again.
 - **Loading lasts until the result is visible,** not until the request returns: the new row is drawn, the deleted row is gone. While waiting, the list keeps showing what it showed when the user clicked. The new state is drawn in the same paint that ends the loading, so the button and the result change together.
 - **Poll only what decides "done".** While waiting, re-read the small list that shows the result, not every item's details, so the check never queues behind heavy requests.
 - **Never submit twice.** Once something is submitted, its control says so and stays disabled until it is withdrawn. That state comes from the server, so it survives a reload.
