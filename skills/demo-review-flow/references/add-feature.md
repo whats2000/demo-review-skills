@@ -65,7 +65,7 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 Before handing over, operate it yourself in the page (headless is fine):
 - every click and key in `try` does what `expect` says;
-- appear **and disappear** animate on every close path, in the direction the gesture implies; nothing unmounts instantly; reduced motion is respected;
+- every control answers within 300 ms, and appear **and disappear** animate (ui-principles.md: Motion, Actions that take time);
 - light and dark;
 - each width in `paneWidths` and 400 px: no overflow, nothing clipped;
 - content is the project's real content (real titles, real text), not lorem ipsum.

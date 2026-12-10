@@ -42,8 +42,6 @@ If the demo and a shipped behaviour conflict, stop and report it.
 - Follow ui-principles.md (demo-review-flow references); check the result against it.
 - TDD: failing test first for each `expect` line below, then the code.
 - User-facing text through the project's i18n in every locale it ships.
-- Appear AND disappear animate in the gesture's direction; no instant
-  unmount; reduced motion respected.
 - State across contexts: switching document/chat/tab and back shows the
   right state, never the previous context's.
 - Update the spec (<spec file>) in its own docs commit.
