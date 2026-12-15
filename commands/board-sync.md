@@ -22,7 +22,11 @@ Limit to these feature ids if given: `$ARGUMENTS`.
    - `changes` → revise the demo per its `note` (the `/board-add` steps).
    - `porting` with a finished port → check its live evidence; with full
      evidence set `shipped` + note + `changes` row; without it, send the
-     agent back for the evidence.
+     agent back for the evidence. Either way, rewrite its `note` now to
+     what is done and what remains (`port-brief.md`, "Update the ticket").
+   - Notes that lag the commits → a read-only code check on a mid-tier
+     model (each `expect` line → commit, file:line, test, or missing),
+     then rewrite the notes. No screenshot sweep: the user does QA.
    - The user said in chat that a named `shipped` item is accepted → set
      `verified` (pinned). Never on your own judgement; vague praise → ask
      which items.

@@ -111,6 +111,12 @@ not check and why.
 - The evidence must be from the real app, at the user's widths, both themes, with per-frame motion for every transition. "Tests pass" or a single end-state screenshot is not evidence of motion.
 - Missing evidence → the item stays `porting`; send the agent back for the evidence, not for a summary.
 
+## Update the ticket when the report lands
+
+Write the board in the same turn you read the report, before dispatching anything else: `shipped` with its note, or still `porting` with a `note` that says exactly what is done and what remains. Do this for every report, including fix rounds and work that touched an item you were not porting. The board is the user's only view of progress: a note that lags the commits sends them to QA against a stale list.
+
+If notes have fallen behind anyway, the catch-up is a **code check**, not a QA pass: for each item, map every `expect` line and every open point in its note to the commit, `file:line` and test that covers it, or list it as missing. Dispatch it read-only on a mid-tier model (the code and tests answer it; no screenshots, no servers), then rewrite the notes from its report. The user's QA in the real app is the visual check.
+
 ## Mark shipped
 
 Only with that evidence, taken from the committed product build: pinned write `features/<id>` → `shipped` with a `note` saying what shipped and what to check, a `changes` row (`<id>-v<N>`, summary "Shipped: …"), then tell the user to refresh and what to look at. The user's Accept (or their words about this item in chat) makes it `verified`.
