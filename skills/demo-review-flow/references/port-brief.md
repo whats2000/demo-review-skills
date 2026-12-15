@@ -9,6 +9,7 @@ Part of demo-review-flow, steps 9–10: the brief for the agent that ports an ap
 - **Ports that already collided** (two agents edited the same files): land the first; rebase the second onto it, resolve, then re-run its gates **and** its live check — the earlier evidence no longer describes the merged code.
 - A large port (backend data, export, migration) gets a written plan first (superpowers:writing-plans), dispatched without waiting for the user to review it.
 - Read the project config for widths, the live app, the workspace copy, gates, the spec file and the product code (where it lives, its stack).
+- **Packages before hand-rolled code.** For every mechanism the demo shows, look up the mature packages that already do it in the product's stack before writing the brief. The UI kit's own components come first, then well-used libraries. Typical examples: a rich-text field with inline chips or mentions, anchored popovers and their collision and remaining-height logic, confirm popups, toasts, lightboxes, pan and zoom, drag, outside-click, focus traps, virtual lists. Name the package for each one in the brief's section 2b. The demo was hand-rolled only because it is a disposable sketch: it fixes the UX, never the mechanism. A port that copies the demo's hand-rolled mechanism usually passes unit tests, yet leaks UX bugs that only the real browser shows: heights, overlaps, IME, scroll sync. The user then has to find them by hand.
 - **The port lands in the product's codebase.** The demo guards the look and the operation; its code is disposable and never becomes product code. Approved for porting means developing it into the project, in the framework the user chose, as maintainable code. If the project has no product code for this area yet, the first port sets it up in that framework, as a planned port of its own. No framework chosen yet → ask the user before porting anything.
 
 ## The brief (fill every slot)
@@ -37,6 +38,19 @@ The demo is a sketch of the change, not of the whole product. Keep:
 <name the shipped behaviours the demo does not show — keyboard paths,
 persistence, undo, accessibility labels, existing settings, …>.
 If the demo and a shipped behaviour conflict, stop and report it.
+
+## 2b. Packages (fill before any code)
+For each mechanism this change needs, write one line: <mechanism> → <package
+and component, exact version> or "custom: <why no package fits>".
+Prefer, in order: the product's UI kit, then a widely used library already
+in the dependencies, then a new well-maintained library with a permissive
+licence. Pin exact versions and respect the install policy.
+The demo is still the UX bar. Configure the package (options, slots,
+styles) to match the demo. Where its default cannot be made to match,
+do not decide alone: list it under "Owner questions" (demo vs the
+package's default, and your recommendation) and ask before shipping.
+Replacing the demo's mechanism with another one is fine. Making the UX
+worse than the demo is not.
 
 ## 3. How
 - Follow ui-principles.md (demo-review-flow references); check the result against it.
@@ -82,7 +96,8 @@ On <live app url or workspace copy>, at <widths> and 400 px, light and dark:
 - If you are unsure whether a click changes data, do not click it.
 
 ## Report
-Status, commits, the differences list, gate output, live-check evidence
+Status, commits, the differences list, the packages table (section 2b) with every
+"custom" line justified, owner questions, gate output, live-check evidence
 (measurements, frame samples, screenshots by path), anything you could
 not check and why.
 ```
@@ -91,6 +106,7 @@ not check and why.
 
 - The commits are in the product's codebase and build. A change made to demo files, or demo code pasted into the product, is not a port: send it back.
 
+- Read the packages table. A mechanism built by hand where a mature package fits, with no stated reason, is sent back before you review anything else: it is where the next round of UX bugs will come from.
 - Read the differences list against the demo yourself: anything visible in the demo and missing from the list is unported.
 - The evidence must be from the real app, at the user's widths, both themes, with per-frame motion for every transition. "Tests pass" or a single end-state screenshot is not evidence of motion.
 - Missing evidence → the item stays `porting`; send the agent back for the evidence, not for a summary.

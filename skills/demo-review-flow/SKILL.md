@@ -62,6 +62,8 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "The demo needs a test suite / cleaner code before the user sees it" | A demo only has to be operable and match the proposal. Check it by operating it; put the rigour into the port. |
 | "The demo already works on real data; serve it as the app and keep patching it" | The demo guards UI/UX only; its code has zero maintainability. Rebuild the behaviour in the product stack. A demo patched in place is unreviewable, untested code the user believes was shipped. |
 | "Copy the demo's code into the product and clean it up later" | Read it for how a case was handled; write the product code fresh, in the product's structure, with its tests. Copy-paste carries the demo's shortcuts into the product. |
+| "This is only a small popover / drag / toast; writing it is quicker than finding a package" | Small pieces add up to a hand-made framework that only you have tested. Check the UI kit and mature libraries first and name the package in the brief; hand-rolled mechanisms are where the UX bugs the user has to find come from. |
+| "Match the demo means do it the way the demo does it" | The demo fixes the UX, not the mechanism. It was hand-rolled because it is disposable. Rebuild the behaviour on the product's packages. |
 | "There is no product codebase for this yet, so the demo is it" | Then the first port sets one up, in the framework the user chose. If they have not chosen one, ask; never decide it by promoting the demo. |
 
 ## Red flags — stop
@@ -74,4 +76,5 @@ On a live app with real data: browse read-only, click only exact labels, never d
 - Clicking Delete/Remove/Save in an app that holds real data.
 - Two porting agents on the same files; running a migration on live data.
 - Demo files served as the product, copied or moved into the product tree, or edited as if they were product code.
+- A port brief with no packages table, or a hand-rolled mechanism where a mature package fits.
 - A port with no commit in the product's own codebase, or `shipped` set on evidence taken from a demo.
