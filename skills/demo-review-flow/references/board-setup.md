@@ -78,6 +78,7 @@ One file per project, checked in. Every session reads it first.
 
 ## Gates
 - `npm test -- <area>`, `npm run typecheck`, `npm run lint`, `npm run build`
+- `npx playwright test` (list every full test run, unit and e2e: the plugin hook reminds you to update the board after these)
 
 ## Notes
 - Board UI language: zh-TW (feature text written in zh-TW)
