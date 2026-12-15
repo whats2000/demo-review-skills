@@ -113,6 +113,8 @@ not check and why.
 
 ## Update the ticket when the report lands
 
+The plugin's `PostToolUse` hook reminds you of this after every test run in a project with `.claude/demo-board.md`. A porting agent never writes the board; its report lists which ticket points each commit covers, so the note can be written from it.
+
 Write the board in the same turn you read the report, before dispatching anything else: `shipped` with its note, or still `porting` with a `note` that says exactly what is done and what remains. Do this for every report, including fix rounds and work that touched an item you were not porting. The board is the user's only view of progress: a note that lags the commits sends them to QA against a stale list.
 
 If notes have fallen behind anyway, the catch-up is a **code check**, not a QA pass: for each item, map every `expect` line and every open point in its note to the commit, `file:line` and test that covers it, or list it as missing. Dispatch it read-only on a mid-tier model (the code and tests answer it; no screenshots, no servers), then rewrite the notes from its report. The user's QA in the real app is the visual check.
