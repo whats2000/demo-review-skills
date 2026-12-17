@@ -1,6 +1,6 @@
 # Add or revise a feature demo
 
-Part of demo-review-flow, steps 1–6: reference, measure, fit into what exists, build the demo, user test, record it.
+Part of demo-review-flow, steps 1–7: reference, measure, fit into what exists, build the demo, principles audit, user test, record it.
 
 ## 1. Reference first
 
@@ -63,12 +63,29 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 ## 4. The demo must actually work
 
-Before handing over, operate it yourself in the page (headless is fine):
+Before the principles audit (§4a), operate it yourself in the page (headless is fine):
 - every click and key in `try` does what `expect` says;
 - every control answers within 300 ms, and appear **and disappear** animate (ui-principles.md: Motion, Actions that take time);
 - light and dark;
 - each width in `paneWidths` and 400 px: no overflow, nothing clipped;
 - content is the project's real content (real titles, real text), not lorem ipsum.
+
+## 4a. Principles audit
+
+Fill this before the user test (§4b) and paste it in the handover. Evidence comes from the running demo, headless is fine. A row with no evidence, or with your opinion as evidence, is a fail: fix the demo and measure again.
+
+| Section of `ui-principles.md` | Evidence to record |
+|---|---|
+| Immediate reaction | each control's visible change within 300 ms (list the controls checked) |
+| Direct manipulation | each value edited where it is shown; ranges use a slider |
+| Stay on page | every toast listed, each with its undo or the reason it cannot be shown in place; no confirm dialogs |
+| Usability | smallest hit target in px; the frequent task's click or key count; operator screens fit the user's screen size **without scrolling** (`scrollHeight <= clientHeight`) |
+| Guidance | inline words that are not labels, state or errors: count and list them (target: none; how-to and shortcuts go in tooltips); every icon has a tooltip; empty states name the next action |
+| Contrast | selected vs unselected for each selectable thing; one meaning per colour |
+| Repetition | the distinct looks used for controls, with the role of each (e.g. primary, secondary, single choice, multi choice); same role, same look |
+| Alignment | label columns and number columns line up (screenshot) |
+| Proximity | each action sits next to what it acts on (list them) |
+| Transition | for every appear and disappear, including each close path: computed `opacity`/`transform` sampled every ~35 ms over 200 ms, showing intermediate values, not a jump. Elements stay mounted and toggle classes; anything rebuilt with `innerHTML` cannot animate. |
 
 ## 4b. Users judge it
 
