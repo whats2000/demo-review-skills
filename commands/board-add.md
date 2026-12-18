@@ -28,6 +28,9 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
 6. Publish back to the same URL (a split board: only the new files, and a
    mirror demo's build as `features/<id>/`), then one pinned `batch`: the next
    `changes/<id>-v<N>` row and `features/<id>` → `review` with `note: ""`.
+   In the same batch, set each open ticket whose design this one changes
+   `suspended` (pinned), `note`: `Affected by <id>: <what changes>`.
 7. Give the user the link with `#<id>`, what to look at and the user-test
-   results (counts and quotes), then stop. No
+   results (counts and quotes), and the tickets you suspended (the user
+   archives them or presses Request changes), then stop. No
    product code for this item until it is `approved`.

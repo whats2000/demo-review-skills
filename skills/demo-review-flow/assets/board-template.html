@@ -12,7 +12,7 @@
   --hover:oklch(.965 0 0);--primary:oklch(.205 0 0);--primary-fg:oklch(.985 0 0);--ring:oklch(.6 0 0);
   --shadow:0 10px 30px oklch(0 0 0 / .12),0 2px 6px oklch(0 0 0 / .06);
   --st-1:#2f9e63;--st-2:#3b7dd8;--st-3:#8b5cd6;--st-4:#d6457e;--st-5:#2a8fb8;--st-6:#d9601a;
-  --rv-review:#b45309;--rv-changes:#c53030;--rv-approved:#2f6fd0;--rv-porting:#7c4dd0;--rv-shipped:#2a8a57;--rv-verified:#5f7a6b;
+  --rv-review:#b45309;--rv-changes:#c53030;--rv-approved:#2f6fd0;--rv-porting:#7c4dd0;--rv-shipped:#2a8a57;--rv-verified:#5f7a6b;--rv-suspended:#64748b;--rv-archived:#78716c;
   --font:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC","Hiragino Sans","Noto Sans CJK TC","Noto Sans JP",sans-serif;
   --mono:ui-monospace,Consolas,"SF Mono",monospace;
 }
@@ -22,7 +22,7 @@
   --hover:oklch(.24 0 0);--primary:oklch(.922 0 0);--primary-fg:oklch(.205 0 0);--ring:oklch(.6 0 0);
   --shadow:0 12px 34px oklch(0 0 0 / .5),0 2px 6px oklch(0 0 0 / .3);
   --st-1:#36a067;--st-2:#4b86dc;--st-3:#9670dc;--st-4:#d9578a;--st-5:#43a6cc;--st-6:#e8813f;
-  --rv-review:#ef9d45;--rv-changes:#ec6a6a;--rv-approved:#5b93e0;--rv-porting:#a283e3;--rv-shipped:#3fb075;--rv-verified:#93ab9d;
+  --rv-review:#ef9d45;--rv-changes:#ec6a6a;--rv-approved:#5b93e0;--rv-porting:#a283e3;--rv-shipped:#3fb075;--rv-verified:#93ab9d;--rv-suspended:#94a3b8;--rv-archived:#a8a29e;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:oklch(.145 0 0);--fg:oklch(.985 0 0);--side:oklch(.18 0 0);--card:oklch(.205 0 0);
@@ -30,7 +30,7 @@
   --hover:oklch(.24 0 0);--primary:oklch(.922 0 0);--primary-fg:oklch(.205 0 0);--ring:oklch(.6 0 0);
   --shadow:0 12px 34px oklch(0 0 0 / .5),0 2px 6px oklch(0 0 0 / .3);
   --st-1:#36a067;--st-2:#4b86dc;--st-3:#9670dc;--st-4:#d9578a;--st-5:#43a6cc;--st-6:#e8813f;
-  --rv-review:#ef9d45;--rv-changes:#ec6a6a;--rv-approved:#5b93e0;--rv-porting:#a283e3;--rv-shipped:#3fb075;--rv-verified:#93ab9d;
+  --rv-review:#ef9d45;--rv-changes:#ec6a6a;--rv-approved:#5b93e0;--rv-porting:#a283e3;--rv-shipped:#3fb075;--rv-verified:#93ab9d;--rv-suspended:#94a3b8;--rv-archived:#a8a29e;
   color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--fg)}
@@ -118,7 +118,7 @@ body.resizing .pn{pointer-events:none}
 .hint{font-size:12px;color:var(--muted-fg);border:1px dashed var(--border-strong);border-radius:8px;padding:6px 10px;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start}
 .hint svg{margin-top:2px}
 /* review layer */
-[data-rs="review"]{--c:var(--rv-review)}[data-rs="changes"]{--c:var(--rv-changes)}[data-rs="approved"]{--c:var(--rv-approved)}[data-rs="porting"]{--c:var(--rv-porting)}[data-rs="shipped"]{--c:var(--rv-shipped)}[data-rs="verified"]{--c:var(--rv-verified)}
+[data-rs="review"]{--c:var(--rv-review)}[data-rs="changes"]{--c:var(--rv-changes)}[data-rs="approved"]{--c:var(--rv-approved)}[data-rs="porting"]{--c:var(--rv-porting)}[data-rs="shipped"]{--c:var(--rv-shipped)}[data-rs="verified"]{--c:var(--rv-verified)}[data-rs="suspended"]{--c:var(--rv-suspended)}[data-rs="archived"]{--c:var(--rv-archived)}
 .rvp{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10.5px;font-weight:600;line-height:1.5;border-radius:999px;padding:0 7px 0 6px;white-space:nowrap;color:var(--c);background:color-mix(in oklch,var(--c) 11%,transparent);border:1px solid color-mix(in oklch,var(--c) 42%,transparent)}
 .pd{width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
 .rvp[data-rs="porting"] .pd{animation:rvPulse 1.6s ease-in-out infinite}
@@ -191,8 +191,7 @@ body.bdrag{cursor:grabbing;user-select:none}
 .bcol.vcol.open .bvx{grid-template-rows:1fr;opacity:1}
 .bvv{display:none}
 @media (min-width:1100px){
- #board{grid-template-columns:repeat(5,minmax(0,1fr)) 48px;transition:grid-template-columns .22s ease-out}
- #board.vopen{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #board{grid-template-columns:repeat(var(--live,5),minmax(0,1fr)) var(--tail,48px 48px);transition:grid-template-columns .22s ease-out}
  .bcol.vcol{overflow:hidden}
  .bcol.vcol:not(.open){padding-inline:4px}
  .bcol.vcol:not(.open) .bvt{flex-direction:column;align-items:center;gap:8px;padding:4px 0 8px}
@@ -321,15 +320,15 @@ const STR={
   off:'Saving review status needs a signed-in claude.ai viewer; showing default statuses.',offShort:'Saving review status needs a signed-in claude.ai viewer',
   loading:'Loading review status…',connecting:'Connecting to review data…',error:'Lost the connection to review data; reload the page and try again. Statuses may be out of date.',errorShort:'Lost the connection to review data; reload the page and try again',
   stale:'Cannot reach review data right now; statuses may be out of date.',
-  mPorting:'Being ported into the app',mShipped:'Live in the app: check it there, then press Accept; press Request changes to reopen it',mVerified:'Accepted, no longer tracked; press Request changes to reopen it',
+  archive:'Archive',archiveTitle:'Close this item; it stays on the board for the record',mSuspended:'Paused: the note says which feature affects it. Archive it, or press Request changes to keep it going',mArchived:'Archived, kept for the record; press Request changes to reopen it',mPorting:'Being ported into the app',mShipped:'Live in the app: check it there, then press Accept; press Request changes to reopen it',mVerified:'Accepted, no longer tracked; press Request changes to reopen it',
   mApproved:'Approved, queued for porting',mChanges:'Changes requested; it comes back to Review when Claude has revised the demo',
   yourRequest:'Your requested change',note:'Note',approveTitle:'Approve this demo and queue it for porting',acceptTitle:'Checked in the app: mark it verified and stop tracking',notReview:'This item is not waiting for review',
   errReadOnly:'You do not have permission to change review status; view only',errQuota:'Review data is full; cannot save',errRetry:'Not saved, please try again',errUnconfirmed:'The save was not confirmed; reload the page and check this item’s status',
   boardIntro:'One card per demo feature. Approve or request changes; Claude ports approved items in order and updates the status here. Click a card to open its feature.',
   noItems:'No items',expand:'Expand',collapseCol:'Collapse',changeReq:'Change request',demoError:'This demo hit an error: {m}',
   stageNote:'The panel is a simulation; nothing here touches real data.',dragCard:'Click to open · drag to another column to change its status',paneWidth:'Pane width',fill:'Fill',split:'Drag to set the demo pane width · ←/→ 10 px, Shift 50 px · double-click: default',prev:'Previous feature',next:'Next feature',
-  st:{review:'Review',changes:'Changes requested',approved:'Approved',porting:'Porting',shipped:'Shipped',verified:'Verified'},
-  help:{review:'A new or revised demo waiting for you',changes:'You asked for changes; Claude revises the demo and sends it back to Review',approved:'You approved it; queued to be ported into the app',porting:'Claude is porting it into the app',shipped:'Live in the app; waiting for you to check it there',verified:'You checked it in the app; no longer tracked (Request changes reopens it)'}},
+  st:{suspended:'Paused',archived:'Archived',review:'Review',changes:'Changes requested',approved:'Approved',porting:'Porting',shipped:'Shipped',verified:'Verified'},
+  help:{suspended:'A newer feature changes this design, so Claude paused it; the note says which. Archive it, or press Request changes to keep it going',archived:'You archived it: kept for the record, no longer tracked (Request changes reopens it)',review:'A new or revised demo waiting for you',changes:'You asked for changes; Claude revises the demo and sends it back to Review',approved:'You approved it; queued to be ported into the app',porting:'Claude is porting it into the app',shipped:'Live in the app; waiting for you to check it there',verified:'You checked it in the app; no longer tracked (Request changes reopens it)'}},
  'zh-TW':{lang:'語言',auto:'自動',viewGroup:'檢視',views:{feat:'功能',board:'審閱看板'},themeGroup:'主題',themes:{'':'系統',light:'淺色',dark:'深色'},
   summary:'審閱狀態',summaryAria:'依審閱狀態篩選',onlyReview:'只看待審',onlyReviewTitle:'只列出等你審閱的功能',
   chipTitle:'只列出「{s}」，再按一次取消',chipAria:'{s}：{n} 項，點一下只列出這些',emptyFilter:'沒有符合這個狀態的功能。再按一次上方的狀態即可取消篩選。',
@@ -340,15 +339,15 @@ const STR={
   off:'審閱狀態需要登入 claude.ai 才能儲存；目前顯示預設狀態。',offShort:'審閱狀態需要登入 claude.ai 才能儲存',
   loading:'正在載入審閱狀態…',connecting:'正在連線審閱資料…',error:'審閱資料的連線中斷了，重新整理頁面再試；狀態可能不是最新。',errorShort:'審閱資料的連線中斷了，重新整理頁面再試',
   stale:'暫時連不到審閱資料，顯示的狀態可能不是最新。',
-  mPorting:'移植中',mShipped:'已上線：在應用程式確認過就按『驗收』；若要再改請按『需要修改』',mVerified:'已驗收，不再追蹤；若要重開請按『需要修改』',
+  archive:'封存',archiveTitle:'結案，留在看板上當紀錄',mSuspended:'已暫停：備註寫了是哪個功能影響它。按『封存』結案，或按『需要修改』讓它繼續',mArchived:'已封存，留作紀錄；若要重開請按『需要修改』',mPorting:'移植中',mShipped:'已上線：在應用程式確認過就按『驗收』；若要再改請按『需要修改』',mVerified:'已驗收，不再追蹤；若要重開請按『需要修改』',
   mApproved:'已核可，排隊等移植',mChanges:'已要求修改，等 Claude 改好會回到待審',
   yourRequest:'你要求的修改',note:'備註',approveTitle:'核可這個示範，排入移植',acceptTitle:'在應用程式確認過了：標成已驗收，不再追蹤',notReview:'這一項不在待審狀態',
   errReadOnly:'你沒有修改審閱狀態的權限，只能檢視',errQuota:'審閱資料已滿，無法再儲存',errRetry:'沒有存到，請再試一次',errUnconfirmed:'沒有確認到已儲存；請重新整理頁面，檢查這一項的狀態',
   boardIntro:'每個示範功能一張卡片。你核可或要求修改，Claude 依序移植並在這裡更新狀態。點卡片打開那個功能。',
   noItems:'沒有項目',expand:'展開',collapseCol:'收起',changeReq:'修改要求',demoError:'這個示範出錯了：{m}',
   stageNote:'面板只是示範模擬，不會動到真實資料。',dragCard:'點擊開啟 · 拖到另一欄可改變狀態',paneWidth:'面板寬度',fill:'填滿',split:'拖曳調整展示區寬度 · ←/→ 10 px，Shift 50 px · 雙擊：預設',prev:'上一個功能',next:'下一個功能',
-  st:{review:'待審',changes:'需修改',approved:'已核可',porting:'移植中',shipped:'已上線',verified:'已驗收'},
-  help:{review:'新的或剛改過的示範，等你看',changes:'你要求修改，Claude 依備註改示範後會送回待審',approved:'你核可了，排隊等移植到應用程式',porting:'Claude 正在移植到應用程式',shipped:'已在應用程式上線，等你在應用程式驗收',verified:'你在應用程式驗收過了，不再追蹤（按『需要修改』可重開）'}},
+  st:{suspended:'暫停',archived:'已封存',review:'待審',changes:'需修改',approved:'已核可',porting:'移植中',shipped:'已上線',verified:'已驗收'},
+  help:{suspended:'較新的功能改到這個設計，Claude 先暫停它，備註寫了是哪個。按『封存』結案，或按『需要修改』讓它繼續',archived:'你封存了：留作紀錄，不再追蹤（按『需要修改』可重開）',review:'新的或剛改過的示範，等你看',changes:'你要求修改，Claude 依備註改示範後會送回待審',approved:'你核可了，排隊等移植到應用程式',porting:'Claude 正在移植到應用程式',shipped:'已在應用程式上線，等你在應用程式驗收',verified:'你在應用程式驗收過了，不再追蹤（按『需要修改』可重開）'}},
  'zh-CN':{lang:'语言',auto:'自动',viewGroup:'视图',views:{feat:'功能',board:'审阅看板'},themeGroup:'主题',themes:{'':'系统',light:'浅色',dark:'深色'},
   summary:'审阅状态',summaryAria:'按审阅状态筛选',onlyReview:'只看待审',onlyReviewTitle:'只列出等你审阅的功能',
   chipTitle:'只列出“{s}”，再点一次取消',chipAria:'{s}：{n} 项，点一下只列出这些',emptyFilter:'没有符合这个状态的功能。再点一次上方的状态即可取消筛选。',
@@ -359,15 +358,15 @@ const STR={
   off:'审阅状态需要登录 claude.ai 才能保存；当前显示默认状态。',offShort:'审阅状态需要登录 claude.ai 才能保存',
   loading:'正在加载审阅状态…',connecting:'正在连接审阅数据…',error:'审阅数据的连接中断了，刷新页面再试；状态可能不是最新。',errorShort:'审阅数据的连接中断了，刷新页面再试',
   stale:'暂时连不上审阅数据，显示的状态可能不是最新。',
-  mPorting:'移植中',mShipped:'已上线：在应用里确认过就点“验收”；如果还要改请点“需要修改”',mVerified:'已验收，不再跟踪；如需重新打开请点“需要修改”',
+  archive:'归档',archiveTitle:'结案，留在看板上作为记录',mSuspended:'已暂停：备注写了是哪个功能影响它。点“归档”结案，或点“需要修改”让它继续',mArchived:'已归档，留作记录；如需重新打开请点“需要修改”',mPorting:'移植中',mShipped:'已上线：在应用里确认过就点“验收”；如果还要改请点“需要修改”',mVerified:'已验收，不再跟踪；如需重新打开请点“需要修改”',
   mApproved:'已批准，排队等待移植',mChanges:'已要求修改，Claude 改好后会回到待审',
   yourRequest:'你要求的修改',note:'备注',approveTitle:'批准这个演示，排入移植',acceptTitle:'在应用里确认过了：标为已验收，不再跟踪',notReview:'这一项不在待审状态',
   errReadOnly:'你没有修改审阅状态的权限，只能查看',errQuota:'审阅数据已满，无法再保存',errRetry:'没有保存成功，请再试一次',errUnconfirmed:'没有确认到已保存；请刷新页面，检查这一项的状态',
   boardIntro:'每个演示功能一张卡片。你批准或要求修改，Claude 依次移植并在这里更新状态。点卡片打开那个功能。',
   noItems:'没有项目',expand:'展开',collapseCol:'收起',changeReq:'修改要求',demoError:'这个演示出错了：{m}',
   stageNote:'面板只是演示模拟，不会改动真实数据。',dragCard:'点击打开 · 拖到另一栏可改变状态',paneWidth:'面板宽度',fill:'填满',split:'拖动调整展示区宽度 · ←/→ 10 px，Shift 50 px · 双击：默认',prev:'上一个功能',next:'下一个功能',
-  st:{review:'待审',changes:'需修改',approved:'已批准',porting:'移植中',shipped:'已上线',verified:'已验收'},
-  help:{review:'新的或刚改过的演示，等你看',changes:'你要求修改，Claude 按备注改演示后会送回待审',approved:'你批准了，排队等待移植到应用',porting:'Claude 正在移植到应用',shipped:'已在应用上线，等你在应用里验收',verified:'你在应用里验收过了，不再跟踪（点“需要修改”可重新打开）'}},
+  st:{suspended:'暂停',archived:'已归档',review:'待审',changes:'需修改',approved:'已批准',porting:'移植中',shipped:'已上线',verified:'已验收'},
+  help:{suspended:'较新的功能改到这个设计，Claude 先暂停了它，备注写了是哪个。点“归档”结案，或点“需要修改”让它继续',archived:'你归档了：留作记录，不再跟踪（点“需要修改”可重新打开）',review:'新的或刚改过的演示，等你看',changes:'你要求修改，Claude 按备注改演示后会送回待审',approved:'你批准了，排队等待移植到应用',porting:'Claude 正在移植到应用',shipped:'已在应用上线，等你在应用里验收',verified:'你在应用里验收过了，不再跟踪（点“需要修改”可重新打开）'}},
  ja:{lang:'言語',auto:'自動',viewGroup:'表示',views:{feat:'機能',board:'レビューボード'},themeGroup:'テーマ',themes:{'':'システム',light:'ライト',dark:'ダーク'},
   summary:'レビュー状況',summaryAria:'レビュー状況で絞り込む',onlyReview:'レビュー待ちのみ',onlyReviewTitle:'レビュー待ちの機能だけを表示',
   chipTitle:'「{s}」だけを表示（もう一度押すと解除）',chipAria:'{s}：{n} 件。押すとこれだけを表示',emptyFilter:'この状況の機能はありません。上の状況をもう一度押すと絞り込みを解除します。',
@@ -378,15 +377,15 @@ const STR={
   off:'レビュー状況の保存には claude.ai へのサインインが必要です。既定の状況を表示しています。',offShort:'レビュー状況の保存には claude.ai へのサインインが必要です',
   loading:'レビュー状況を読み込み中…',connecting:'レビューデータに接続中…',error:'レビューデータとの接続が切れました。ページを再読み込みしてください。状況が古い可能性があります。',errorShort:'レビューデータとの接続が切れました。ページを再読み込みしてください',
   stale:'レビューデータに接続できません。表示中の状況は古い可能性があります。',
-  mPorting:'アプリへ移植中',mShipped:'リリース済み：アプリで確認したら「検収」を、さらに直す場合は「修正を依頼」を押してください',mVerified:'検収済み。追跡は終了しました（「修正を依頼」で再開できます）',
+  archive:'アーカイブ',archiveTitle:'完了にして、記録としてボードに残す',mSuspended:'一時停止中：影響する機能はメモを参照。「アーカイブ」で終えるか、「修正を依頼」で続けてください',mArchived:'アーカイブ済み。記録として残します。再開するには「修正を依頼」',mPorting:'アプリへ移植中',mShipped:'リリース済み：アプリで確認したら「検収」を、さらに直す場合は「修正を依頼」を押してください',mVerified:'検収済み。追跡は終了しました（「修正を依頼」で再開できます）',
   mApproved:'承認済み。移植の順番待ちです',mChanges:'修正を依頼しました。Claude がデモを直すとレビュー待ちに戻ります',
   yourRequest:'依頼した修正',note:'メモ',approveTitle:'このデモを承認して移植待ちにする',acceptTitle:'アプリで確認済み：検収済みにして追跡を終える',notReview:'この項目はレビュー待ちではありません',
   errReadOnly:'レビュー状況を変更する権限がありません（閲覧のみ）',errQuota:'レビューデータが上限に達し、保存できません',errRetry:'保存できませんでした。もう一度お試しください',errUnconfirmed:'保存を確認できませんでした。ページを再読み込みして、この項目の状況を確かめてください',
   boardIntro:'デモ機能ごとに 1 枚のカードです。承認または修正を依頼すると、Claude が順に移植し、ここで状況を更新します。カードを押すとその機能を開きます。',
   noItems:'項目なし',expand:'展開',collapseCol:'閉じる',changeReq:'修正依頼',demoError:'このデモでエラーが発生しました：{m}',
   stageNote:'パネルはデモ用の再現で、実データには触れません。',dragCard:'クリックで開く · 別の列へドラッグで状態を変更',paneWidth:'パネル幅',fill:'全幅',split:'ドラッグで表示領域の幅を調整 · ←/→ 10 px、Shift 50 px · ダブルクリック：既定',prev:'前の機能',next:'次の機能',
-  st:{review:'レビュー待ち',changes:'要修正',approved:'承認済み',porting:'移植中',shipped:'リリース済み',verified:'検収済み'},
-  help:{review:'新規または直したデモ。確認をお待ちしています',changes:'修正を依頼済み。Claude がメモに沿ってデモを直し、レビュー待ちに戻します',approved:'承認済み。アプリへの移植待ち',porting:'Claude がアプリへ移植中',shipped:'アプリでリリース済み。アプリでの検収待ち',verified:'アプリで検収済み。追跡終了（「修正を依頼」で再開）'}},
+  st:{suspended:'一時停止',archived:'アーカイブ済み',review:'レビュー待ち',changes:'要修正',approved:'承認済み',porting:'移植中',shipped:'リリース済み',verified:'検収済み'},
+  help:{suspended:'新しい機能がこの設計を変えるため、Claude が一時停止しました（どれかはメモ参照）。「アーカイブ」で終えるか、「修正を依頼」で続けてください',archived:'アーカイブ済み：記録として残し、追跡しません（「修正を依頼」で再開）',review:'新規または直したデモ。確認をお待ちしています',changes:'修正を依頼済み。Claude がメモに沿ってデモを直し、レビュー待ちに戻します',approved:'承認済み。アプリへの移植待ち',porting:'Claude がアプリへ移植中',shipped:'アプリでリリース済み。アプリでの検収待ち',verified:'アプリで検収済み。追跡終了（「修正を依頼」で再開）'}},
 };
 function detectLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']).map(x=>String(x).toLowerCase());
   for(const l of ls){if(l.startsWith('zh')){return /(tw|hk|mo|hant)/.test(l)?'zh-TW':'zh-CN'}if(l.startsWith('ja'))return 'ja';if(l.startsWith('en'))return 'en'}return 'en'}
@@ -494,10 +493,13 @@ feat({id:'sample-menu',stage:'next',title:'Sample: “More” menu grows from it
    REVIEW LAYER — shared by every board; no project content below.
    DB (runtime capability `db`):
    features/<featureId> = {status, note, updatedAt}
-     page writes approved / changes (+note) / verified; Claude writes review / porting / shipped
+     page writes approved / changes (+note) / verified / archived; Claude writes review / porting / shipped / suspended
    changes/<docId>      = {feature, version, summary, at}   Claude only; newest first
    ===================================================================== */
-const RS_ORDER=['review','changes','approved','porting','shipped','verified'];
+const RS_ORDER=['review','suspended','changes','approved','porting','shipped','verified','archived'];
+/* closed statuses: folded away in the list and on the board, opened on demand */
+const TAIL=['verified','archived'];
+const tailKey=(where,s)=>where+s[0].toUpperCase()+s.slice(1)+'Open';
 const RV={db:null,mode:'loading',docs:{},changes:[],got:{features:false,changes:false},stale:false,readOnly:false,busy:false,busyKind:'',writeErr:'',pending:null,filter:null,view:'feat',histOpen:false,formOpen:false};
 const STAGE=Object.fromEntries(STAGES.map(s=>[s.id,s]));
 const stageOf=f=>STAGE[f.stage]||{id:f.stage,label:f.stage,color:'--st-6'};
@@ -528,9 +530,9 @@ function buildIndex(){
   stagesInOrder().forEach(sid=>{const fs=F.filter(f=>f.stage===sid);if(!fs.length)return;const s=stageOf(fs[0]);
     html+=`<div class="ixr" data-g="${esc(sid)}"><div><h3><span class="dot" style="--c:var(${s.color})"></span>${esc(s.label)} <span class="muted gc" style="font-weight:400">${fs.length}</span></h3></div></div>`+
       fs.map(f=>`<div class="ixr" data-row="${esc(f.id)}"><div><button type="button" data-id="${esc(f.id)}"><span class="dot" style="--c:var(${s.color})" title="${esc(s.label)}"></span><span class="t">${esc(f.title)}</span>${pill(statusOf(f.id))}</button></div></div>`).join('')});
-  const vo=store.get('ixVerifiedOpen',false);
-  html+=`<div class="ixr shut" inert data-g="verified"><div><button type="button" class="ixvt" data-rs="verified" aria-expanded="${vo}">${I('check','pc')}${esc(t('st.verified'))} <span class="gc">0</span>${I('chevD','chev')}</button></div></div>`+
-    stagesInOrder().flatMap(sid=>F.filter(f=>f.stage===sid)).map(f=>`<div class="ixr shut" inert data-vrow="${esc(f.id)}"><div><button type="button" data-id="${esc(f.id)}"><span class="dot" style="--c:var(${stageOf(f).color})"></span><span class="t">${esc(f.title)}</span>${pill('verified')}</button></div></div>`).join('');
+  TAIL.forEach(ts=>{const vo=store.get(tailKey('ix',ts),false);
+    html+=`<div class="ixr shut" inert data-g="${ts}"><div><button type="button" class="ixvt" data-rs="${ts}" aria-expanded="${vo}">${pdOf(ts)}${esc(t('st.'+ts))} <span class="gc">0</span>${I('chevD','chev')}</button></div></div>`+
+      stagesInOrder().flatMap(sid=>F.filter(f=>f.stage===sid)).map(f=>`<div class="ixr shut" inert data-vrow="${ts}:${esc(f.id)}"><div><button type="button" data-id="${esc(f.id)}"><span class="dot" style="--c:var(${stageOf(f).color})"></span><span class="t">${esc(f.title)}</span>${pill(ts)}</button></div></div>`).join('')});
   html+=`<div class="ixr ixempty shut" inert><div><p>${esc(t('emptyFilter'))}</p></div></div>`;
   $('#idx').innerHTML=html;
   $$('#idx [data-id]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===curId)));
@@ -538,21 +540,21 @@ function buildIndex(){
 function applyIndex(){
   const nav=$('#idx');let any=false;
   stagesInOrder().forEach(sid=>{const fs=F.filter(f=>f.stage===sid);if(!fs.length)return;let n=0;
-    fs.forEach(f=>{const st=statusOf(f.id),show=st!=='verified'&&(!RV.filter||st===RV.filter);if(show)n++;
+    fs.forEach(f=>{const st=statusOf(f.id),show=!TAIL.includes(st)&&(!RV.filter||st===RV.filter);if(show)n++;
       const row=$(`.ixr[data-row="${CSS.escape(f.id)}"]`,nav);setShut(row,!show);
       const p=$('.rvp',row);if(p&&p.dataset.rs!==st){p.outerHTML=pill(st,'bump')}});
-    const g=$(`.ixr[data-g="${CSS.escape(sid)}"]`,nav);setShut(g,!n);$('.gc',g).textContent=RV.filter?n:fs.filter(f=>statusOf(f.id)!=='verified').length;if(n)any=true});
-  const vb=$('.ixvt',nav),vo=vb.getAttribute('aria-expanded')==='true';let vn=0;
-  F.forEach(f=>{const v=statusOf(f.id)==='verified'&&(!RV.filter||RV.filter==='verified');if(v)vn++;setShut($(`.ixr[data-vrow="${CSS.escape(f.id)}"]`,nav),!(v&&vo))});
-  setShut($('.ixr[data-g="verified"]',nav),!vn);$('.gc',vb).textContent=vn;if(vn)any=true;
+    const g=$(`.ixr[data-g="${CSS.escape(sid)}"]`,nav);setShut(g,!n);$('.gc',g).textContent=RV.filter?n:fs.filter(f=>!TAIL.includes(statusOf(f.id))).length;if(n)any=true});
+  TAIL.forEach(ts=>{const vb=$(`.ixvt[data-rs="${ts}"]`,nav),vo=vb.getAttribute('aria-expanded')==='true';let vn=0;
+    F.forEach(f=>{const v=statusOf(f.id)===ts&&(!RV.filter||RV.filter===ts);if(v)vn++;setShut($(`.ixr[data-vrow="${ts}:${CSS.escape(f.id)}"]`,nav),!(v&&vo))});
+    setShut($(`.ixr[data-g="${ts}"]`,nav),!vn);$('.gc',vb).textContent=vn;if(vn)any=true});
   setShut($('.ixempty',nav),any);
 }
 function buildSelect(){
   const sel=$('#idxSel');let opts='';
-  stagesInOrder().forEach(sid=>{const live=F.filter(f=>f.stage===sid&&statusOf(f.id)!=='verified'&&(!RV.filter||statusOf(f.id)===RV.filter||f.id===curId));if(!live.length)return;
+  stagesInOrder().forEach(sid=>{const live=F.filter(f=>f.stage===sid&&!TAIL.includes(statusOf(f.id))&&(!RV.filter||statusOf(f.id)===RV.filter||f.id===curId));if(!live.length)return;
     opts+=`<optgroup label="${esc(stageOf(live[0]).label)}">${live.map(f=>`<option value="${esc(f.id)}">${esc(f.title)} (${esc(t('st.'+statusOf(f.id)))})</option>`).join('')}</optgroup>`});
-  const ver=stagesInOrder().flatMap(sid=>F.filter(f=>f.stage===sid)).filter(f=>statusOf(f.id)==='verified'&&(!RV.filter||RV.filter==='verified'||f.id===curId));
-  if(ver.length)opts+=`<optgroup label="${esc(t('st.verified'))}">${ver.map(f=>`<option value="${esc(f.id)}">${esc(f.title)}</option>`).join('')}</optgroup>`;
+  TAIL.forEach(ts=>{const ver=stagesInOrder().flatMap(sid=>F.filter(f=>f.stage===sid)).filter(f=>statusOf(f.id)===ts&&(!RV.filter||RV.filter===ts||f.id===curId));
+    if(ver.length)opts+=`<optgroup label="${esc(t('st.'+ts))}">${ver.map(f=>`<option value="${esc(f.id)}">${esc(f.title)}</option>`).join('')}</optgroup>`});
   sel.innerHTML=opts;if(curId)sel.value=curId;
 }
 function renderSummary(){
@@ -580,7 +582,7 @@ function reviewShell(){return `<div class="rv" id="rv"><h4>${esc(t('review'))}</
 </div>`}
 function bindReview(){
   const rv=$('#rv');if(!rv)return;const ta=$('#rvTa',rv);
-  $('.rvok',rv).onclick=()=>{const s=statusOf(curId),d=RV.docs[curId];if(s==='shipped')writeStatus(curId,'verified',d&&typeof d.note==='string'?d.note:'');else writeStatus(curId,'approved','')};
+  $('.rvok',rv).onclick=()=>{const s=statusOf(curId),d=RV.docs[curId],keep=d&&typeof d.note==='string'?d.note:'';if(s==='shipped')writeStatus(curId,'verified',keep);else if(s==='suspended')writeStatus(curId,'archived',keep);else writeStatus(curId,'approved','')};
   $('.rvchg',rv).onclick=()=>{if(RV.formOpen){closeForm(false);return}openForm()};
   $('.rvcancel',rv).onclick=()=>closeForm(true);
   $('.rvsend',rv).onclick=sendForm;
@@ -603,11 +605,11 @@ function updateReview(){
   const lt=lastTime(id);$('.rvtime',rv).innerHTML=lt?`${I('clock')} ${esc(t('lastChange',{t:fmtTime(lt)}))}`:esc(t('noChange'));
   const w=canWrite();
   const ok=$('.rvok',rv),chg=$('.rvchg',rv);
-  const acc=s==='shipped'||s==='verified';
-  ok.disabled=!w||s==='approved'||s==='porting'||s==='verified';chg.disabled=!w;
-  ok.title=acc?t('acceptTitle'):(ok.disabled&&w?t('notReview'):t('approveTitle'));
-  ok.lastChild.textContent=RV.busy&&(RV.busyKind==='approved'||RV.busyKind==='verified')?t('saving'):(acc?t('accept'):t('approve'));
-  showBtn(ok,s!=='verified');
+  const acc=s==='shipped'||s==='verified',arc=s==='suspended'||s==='archived';
+  ok.disabled=!w||s==='approved'||s==='porting'||s==='verified'||s==='archived';chg.disabled=!w;
+  ok.title=arc?t('archiveTitle'):acc?t('acceptTitle'):(ok.disabled&&w?t('notReview'):t('approveTitle'));
+  ok.lastChild.textContent=RV.busy&&['approved','verified','archived'].includes(RV.busyKind)?t('saving'):(arc?t('archive'):acc?t('accept'):t('approve'));
+  showBtn(ok,!TAIL.includes(s));
   if(!w&&RV.formOpen&&RV.mode!=='live')closeForm(false);
   let msg='',icon='info';
   if(RV.mode==='off'){msg=t('offShort');icon='lock'}
@@ -617,11 +619,13 @@ function updateReview(){
   else if(s==='porting')msg=t('mPorting');
   else if(s==='shipped')msg=t('mShipped');
   else if(s==='verified')msg=t('mVerified');
+  else if(s==='suspended')msg=t('mSuspended');
+  else if(s==='archived')msg=t('mArchived');
   else if(s==='approved')msg=t('mApproved');
   else if(s==='changes')msg=t('mChanges');
   const mb=$('.rvmsg',rv);if(msg)$('p',mb).innerHTML=I(icon)+`<span>${esc(msg)}</span>`;setShut(mb,!msg);
   const nw=$('.rvnotew',rv),note=d&&typeof d.note==='string'?d.note.trim():'';
-  if(note){const n=$('.rvnote',nw);n.style.setProperty('--c',`var(--rv-${s==='changes'?'changes':'approved'})`);n.innerHTML=`<span class="lb">${esc(s==='changes'?t('yourRequest'):t('note'))}</span>${esc(note)}`}
+  if(note){const n=$('.rvnote',nw);n.style.setProperty('--c',`var(--rv-${s==='changes'||s==='suspended'||s==='archived'?s:'approved'})`);n.innerHTML=`<span class="lb">${esc(s==='changes'?t('yourRequest'):t('note'))}</span>${esc(note)}`}
   setShut(nw,!note);
   const ch=changesOf(id),h=$('.rvhist',rv);
   const item=c=>`<div class="hi"><span class="rvver">${esc(fmtVer(c.version)||'—')}</span><span>${esc(c.summary||'')}</span><span class="tm">${esc(fmtTime(c.at))}</span></div>`;
@@ -659,13 +663,20 @@ async function writeStatus(id,status,note){
 function boardCard(f){const c=changesOf(f.id)[0],d=RV.docs[f.id];
   const sum=c?`<span class="rvver">${esc(fmtVer(c.version)||'—')}</span> ${esc(c.summary||'')}`:(d&&d.note?`${esc(d.status==='changes'?t('changeReq'):t('note'))}: ${esc(d.note)}`:esc(t('noHistory')));
   return `<button type="button" class="bcard${RV.moving&&RV.moving.id===f.id?' bsaving':''}" data-id="${esc(f.id)}" title="${esc(t('dragCard'))}">${stageChip(f)}<div class="bt">${esc(f.title)}</div><div class="bs">${sum}</div></button>`}
+/* wide screens: one track per open column; a folded closed column is a 48 px strip */
+function tailGrid(host){
+  const live=RS_ORDER.filter(s=>!TAIL.includes(s)&&(s!=='suspended'||F.some(f=>statusOf(f.id)===s))).length;
+  host.style.setProperty('--live',live);
+  host.style.setProperty('--tail',TAIL.map(s=>store.get(tailKey('board',s),false)?'minmax(0,1fr)':'48px').join(' '))}
 function renderBoard(){
   const host=$('#board');const visible=RV.view==='board'&&!RM.matches;const first={};
   if(visible)$$('.bcard',host).forEach(c=>first[c.dataset.id]=c.getBoundingClientRect());
   if(RV.dropFrom){first[RV.dropFrom.id]=RV.dropFrom.rect;RV.dropFrom=null}
-  const vo=store.get('boardVerifiedOpen',false);host.classList.toggle('vopen',vo);
-  host.innerHTML=RS_ORDER.map(s=>{const fs=F.filter(f=>statusOf(f.id)===s);
-    if(s==='verified')return `<section class="bcol vcol${vo?' open':''}" data-rs="verified" aria-label="${esc(t('st.verified'))}"><button type="button" class="bvt" aria-expanded="${vo}" title="${esc((vo?t('collapseCol'):t('expand'))+' · '+t('st.verified'))} (${fs.length})">${pill(s)}<span class="bvn">${fs.length}</span><span class="bvv">${I('check','pc')}<b>${fs.length}</b><span>${esc(t('st.verified'))}</span></span>${I('chevD','chev')}</button><div class="bvx"${vo?'':' inert'}><div>${fs.length?fs.map(boardCard).join(''):`<div class="bempty">${esc(t('noItems'))}</div>`}</div></div></section>`;
+  /* 暫停 / Paused is rare: its column shows only while it holds a card */
+  const cols=RS_ORDER.filter(s=>s!=='suspended'||F.some(f=>statusOf(f.id)===s));
+  tailGrid(host);
+  host.innerHTML=cols.map(s=>{const fs=F.filter(f=>statusOf(f.id)===s);
+    if(TAIL.includes(s)){const vo=store.get(tailKey('board',s),false);return `<section class="bcol vcol${vo?' open':''}" data-rs="${s}" aria-label="${esc(t('st.'+s))}"><button type="button" class="bvt" aria-expanded="${vo}" title="${esc((vo?t('collapseCol'):t('expand'))+' · '+t('st.'+s))} (${fs.length})">${pill(s)}<span class="bvn">${fs.length}</span><span class="bvv">${pdOf(s)}<b>${fs.length}</b><span>${esc(t('st.'+s))}</span></span>${I('chevD','chev')}</button><div class="bvx"${vo?'':' inert'}><div>${fs.length?fs.map(boardCard).join(''):`<div class="bempty">${esc(t('noItems'))}</div>`}</div></div></section>`}
     return `<section class="bcol" data-rs="${s}" aria-label="${esc(t('st.'+s))}"><h3>${pill(s)}<span class="muted">${fs.length}</span></h3>${fs.length?fs.map(boardCard).join(''):`<div class="bempty">${esc(t('noItems'))}</div>`}</section>`}).join('');
   if(!visible||!Object.keys(first).length)return;
   $$('.bcard',host).forEach(c=>{const a=first[c.dataset.id],b=c.getBoundingClientRect();if(!a)return;const dx=a.left-b.left,dy=a.top-b.top;
@@ -739,12 +750,12 @@ $('#langSel').addEventListener('change',()=>setLang($('#langSel').value));
 
 /* wiring (once) */
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)showView(b.dataset.view)});
-$('#idx').addEventListener('click',e=>{const tg=e.target.closest('.ixvt');if(tg){const o=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',String(o));store.set('ixVerifiedOpen',o);applyIndex();
-    if(o)later(210,()=>{const last=[...$$('#idx .ixr[data-vrow]:not(.shut)')].pop();if(last)last.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})});return}
+$('#idx').addEventListener('click',e=>{const tg=e.target.closest('.ixvt');if(tg){const o=tg.getAttribute('aria-expanded')!=='true';tg.setAttribute('aria-expanded',String(o));store.set(tailKey('ix',tg.dataset.rs),o);applyIndex();
+    if(o)later(210,()=>{const last=[...$$(`#idx .ixr[data-vrow^="${tg.dataset.rs}:"]:not(.shut)`)].pop();if(last)last.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})});return}
   const b=e.target.closest('[data-id]');if(b)select(b.dataset.id)});
 $('#idxSel').addEventListener('change',()=>select($('#idxSel').value));
-$('#board').addEventListener('click',e=>{const tg=e.target.closest('.bvt');if(tg){const o=tg.getAttribute('aria-expanded')!=='true';store.set('boardVerifiedOpen',o);const col=tg.closest('.vcol'),bx=$('.bvx',col);
-    tg.setAttribute('aria-expanded',String(o));col.classList.toggle('open',o);$('#board').classList.toggle('vopen',o);if(o)bx.removeAttribute('inert');else bx.setAttribute('inert','');
+$('#board').addEventListener('click',e=>{const tg=e.target.closest('.bvt');if(tg){const o=tg.getAttribute('aria-expanded')!=='true',col=tg.closest('.vcol'),bx=$('.bvx',col);store.set(tailKey('board',col.dataset.rs),o);
+    tg.setAttribute('aria-expanded',String(o));col.classList.toggle('open',o);tailGrid($('#board'));if(o)bx.removeAttribute('inert');else bx.setAttribute('inert','');
     if(o)later(230,()=>col.scrollIntoView({block:'nearest',inline:'nearest',behavior:RM.matches?'auto':'smooth'}));return}
   const b=e.target.closest('.bcard');if(!b||$('#board').dataset.swallow)return;select(b.dataset.id,true);showView('feat')});
 /* drag a card to another column: the user's own status change, written like a review click.

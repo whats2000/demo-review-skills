@@ -13,7 +13,7 @@ This plugin moves those questions to where they can be answered:
 - **Before code:** the user operates a working demo (clicks, keys, motion incl. exits, light and dark, their real pane width) and approves it per feature. Designs start from how familiar apps do it and from measurements of the real UI.
 - **After code:** an item is `shipped` only with live evidence from the real app — measurements, per-frame motion samples, both themes, the user's widths — and `verified` only when the user accepts it there.
 
-A review board (a claude.ai Artifact page with a shared database) tracks each feature through six statuses, so nothing slips between "tests pass" and "the user is satisfied".
+A review board (a claude.ai Artifact page with a shared database) tracks each feature through eight statuses, so nothing slips between "tests pass" and "the user is satisfied".
 
 ## What's inside
 
@@ -83,6 +83,8 @@ review ──Approve──► approved ──port dispatched──► porting �
 | `review` · `porting` · `shipped` | Claude (`shipped` only with live evidence) |
 | `approved` · `changes` | the user, in the board |
 | `verified` | the user in the board, or Claude when the user says in chat that this item is accepted |
+| `suspended` | Claude, when a newer feature changes the item's design (the note names it) |
+| `archived` | the user in the board (Archive on a suspended item), or Claude when the user says in chat that this item is archived. Tickets are never deleted |
 
 ## With superpowers
 

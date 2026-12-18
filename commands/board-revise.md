@@ -35,5 +35,8 @@ were done when the demo was first built and still hold.
    (`references/board-setup.md`).
 6. One pinned `batch`: the next `changes/<id>-v<N>` row (summary: what
    changed in answer to the request) and `features/<id>` → `review`,
-   `note: ""`.
-7. Give the user the link with `#<id>` and what changed, then stop.
+   `note: ""`. If the revision now changes the design of another open
+   ticket, set that one `suspended` in the same batch, `note`:
+   `Affected by <id>: <what changes>`.
+7. Give the user the link with `#<id>`, what changed and any ticket you
+   suspended, then stop.

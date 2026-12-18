@@ -30,5 +30,12 @@ Limit to these feature ids if given: `$ARGUMENTS`.
    - The user said in chat that a named `shipped` item is accepted → set
      `verified` (pinned). Never on your own judgement; vague praise → ask
      which items.
+   - `suspended` → nothing; it waits for the user. A port still running on
+     it finishes its current step and stops. List it in the report.
+   - `archived` → nothing. The user said in chat that a named item is
+     archived → set `archived` (pinned). Never delete a ticket.
+   - An open ticket whose design a newer one changes, still not
+     `suspended` → set it `suspended` (pinned), `note`:
+     `Affected by <id>: <what changes>`.
 5. Report a short table: item, status before → after, what you did, and
    what the user should look at next.

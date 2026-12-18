@@ -12,8 +12,9 @@ Summarize this project's review board. Read-only: change nothing.
    when their stage has `shipped:true`).
 3. Reply with counts per status, then the items grouped in this order, each
    with its title, stage and latest `changes` summary or `note`:
-   - **Waiting for the user:** `review`, `shipped` (needs their check).
+   - **Waiting for the user:** `review`, `suspended` (archive it or keep it
+     going; say which feature affects it), `shipped` (needs their check).
    - **Waiting for Claude:** `changes` (with the requested change), `approved`.
    - **In progress:** `porting`.
-   - **Done:** `verified` (count only, unless asked).
+   - **Done:** `verified`, `archived` (counts only, unless asked).
 4. End with the board link and the single most useful next step.

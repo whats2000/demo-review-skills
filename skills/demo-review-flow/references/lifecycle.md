@@ -1,6 +1,6 @@
 # Ticket lifecycle
 
-Part of demo-review-flow: the six statuses, who may set each, the database, and how to write it safely.
+Part of demo-review-flow: the eight statuses, who may set each, the database, and how to write it safely.
 
 ## State machine
 
@@ -10,6 +10,9 @@ review ──Approve──► approved ──port dispatched──► porting �
  │   └──Request changes──► changes                  └─── bug on shipped item ──┘  │                  │
  └────── demo revised ────────┘  ▲                       (also from verified)     │                  │
                                  └───────────── Request changes (reopen) ─────────┴──────────────────┘
+
+any open item ──a newer feature changes its design──► suspended ──Archive──► archived
+                                                         └──Request changes──► changes ◄──reopen──┘
 ```
 
 Every allowed transition:
@@ -18,6 +21,9 @@ Every allowed transition:
 - `approved → porting` (Claude) · `porting → shipped` (Claude, live evidence)
 - `shipped → verified` (user) · `shipped | verified → changes` (user reopens)
 - `shipped | verified → porting` (Claude, a reported bug that does not change the look)
+- `review | changes | approved | porting | shipped → suspended` (Claude, when a newer feature changes this item's design; `note` names that feature and what it changes)
+- `suspended → archived` (user: Archive) · `suspended → changes` (user keeps it going; `note` says how) · `archived → changes` (user reopens)
+- `any → archived` (user only; Claude only to record that the user said in chat that this named item is archived)
 - `any → changes` (Claude, recording a Request changes the user made in chat: a discussion that ends in revising an item's demo is that request; a port of the same item may keep running)
 
 | Status | Means | Set by | When |
@@ -28,6 +34,12 @@ Every allowed transition:
 | `porting` | a port (or a fix of a shipped item) is in progress | Claude | when the porting agent is dispatched |
 | `shipped` | live in the app; waits for the user's check | Claude | only after the live check produced evidence |
 | `verified` | the user checked it in the real app; tracking ends | user (page), or Claude when the user says in chat that this item is accepted | never on Claude's own judgement |
+| `suspended` | a newer feature changes this item's design; it waits for the user to archive it or keep it going | Claude | when a new or revised demo, or a port, changes what this item shows or how it is operated. `note`: `Affected by <feature id>: <what changes>` |
+| `archived` | closed without being accepted (replaced, dropped, overruled); kept for the record | user (page: Archive on a `suspended` item, or a drag), or Claude when the user says in chat that this item is archived | never on Claude's own judgement |
+
+**Never delete a ticket.** Its demo, notes and `changes` rows are the record of why the design is what it is. A ticket that is no longer wanted is `archived` by the user. When you think one is obsolete, set it `suspended` with the reason and let the user archive it.
+
+**A `suspended` item is frozen.** No revision, no new port. A port already running on it finishes the step it is on, commits, and stops; tell the user what landed. The user's Request changes on it is the go-ahead, with the note as the request.
 
 Claude never sets `approved` or `changes` (those are the user's decisions), except to record a decision the user stated in chat for a named item — then write it and say so. A chat discussion that ends in revising an item's demo is such a decision: a Request changes.
 
@@ -43,7 +55,7 @@ A reported bug on a `shipped` or `verified` item that does not change the look: 
 
 | Path | Fields | Written by |
 |---|---|---|
-| `features/<featureId>` | `status` (one of the six), `note` (string; the user's change request, or Claude's shipped note), `updatedAt` (ISO time) | page (user) and Claude |
+| `features/<featureId>` | `status` (one of the eight), `note` (string; the user's change request, or Claude's shipped note), `updatedAt` (ISO time) | page (user) and Claude |
 | `changes/<docId>` | `feature`, `version` (number), `summary` (one user-facing line), `at` (ISO time) | Claude only |
 
 `changes` doc ids: `<featureId>-v<N>`. The page shows them newest first as the revision history, and the latest one on the board card. Summaries are for the user: what they will see differently, in their language.
