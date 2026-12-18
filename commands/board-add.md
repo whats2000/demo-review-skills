@@ -13,6 +13,9 @@ Add or revise a feature demo on this project's review board: `$ARGUMENTS`.
    and `changes`.
 4. If `$ARGUMENTS` names an existing feature id in `changes` status, its
    `note` is the user's request: revise the demo to answer every point.
+   An existing feature in any other status (the user asked in chat): set it
+   to `changes` now (pinned), with a one-line `note` of what is being
+   revised, so the board shows the work in progress.
    Otherwise this is a new feature.
 5. Follow add-feature.md in order: reference apps first (record placement,
    keys, motion), measure the real UI read-only at the config's widths, fit
