@@ -65,13 +65,17 @@ framework, same components, same styles, always the latest UI.
 - **Never merged, never cherry-picked.** A mirror demo validates the UX in the front end, like any demo. Writing
   it in the product's framework does not make it product code: the port is written in the product branch to the
   product's standard (`port-brief.md`), reading `git diff demo/mirror..demo/<id>` for what changed where.
-- **On the board:** the build is published under `features/<id>/` (index.html + assets) and the item's `feat()`
-  renders it in an `<iframe>`, with its ticket text as usual and one line naming the mirror commit it was built on.
+- **On the board:** the build is published under `features/<id>/` (index.html + assets + `meta.json`) and the
+  item's `feat()` renders it with `render(host, ctx){ ctx.mirror(host, '<id>') }`: an `<iframe>` under one line
+  read from `meta.json`, naming the commit it was built from, its base and the product HEAD, red when the base is
+  stale. Write `meta.json` right after the build; it refuses a stale base:
+  `uv run --no-project python <skill>/scripts/mirror_meta.py --repo <demo worktree> --id <id> --product <product branch> --dist <build dir> [--on demo/<base-id>]`.
   The iframe is `width: 100%` of the demo pane, so the board's pane-width buttons and splitter set the demo's
   viewport: the user checks every width there, and nobody else sweeps widths.
   A revision rebuilds and republishes only `features/<id>/`, and removes the previous build's hashed assets
-  under `features/<id>/` in the same publish (list the artifact's files; every old asset not in the new build
-  goes in `remove`). Without it the board keeps every build ever made.
+  under `features/<id>/` in the same publish. Save the board's `list_files` answer to a file, then
+  `uv run --no-project python <skill>/scripts/mirror_publish.py --id <id> --dist <build dir> --listing <file>`
+  prints the `files` and `remove` to pass to `publish_files`. Without it the board keeps every build ever made.
 - **Retire the worktree** of a demo once its item is `shipped`; the branch stays as the record.
 - The project config names the mirror path, the build command and the publish line (template below).
 

@@ -116,6 +116,8 @@ body.resizing .pn{pointer-events:none}
 .btn[disabled]:hover{background:var(--card)}.btn.pri[disabled]:hover{background:var(--primary)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--muted-fg);border:1px dashed var(--border-strong);border-radius:8px;padding:6px 10px;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start}
+.mir-meta{font-size:12px;margin:0 0 6px}.mir-meta.mir-stale{color:var(--rv-changes)}
+.mir-if{width:100%;height:clamp(520px,78vh,760px);border:1px solid var(--border);border-radius:8px;background:var(--bg)}
 .hint svg{margin-top:2px}
 /* review layer */
 [data-rs="review"]{--c:var(--rv-review)}[data-rs="changes"]{--c:var(--rv-changes)}[data-rs="approved"]{--c:var(--rv-approved)}[data-rs="porting"]{--c:var(--rv-porting)}[data-rs="shipped"]{--c:var(--rv-shipped)}[data-rs="verified"]{--c:var(--rv-verified)}[data-rs="suspended"]{--c:var(--rv-suspended)}[data-rs="archived"]{--c:var(--rv-archived)}
@@ -325,7 +327,7 @@ const STR={
   yourRequest:'Your requested change',note:'Note',approveTitle:'Approve this demo and queue it for porting',acceptTitle:'Checked in the app: mark it verified and stop tracking',notReview:'This item is not waiting for review',
   errReadOnly:'You do not have permission to change review status; view only',errQuota:'Review data is full; cannot save',errRetry:'Not saved, please try again',errUnconfirmed:'The save was not confirmed; reload the page and check this item’s status',
   boardIntro:'One card per demo feature. Approve or request changes; Claude ports approved items in order and updates the status here. Click a card to open its feature.',
-  noItems:'No items',expand:'Expand',collapseCol:'Collapse',changeReq:'Change request',demoError:'This demo hit an error: {m}',
+  noItems:'No items',expand:'Expand',collapseCol:'Collapse',changeReq:'Change request',demoError:'This demo hit an error: {m}',mirrorBuilt:'Built from {c} on {b} {bc}; product {p}',mirrorStale:'Built on an old base: it lacks the product\'s {p}',mirrorNoMeta:'No build info (meta.json)',
   stageNote:'The panel is a simulation; nothing here touches real data.',dragCard:'Click to open · drag to another column to change its status',paneWidth:'Pane width',fill:'Fill',split:'Drag to set the demo pane width · ←/→ 10 px, Shift 50 px · double-click: default',prev:'Previous feature',next:'Next feature',
   st:{suspended:'Paused',archived:'Archived',review:'Review',changes:'Changes requested',approved:'Approved',porting:'Porting',shipped:'Shipped',verified:'Verified'},
   help:{suspended:'A newer feature changes this design, so Claude paused it; the note says which. Archive it, or press Request changes to keep it going',archived:'You archived it: kept for the record, no longer tracked (Request changes reopens it)',review:'A new or revised demo waiting for you',changes:'You asked for changes; Claude revises the demo and sends it back to Review',approved:'You approved it; queued to be ported into the app',porting:'Claude is porting it into the app',shipped:'Live in the app; waiting for you to check it there',verified:'You checked it in the app; no longer tracked (Request changes reopens it)'}},
@@ -344,7 +346,7 @@ const STR={
   yourRequest:'你要求的修改',note:'備註',approveTitle:'核可這個示範，排入移植',acceptTitle:'在應用程式確認過了：標成已驗收，不再追蹤',notReview:'這一項不在待審狀態',
   errReadOnly:'你沒有修改審閱狀態的權限，只能檢視',errQuota:'審閱資料已滿，無法再儲存',errRetry:'沒有存到，請再試一次',errUnconfirmed:'沒有確認到已儲存；請重新整理頁面，檢查這一項的狀態',
   boardIntro:'每個示範功能一張卡片。你核可或要求修改，Claude 依序移植並在這裡更新狀態。點卡片打開那個功能。',
-  noItems:'沒有項目',expand:'展開',collapseCol:'收起',changeReq:'修改要求',demoError:'這個示範出錯了：{m}',
+  noItems:'沒有項目',expand:'展開',collapseCol:'收起',changeReq:'修改要求',demoError:'這個示範出錯了：{m}',mirrorBuilt:'用 {c} 建，起點 {b} {bc}；產品 {p}',mirrorStale:'起點太舊：沒有包含產品的 {p}',mirrorNoMeta:'沒有建置資訊（meta.json）',
   stageNote:'面板只是示範模擬，不會動到真實資料。',dragCard:'點擊開啟 · 拖到另一欄可改變狀態',paneWidth:'面板寬度',fill:'填滿',split:'拖曳調整展示區寬度 · ←/→ 10 px，Shift 50 px · 雙擊：預設',prev:'上一個功能',next:'下一個功能',
   st:{suspended:'暫停',archived:'已封存',review:'待審',changes:'需修改',approved:'已核可',porting:'移植中',shipped:'已上線',verified:'已驗收'},
   help:{suspended:'較新的功能改到這個設計，Claude 先暫停它，備註寫了是哪個。按『封存』結案，或按『需要修改』讓它繼續',archived:'你封存了：留作紀錄，不再追蹤（按『需要修改』可重開）',review:'新的或剛改過的示範，等你看',changes:'你要求修改，Claude 依備註改示範後會送回待審',approved:'你核可了，排隊等移植到應用程式',porting:'Claude 正在移植到應用程式',shipped:'已在應用程式上線，等你在應用程式驗收',verified:'你在應用程式驗收過了，不再追蹤（按『需要修改』可重開）'}},
@@ -363,7 +365,7 @@ const STR={
   yourRequest:'你要求的修改',note:'备注',approveTitle:'批准这个演示，排入移植',acceptTitle:'在应用里确认过了：标为已验收，不再跟踪',notReview:'这一项不在待审状态',
   errReadOnly:'你没有修改审阅状态的权限，只能查看',errQuota:'审阅数据已满，无法再保存',errRetry:'没有保存成功，请再试一次',errUnconfirmed:'没有确认到已保存；请刷新页面，检查这一项的状态',
   boardIntro:'每个演示功能一张卡片。你批准或要求修改，Claude 依次移植并在这里更新状态。点卡片打开那个功能。',
-  noItems:'没有项目',expand:'展开',collapseCol:'收起',changeReq:'修改要求',demoError:'这个演示出错了：{m}',
+  noItems:'没有项目',expand:'展开',collapseCol:'收起',changeReq:'修改要求',demoError:'这个演示出错了：{m}',mirrorBuilt:'用 {c} 构建，起点 {b} {bc}；产品 {p}',mirrorStale:'起点太旧：没有包含产品的 {p}',mirrorNoMeta:'没有构建信息（meta.json）',
   stageNote:'面板只是演示模拟，不会改动真实数据。',dragCard:'点击打开 · 拖到另一栏可改变状态',paneWidth:'面板宽度',fill:'填满',split:'拖动调整展示区宽度 · ←/→ 10 px，Shift 50 px · 双击：默认',prev:'上一个功能',next:'下一个功能',
   st:{suspended:'暂停',archived:'已归档',review:'待审',changes:'需修改',approved:'已批准',porting:'移植中',shipped:'已上线',verified:'已验收'},
   help:{suspended:'较新的功能改到这个设计，Claude 先暂停了它，备注写了是哪个。点“归档”结案，或点“需要修改”让它继续',archived:'你归档了：留作记录，不再跟踪（点“需要修改”可重新打开）',review:'新的或刚改过的演示，等你看',changes:'你要求修改，Claude 按备注改演示后会送回待审',approved:'你批准了，排队等待移植到应用',porting:'Claude 正在移植到应用',shipped:'已在应用上线，等你在应用里验收',verified:'你在应用里验收过了，不再跟踪（点“需要修改”可重新打开）'}},
@@ -382,7 +384,7 @@ const STR={
   yourRequest:'依頼した修正',note:'メモ',approveTitle:'このデモを承認して移植待ちにする',acceptTitle:'アプリで確認済み：検収済みにして追跡を終える',notReview:'この項目はレビュー待ちではありません',
   errReadOnly:'レビュー状況を変更する権限がありません（閲覧のみ）',errQuota:'レビューデータが上限に達し、保存できません',errRetry:'保存できませんでした。もう一度お試しください',errUnconfirmed:'保存を確認できませんでした。ページを再読み込みして、この項目の状況を確かめてください',
   boardIntro:'デモ機能ごとに 1 枚のカードです。承認または修正を依頼すると、Claude が順に移植し、ここで状況を更新します。カードを押すとその機能を開きます。',
-  noItems:'項目なし',expand:'展開',collapseCol:'閉じる',changeReq:'修正依頼',demoError:'このデモでエラーが発生しました：{m}',
+  noItems:'項目なし',expand:'展開',collapseCol:'閉じる',changeReq:'修正依頼',demoError:'このデモでエラーが発生しました：{m}',mirrorBuilt:'{c} からビルド、ベース {b} {bc}、製品 {p}',mirrorStale:'古いベース：製品の {p} を含んでいません',mirrorNoMeta:'ビルド情報なし（meta.json）',
   stageNote:'パネルはデモ用の再現で、実データには触れません。',dragCard:'クリックで開く · 別の列へドラッグで状態を変更',paneWidth:'パネル幅',fill:'全幅',split:'ドラッグで表示領域の幅を調整 · ←/→ 10 px、Shift 50 px · ダブルクリック：既定',prev:'前の機能',next:'次の機能',
   st:{suspended:'一時停止',archived:'アーカイブ済み',review:'レビュー待ち',changes:'要修正',approved:'承認済み',porting:'移植中',shipped:'リリース済み',verified:'検収済み'},
   help:{suspended:'新しい機能がこの設計を変えるため、Claude が一時停止しました（どれかはメモ参照）。「アーカイブ」で終えるか、「修正を依頼」で続けてください',archived:'アーカイブ済み：記録として残し、追跡しません（「修正を依頼」で再開）',review:'新規または直したデモ。確認をお待ちしています',changes:'修正を依頼済み。Claude がメモに沿ってデモを直し、レビュー待ちに戻します',approved:'承認済み。アプリへの移植待ち',porting:'Claude がアプリへ移植中',shipped:'アプリでリリース済み。アプリでの検収待ち',verified:'アプリで検収済み。追跡終了（「修正を依頼」で再開）'}},
@@ -417,7 +419,16 @@ function toast(msg,action,fn){
   clearTimeout(toastTimer);toastTimer=setTimeout(close,3200);
 }
 /* what every feature's render(host, ctx) receives */
-const CTX={onKey,onCleanup,later,toast,setPanelTop,I,H,esc,$,$$,mod,RM,panel:PN};
+/* a mirror demo (board-setup.md, "Mirror demos"): its build in an iframe, with one line from its meta.json naming the
+   commit it was built from and whether it contains the product's latest HEAD */
+function mirror(host,id,o={}){
+  host.innerHTML=`<p class="mir-meta muted" aria-live="polite"></p><iframe class="mir-if" src="features/${esc(id)}/index.html" title="${esc(o.title||id)}"></iframe>`;
+  const line=$('.mir-meta',host);
+  fetch(`features/${encodeURIComponent(id)}/meta.json`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(m=>{
+    if(!m){line.textContent=t('mirrorNoMeta');return}
+    line.textContent=t('mirrorBuilt',{c:m.commit,b:m.base,bc:m.base_commit,p:`${m.product} ${m.product_head}`});
+    if(!m.current){line.classList.add('mir-stale');line.textContent+=' · '+t('mirrorStale',{p:m.product_head})}})}
+const CTX={onKey,onCleanup,later,toast,setPanelTop,I,H,esc,$,$$,mod,RM,panel:PN,mirror};
 /* the demo pane's width: a preset button, or any width dragged on the splitter; the row always shows the pane's real width */
 function renderPaneWidths(){const el=$('#paneW');el.hidden=false;
   const cur=store.get('pane',0);

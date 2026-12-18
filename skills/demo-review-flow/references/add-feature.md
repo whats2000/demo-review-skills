@@ -85,7 +85,7 @@ Before the principles audit (§4a), operate it yourself in the page (headless is
 
 ## 4a. Principles audit
 
-Fill this before the user test (§4b) and paste it in the handover. Evidence comes from the running demo, headless is fine. A row with no evidence, or with your opinion as evidence, is a fail: fix the demo and measure again.
+Fill this before the user test (§4b) and paste it in the handover. Evidence comes from the running demo, headless is fine: `node <skill>/scripts/audit.mjs <config.json>` (run where `playwright` resolves) takes the URL, sizes (with the board pane), themes, steps and named selectors, and prints rects, page and element scrolling, per-frame transition samples and errors for each size and theme. A row with no evidence, or with your opinion as evidence, is a fail: fix the demo and measure again.
 
 | Section of `ui-principles.md` | Evidence to record |
 |---|---|
