@@ -33,6 +33,9 @@ the change there as maintainable code, in the product's own structure,
 types and tests. You may read the demo's code to
 see how it handled a case; never copy-paste it, move demo files into the
 product, wire the demo to real data, or serve the demo as the product.
+<For a mirror demo: its changes are `git diff demo/mirror..demo/<id>` —
+read it for which components change and how; write the port in the product
+branch; never merge or cherry-pick the demo branch.>
 
 The demo is a sketch of the change, not of the whole product. Keep:
 <name the shipped behaviours the demo does not show — keyboard paths,

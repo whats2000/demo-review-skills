@@ -2,6 +2,10 @@
 
 Part of demo-review-flow, steps 1–7: reference, measure, fit into what exists, build the demo, principles audit, user test, record it.
 
+**With a mirror** (the config has a "Mirror demos" section, `board-setup.md`): the demo is a branch `demo/<id>` that
+edits the product's real components on the latest UI. §2 is skipped (the mirror is the real UI) and §3's markup is
+the product's own; the `feat()` entry only frames the build in an iframe. §1, §1b, §4 and §5 apply as written.
+
 ## 1. Reference first
 
 Before drawing anything, look up how the apps the user already knows do it. The project config lists them per area; if the area is new, pick the two most familiar apps for that job (an editor → the user's main notes/docs app; find → browsers, VS Code; table borders → Word, Google Docs) and add them to the config.
@@ -53,7 +57,7 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 `ctx` gives `onKey`, `onCleanup`, `later` (reduced-motion aware timeout), `toast(msg, action?, fn?)`, `setPanelTop(html)`, `I(icon)`, `H(html)`, `esc`, `$`, `$$`, `mod(e)`, `RM`, `panel`. The template's sample feature is a complete, working example of a menu with enter and exit motion.
 
-**The demo's code is disposable.** Write it the fastest way that shows the behaviour completely. Give it no test suite, no refactoring and no review: operate it and screenshot it. It is never maintained, never served as the product and never copied into it. The port rebuilds the behaviour in the product's codebase. Design it to `ui-principles.md`.
+**The demo's code is disposable.** Write it the fastest way that shows the behaviour completely. Give it no test suite, no refactoring and no review: operate it and screenshot it. It is never maintained, never served as the product and never copied into it. The port rebuilds the behaviour in the product's codebase. Design it to `ui-principles.md`. This holds for a mirror demo too: it is written in the product's framework, but it stays on its branch, never merged or cherry-picked.
 
 `try` / `expect` / `follow` are what the user reads while testing, and `expect` later becomes the port's acceptance list — write each `expect` so it can be checked in the real app.
 
@@ -111,4 +115,4 @@ Not this file: a revision follows `/board-revise` (`commands/board-revise.md`). 
 
 ## One file per feature
 
-Write each feature's `feat()` in its own file (`features/<id>.js`, and `.css` if it has styles), so a revision changes and publishes that file alone (`board-setup.md`, "Split board").
+Write each feature's `feat()` in its own file (`features/<id>.js`, and `.css` if it has styles), so a revision changes and publishes that file alone (`board-setup.md`, "Split board"). A mirror demo's build goes in `features/<id>/` and is republished alone the same way.

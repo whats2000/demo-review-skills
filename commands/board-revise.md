@@ -16,12 +16,17 @@ were done when the demo was first built and still hold.
    control or a new place on screen in the request gets its reference app
    and a measurement of the real UI; nothing else is redone. A request that
    amounts to a new feature → stop and use `/board-add`.
+   A mirror demo (`references/board-setup.md`, "Mirror demos"): move
+   `demo/mirror` to the product's latest HEAD, rebase `demo/<id>` onto it,
+   edit the components the request touches, and run the demo build. No
+   measurement: the mirror is the real UI.
 4. Check it runs: the page loads with no console errors and the changed path
    works. No audit, no measurement tables, no simulated users: the user
    reviews it.
 5. Publish only the changed files (`publish_files`, patch mode, on the live
-   version) when the board is split into files; a single-file board is
-   republished whole (`references/board-setup.md`).
+   version) when the board is split into files: the feature file, or a mirror
+   demo's `features/<id>/` build. A single-file board is republished whole
+   (`references/board-setup.md`).
 6. One pinned `batch`: the next `changes/<id>-v<N>` row (summary: what
    changed in answer to the request) and `features/<id>` → `review`,
    `note: ""`.

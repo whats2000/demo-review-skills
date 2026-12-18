@@ -42,6 +42,27 @@ A board whose demos sit inline in one page must be rebuilt and republished whole
 - Check once, headless, that the split page lists the same features as the single page with no console errors.
 - The project config names the build step, the files and the publish line.
 
+## Mirror demos (the product already has a component-based UI)
+
+Once the product's UI exists, a hand-written demo has to re-create it, and the copy drifts: styles that do not
+match, screens a version behind. Build demos instead as surgery on a mirror of the product's own front end: same
+framework, same components, same styles, always the latest UI.
+
+- **The mirror:** a worktree inside the project, e.g. `.worktrees/demo-mirror`, on branch `demo/mirror` = the product
+  branch's HEAD plus one commit that adds a demo build mode: fakes for the API client, the socket and the assets
+  (fake data is fine, no backend; mutating calls answer and change nothing), and a build that writes static files
+  with relative paths (e.g. `VITE_DEMO=1`, `base: './'`, into `demo-dist/`). No product file changes behaviour.
+- **One branch per demo:** `demo/<id>` off `demo/mirror`. The demo edits the real components that the change
+  touches, nothing else. Before building or revising, move `demo/mirror` to the product's latest HEAD and rebase
+  the demo branch onto it: a mirror going stale is normal, a demo shown on a stale UI is not.
+- **Never merged, never cherry-picked.** A mirror demo validates the UX in the front end, like any demo. Writing
+  it in the product's framework does not make it product code: the port is written in the product branch to the
+  product's standard (`port-brief.md`), reading `git diff demo/mirror..demo/<id>` for what changed where.
+- **On the board:** the build is published under `features/<id>/` (index.html + assets) and the item's `feat()`
+  renders it in an `<iframe>`, with its ticket text as usual and one line naming the mirror commit it was built on.
+  A revision rebuilds and republishes only `features/<id>/`.
+- The project config names the mirror path, the build command and the publish line (template below).
+
 ## Page contract (the template already follows it — keep it when editing)
 
 - No `<!doctype>`, `<html>`, `<head>` or `<body>`; the page starts with `<title>` (a 2–4 word name), then `<style>`, markup, `<script>`.
@@ -79,6 +100,10 @@ One file per project, checked in. Every session reads it first.
 ## Product code
 - Where the ports land: src/web/ — <language + framework the user chose>, built by `npm run build`
 - Demos are never served as the product nor copied into it
+
+## Mirror demos (once the product UI exists)
+- Mirror: .worktrees/demo-mirror, branch demo/mirror (product HEAD + the demo build mode); a demo is branch demo/<id>
+- Build: `pnpm build:demo` → demo-dist/; publish as features/<id>/ with `publish_files` (patch)
 
 ## Live app
 - URL: http://localhost:5173 (API :8000) — **REAL data: read-only browsing only**
