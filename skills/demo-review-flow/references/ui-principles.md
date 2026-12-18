@@ -30,6 +30,7 @@ Each section names a file in `principles/` that renders the right and the wrong 
 - **Targets big enough to hit:** at least 24 × 24 px for the mouse, 44 × 44 px for touch. An icon button's hit area is that size even when its glyph is smaller.
 - **The whole row is the target,** not just the small icon in it; hover shows it is clickable.
 - **A frequent task is one click on the thing itself;** a rare one is folded one step away.
+- **Consistency means the user can predict what a click does from what they see.** Design the click from what the user wants at that moment. Things that look alike act alike; a thing that looks different promises a different result.
 - **Ranges use a slider** (or a drag on the value), not a number box.
 
 ## Guidance · `principles/GuidancePrinciple.tsx`
