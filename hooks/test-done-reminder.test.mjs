@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gates, isGateRun } from './test-done-reminder.mjs';
+import { gates, inDemoWorktree, isDemoBranch, isGateRun } from './test-done-reminder.mjs';
 
 const cfg = '# x\n## Gates\n- `npm test -- <area>`, `npm run typecheck`\n- `uv run pytest -q`\n- `pnpm exec playwright test`\n\n## Notes\n- `pnpm exec vitest run`\n';
 
@@ -19,4 +19,17 @@ test('narrowed runs do not count', () => {
 });
 test('test commands outside the Gates section do not count', () => {
   assert.ok(!isGateRun('pnpm exec vitest run', gates(cfg)));
+});
+test('a run on a mirror demo branch is not product work', () => {
+  assert.ok(isDemoBranch('demo/plm2-incident-flyout'));
+  assert.ok(isDemoBranch('demo/mirror'));
+  assert.ok(!isDemoBranch('feat/ship-panel'));
+  assert.ok(!isDemoBranch('main'));
+  assert.ok(!isDemoBranch(''));
+});
+test('a run cd-ing into a mirror demo worktree is not product work', () => {
+  assert.ok(inDemoWorktree('cd /d/x/.worktrees/demo-mirror/panel && pnpm exec vitest run'));
+  assert.ok(inDemoWorktree('cd D:\\x\\.worktrees\\demo-mirror\\panel; npm test'));
+  assert.ok(!inDemoWorktree('cd /d/x/.worktrees/fix-a/panel && pnpm exec vitest run'));
+  assert.ok(!inDemoWorktree('pnpm exec vitest run'));
 });

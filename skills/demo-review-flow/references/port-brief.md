@@ -74,7 +74,9 @@ worse than the demo is not.
 ## 6. Live check (REQUIRED evidence)
 On <live app url or workspace copy>, at <widths> and 400 px, light and dark:
 - Measurements: the numbers the demo was built to (gutter, sizes,
-  alignment) measured in the real app, side by side with the demo's.
+  alignment) measured in the real app, side by side with the demo's. A
+  mirror demo was built on the real UI: compare the product build with the
+  demo build at the same widths instead.
 - Motion: sample every open and close path frame by frame (e.g. read
   opacity/transform/bounding box each animation frame, or ~16 ms
   screenshots) and show there is no frame where the element vanishes,

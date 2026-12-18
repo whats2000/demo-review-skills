@@ -17,11 +17,15 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
    keys, motion), measure the real UI read-only at the config's widths, fit
    it into what exists (today's path, existing carriers, each addition with
    its reason), then write the `feat()` entry (proposal only; a `Decision:`
-   line first when user content is kept/replaced/dropped) and make it
+   line first when user content is kept/replaced/dropped).
+   With a mirror (config "Mirror demos"): skip the measuring; the demo is a
+   `demo/<id>` branch off the refreshed mirror that edits the real
+   components, built and framed by the `feat()` entry. Either way, make it
    actually work (clicks, keys, motion incl. exits, light + dark, the config
    widths and 400 px). Then the user test (§4b): simulated users do the task
    on screenshots without hints; redesign until it holds.
-6. Publish back to the same URL, then one pinned `batch`: the next
+6. Publish back to the same URL (a split board: only the new files, and a
+   mirror demo's build as `features/<id>/`), then one pinned `batch`: the next
    `changes/<id>-v<N>` row and `features/<id>` → `review` with `note: ""`.
 7. Give the user the link with `#<id>`, what to look at and the user-test
    results (counts and quotes), then stop. No

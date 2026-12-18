@@ -3,7 +3,8 @@
 //  - the command is not one of the board config's test gates (`## Gates`),
 //    or narrows it to a file, a name filter or a node id;
 //  - HEAD has not moved since the last reminder for this project;
-//  - the hook runs inside a subagent (subagents never write the board).
+//  - the hook runs inside a subagent (subagents never write the board);
+//  - the run is on a mirror demo's branch (`demo/*`): demo work, not a port.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -19,6 +20,16 @@ export function gates(config) {
   return [...sec.matchAll(/`([^`]+)`/g)]
     .map((m) => m[1].split(/\s+--\s+<|\s+</)[0].trim())
     .filter((g) => TEST.test(g));
+}
+
+/** a mirror demo's branch (`demo/mirror`, `demo/<id>`): its test runs close out no board item */
+export function isDemoBranch(name) {
+  return /^demo\//.test(name ?? '');
+}
+
+/** a command that runs in a mirror demo's worktree (`.worktrees/demo-…`): the hook's cwd does not follow a `cd` */
+export function inDemoWorktree(cmd) {
+  return /\.worktrees[\\/]demo-/.test(cmd ?? '');
 }
 
 export function isGateRun(cmd, gateList) {
@@ -39,6 +50,10 @@ function main(ev) {
     .find((r) => existsSync(join(r, '.claude', 'demo-board.md')));
   if (!root) return;
   if (!isGateRun(cmd, gates(readFileSync(join(root, '.claude', 'demo-board.md'), 'utf8')))) return;
+  // run inside a mirror demo's worktree: demo work, not a port
+  let branch = '';
+  try { branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ev.cwd || root, encoding: 'utf8' }).trim(); } catch {}
+  if (isDemoBranch(branch) || inDemoWorktree(cmd)) return;
   let head = '';
   try { head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch {}
   const dir = join(tmpdir(), 'demo-review-skills');
