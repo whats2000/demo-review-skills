@@ -60,6 +60,8 @@ framework, same components, same styles, always the latest UI.
   product's standard (`port-brief.md`), reading `git diff demo/mirror..demo/<id>` for what changed where.
 - **On the board:** the build is published under `features/<id>/` (index.html + assets) and the item's `feat()`
   renders it in an `<iframe>`, with its ticket text as usual and one line naming the mirror commit it was built on.
+  The iframe is `width: 100%` of the demo pane, so the board's pane-width buttons and splitter set the demo's
+  viewport: the user checks every width there, and nobody else sweeps widths.
   A revision rebuilds and republishes only `features/<id>/`.
 - The project config names the mirror path, the build command and the publish line (template below).
 
