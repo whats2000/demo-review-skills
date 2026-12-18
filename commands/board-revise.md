@@ -25,9 +25,9 @@ were done when the demo was first built and still hold.
    dispatching an agent costs it a fresh read of everything.
 4. Check it runs: the page loads with no console errors and the changed path
    works, once, at one width. No audit, no measurement tables, no simulated
-   users, no sweep of widths and themes: write the layout responsive the
-   ordinary way; the user reviews it, switching widths with the board's
-   pane-width buttons, and the port guarantees them. A brief for a
+   users, no sweep of widths and themes. The change is still designed for the
+   config's widths and narrow docking while it is written; it is just not
+   verified width by width (the port does that). A brief for a
    revision says this too; it never asks for more.
 5. Publish only the changed files (`publish_files`, patch mode, on the live
    version) when the board is split into files: the feature file, or a mirror
