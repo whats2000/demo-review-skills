@@ -16,7 +16,8 @@ from pathlib import Path
 
 
 def git(repo: str, *args: str, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=check)
+    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", check=check)
 
 
 def main() -> int:
