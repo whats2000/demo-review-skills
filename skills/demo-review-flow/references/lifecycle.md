@@ -18,18 +18,18 @@ Every allowed transition:
 - `approved → porting` (Claude) · `porting → shipped` (Claude, live evidence)
 - `shipped → verified` (user) · `shipped | verified → changes` (user reopens)
 - `shipped | verified → porting` (Claude, a reported bug that does not change the look)
-- `any → changes` (Claude, the moment it starts revising an item's demo, whatever asked for it; a port of the same item may keep running)
+- `any → changes` (Claude, recording a Request changes the user made in chat: a discussion that ends in revising an item's demo is that request; a port of the same item may keep running)
 
 | Status | Means | Set by | When |
 |---|---|---|---|
 | `review` | a new or revised demo waits for the user | Claude | after publishing the demo and its `changes` row |
-| `changes` | the user wants it different, or its demo is being revised; `note` says how | user (page), or Claude | Request changes; also reopens `shipped` / `verified`. Claude sets it, with a one-line `note` of what is being revised, in the same turn a demo revision starts, so the board never shows a demo being changed as untouched |
+| `changes` | the user wants it different; `note` says how | user (page), or Claude for a request made in chat | Request changes; also reopens `shipped` / `verified`. A chat discussion that leads to revising a demo is a Request changes made in chat: record it as `changes`, `note` = what was asked, before the revision starts, so the board shows it as the page would |
 | `approved` | the design is accepted; queued to port | user (page) | Approve on a `review` item |
 | `porting` | a port (or a fix of a shipped item) is in progress | Claude | when the porting agent is dispatched |
 | `shipped` | live in the app; waits for the user's check | Claude | only after the live check produced evidence |
 | `verified` | the user checked it in the real app; tracking ends | user (page), or Claude when the user says in chat that this item is accepted | never on Claude's own judgement |
 
-Claude never sets `approved` (the user's decision), except to record a decision the user stated in chat for a named item — then write it and say so. Claude sets `changes` only when it records such a decision or starts revising the item's demo.
+Claude never sets `approved` or `changes` (those are the user's decisions), except to record a decision the user stated in chat for a named item — then write it and say so. A chat discussion that ends in revising an item's demo is such a decision: a Request changes.
 
 No `features` doc = `shipped` if the feature's stage has `shipped:true`, else `review`.
 
