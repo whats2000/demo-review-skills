@@ -1,9 +1,9 @@
 ---
-description: Add a feature demo to the review board, or revise one the user asked to change, and send it to review
-argument-hint: "<feature to demo, or an existing feature id>"
+description: Add a new feature demo to the review board and send it to review (to change an existing one, use board-revise)
+argument-hint: "<feature to demo>"
 ---
 
-Add or revise a feature demo on this project's review board: `$ARGUMENTS`.
+Add a new feature demo to this project's review board: `$ARGUMENTS`.
 
 1. Invoke the `demo-review-skills:demo-review-flow` skill. Read
    `references/add-feature.md` and `references/lifecycle.md`.
@@ -11,14 +11,9 @@ Add or revise a feature demo on this project's review board: `$ARGUMENTS`.
 3. Resume the board (`references/board-setup.md`, "Resume a board"): Artifact
    `read` the URL, edit the saved copy, and `ArtifactData list` `features`
    and `changes`.
-4. If `$ARGUMENTS` names an existing feature id in `changes` status, its
-   `note` is the user's request: revise the demo to answer every point.
-   An existing feature in any other status: the user asked for the change in
-   chat, which is a Request changes. Record it first (pinned): `changes`,
-   `note` = what they asked; then revise.
-   Otherwise this is a new feature.
-5. A revision: follow add-feature.md "Revising after `changes`" only (change
-   what the note asks, check it runs, go to 6). A new feature: follow add-feature.md in order: reference apps first (record placement,
+4. If `$ARGUMENTS` names an existing feature, this is a revision: use
+   `/board-revise` instead and stop here. Otherwise this is a new feature.
+5. Follow add-feature.md in order: reference apps first (record placement,
    keys, motion), measure the real UI read-only at the config's widths, fit
    it into what exists (today's path, existing carriers, each addition with
    its reason), then write the `feat()` entry (proposal only; a `Decision:`

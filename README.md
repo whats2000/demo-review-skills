@@ -27,7 +27,7 @@ A review board (a claude.ai Artifact page with a shared database) tracks each fe
 | `skills/demo-review-flow/references/port-brief.md` | The brief for a porting agent: differences first, keep shipped behaviour, live evidence, live-data safety |
 | `skills/demo-review-flow/references/superpowers-integration.md` | Hand-offs with brainstorming, writing-plans, subagent-driven-development, verification, branch finishing |
 | `skills/demo-review-flow/assets/board-template.html` | The generic board: review layer, feature registry, demo panel, one sample feature; UI in en / zh-TW / zh-CN / ja |
-| `commands/` | `/board-init`, `/board-add`, `/board-sync`, `/board-status` |
+| `commands/` | `/board-init`, `/board-add`, `/board-revise`, `/board-sync`, `/board-status` |
 | `docs/examples/paperhub-demo-board.md` | A filled project config |
 
 ## Installation
@@ -60,7 +60,8 @@ The board needs a claude.ai account with Artifacts and the `db` runtime capabili
 /board-init "Notes demo board"     # board + .claude/demo-board.md
 /board-add  table style switch     # reference → measure → demo → status: review
    …the user opens the link, tries it, presses Approve or Request changes…
-/board-sync                        # approved → port at once; changes → revise demo
+/board-revise table-style "smaller icon"  # change only what was asked, publish that file → review
+/board-sync                        # approved → port at once; changes → board-revise
    …port lands with live evidence → status: shipped; user checks the real app, presses Accept…
 /board-status                      # what waits for whom
 ```

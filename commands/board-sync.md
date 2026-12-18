@@ -19,7 +19,7 @@ Limit to these feature ids if given: `$ARGUMENTS`.
      One porting agent per file area: queue items whose files overlap a
      running port. Large ports (data, export, migration) get a plan first,
      dispatched without waiting.
-   - `changes` → revise the demo per its `note` (the `/board-add` steps).
+   - `changes` → revise the demo per its `note` (the `/board-revise` steps).
    - `porting` with a finished port → check its live evidence; with full
      evidence set `shipped` + note + `changes` row; without it, send the
      agent back for the evidence. Either way, rewrite its `note` now to

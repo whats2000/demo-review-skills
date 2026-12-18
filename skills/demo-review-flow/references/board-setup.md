@@ -33,6 +33,15 @@ The local copy is gone between sessions; the published page is the source.
 4. Publish with `url` = the same board URL and the saved file as `file_path`. Omit `capabilities` and `icon` (a redeploy keeps them). A conflict hands you the newer version: merge onto it, never `force`.
 5. `ArtifactData` `list` `features` and `changes` to see the current state before writing anything.
 
+## Split board (one file per feature)
+
+A board whose demos sit inline in one page must be rebuilt and republished whole for every change. Split it once the board holds more than a few features:
+
+- `index.html`: the template with the `feat()` entries and the review layer taken out, and a small loader in their place that loads, in order and never from cache (`?v=<time>`), the shared shell files, each `features/<id>.js` (and its `.css`), then the review layer as its own file. Top-level `const`/`function` in classic scripts share one global scope, so the entries keep working as they did inline.
+- Publish all files once with `publish_files`. From then on a revision publishes only its feature file (patch mode, on the live version); `index.html` changes only when a feature is added or removed.
+- Check once, headless, that the split page lists the same features as the single page with no console errors.
+- The project config names the build step, the files and the publish line.
+
 ## Page contract (the template already follows it — keep it when editing)
 
 - No `<!doctype>`, `<html>`, `<head>` or `<body>`; the page starts with `<title>` (a 2–4 word name), then `<style>`, markup, `<script>`.
