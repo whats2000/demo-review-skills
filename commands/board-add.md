@@ -24,13 +24,14 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
    actually work (clicks, keys, motion incl. exits, light + dark, laid
    out for the config's widths and narrow docking while you write it; not
    verified width by width, which is the port's job). Then the user test (§4b): simulated users do the task
-   on screenshots without hints; redesign until it holds.
+   on screenshots without hints; redesign until it holds. Config
+   `User test: owner`, or the user says they review it themselves → skip it.
 6. Publish back to the same URL (a split board: only the new files, and a
    mirror demo's build as `features/<id>/`), then one pinned `batch`: the next
    `changes/<id>-v<N>` row and `features/<id>` → `review` with `note: ""`.
    In the same batch, set each open ticket whose design this one changes
    `suspended` (pinned), `note`: `Affected by <id>: <what changes>`.
 7. Give the user the link with `#<id>`, what to look at and the user-test
-   results (counts and quotes), and the tickets you suspended (the user
+   results (counts and quotes; or "no simulated-user test: you review it"), and the tickets you suspended (the user
    archives them or presses Request changes), then stop. No
    product code for this item until it is `approved`.

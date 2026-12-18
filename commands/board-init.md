@@ -18,7 +18,9 @@ Set up a demo review board for this project. Board title: `$ARGUMENTS` (if blank
    - a workspace-copy setup for checks that change data (ports, data path,
      start command), or "none yet";
    - gate commands (from CLAUDE.md, package.json, pyproject, Makefile);
-   - the spec file a shipped port updates.
+   - the spec file a shipped port updates;
+   - user test: `simulated` (default) or `owner` (they review demos
+     themselves, faster to ship).
 4. Create the board from the template exactly as `board-setup.md` says:
    copy, set `BOARD` + `STAGES`, keep the sample feature only if there is no
    first real feature yet, publish with `capabilities: {"db": {}}`.

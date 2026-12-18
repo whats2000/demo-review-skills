@@ -107,6 +107,10 @@ One file per project, checked in. Every session reads it first.
 - Mirror: .worktrees/demo-mirror, branch demo/mirror (product HEAD + the demo build mode); a demo is branch demo/<id>
 - Build: `pnpm build:demo` → demo-dist/; publish as features/<id>/ with `publish_files` (patch)
 
+## User test
+- simulated (default): simulated users try each demo before handover (add-feature.md §4b)
+- owner: the user reviews demos themselves; no simulated-user test (faster to ship)
+
 ## Live app
 - URL: http://localhost:5173 (API :8000) — **REAL data: read-only browsing only**
 - Workspace copy for checks that change data: app :4173, API :8110, data in /path/to/copy

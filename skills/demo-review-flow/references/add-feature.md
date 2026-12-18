@@ -93,6 +93,8 @@ Fill this before the user test (§4b) and paste it in the handover. Evidence com
 
 ## 4b. Users judge it
 
+**Skip this section when the config's `User test` is `owner`, or the user said in chat that they review this item themselves.** Then the user's review of the demo is the user test: hand over without simulated users and say so in one line ("No simulated-user test: you review it"). Everything else stays: the reference, the fit, the principles audit.
+
 Working is not the same as good, and whether a placement is natural is not yours to decide. Before handing over:
 
 1. Screenshot the demo as a user meets it: at rest, on hover, each step of the task, the edge states (error, lost, empty), the narrow width. Crop out the demo's own controls and any label that gives the answer away.
