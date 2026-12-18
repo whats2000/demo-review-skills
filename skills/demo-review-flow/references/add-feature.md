@@ -71,7 +71,7 @@ Before the principles audit (§4a), operate it yourself in the page (headless is
 - every click and key in `try` does what `expect` says;
 - every control answers within 300 ms, and appear **and disappear** animate (ui-principles.md: Motion, Actions that take time);
 - light and dark;
-- each width in `paneWidths` and 400 px: no overflow, nothing clipped;
+- the layout is written responsive the ordinary way (the product's own breakpoints and flex/grid rules); do not sweep widths: the user switches them on the board and reports what breaks, and the port proves every width;
 - content is the project's real content (real titles, real text), not lorem ipsum. A mirror demo may run on fake data (no backend), as long as it reads like the project's own: real-shaped names, values and states.
 
 ## 4a. Principles audit

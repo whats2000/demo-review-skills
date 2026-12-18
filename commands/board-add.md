@@ -21,8 +21,9 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
    With a mirror (config "Mirror demos"): skip the measuring; the demo is a
    `demo/<id>` branch off the refreshed mirror that edits the real
    components, built and framed by the `feat()` entry. Either way, make it
-   actually work (clicks, keys, motion incl. exits, light + dark, the config
-   widths and 400 px). Then the user test (§4b): simulated users do the task
+   actually work (clicks, keys, motion incl. exits, light + dark, a
+   responsive layout written the ordinary way; widths are the user's to
+   check on the board and the port's to prove). Then the user test (§4b): simulated users do the task
    on screenshots without hints; redesign until it holds.
 6. Publish back to the same URL (a split board: only the new files, and a
    mirror demo's build as `features/<id>/`), then one pinned `batch`: the next
