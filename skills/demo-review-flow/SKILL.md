@@ -62,6 +62,10 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "I'll invent a clearer status" | Eight statuses only; the page and the user read these. |
 | "This ticket is obsolete; I'll delete or archive it" | Deleting loses why the design is what it is, and archiving is the user's call. Set it `suspended` with the feature that affects it; the user presses Archive. |
 | "Port and demo together to save time" | Only `approved` items get product code. |
+| "They said 'go ahead like this' while we were discussing" | Agreeing on a direction mid-discussion is not approval to build. Ask "start the demo / the port now?" and wait for that yes or the board click. |
+| "The demo agent did what the brief said, so the demo is complete" | A brief holds what you thought of. List every place the change reaches from the code and audit each in the demo. |
+| "Made-up numbers make the demo read real" | Fine, if the ticket says which values the product does not produce yet and the port includes producing them. Unlabelled, they hide a runtime change behind a UI ticket. |
+| "The mirror was refreshed recently enough" | Check that the demo branch contains the product's HEAD before each build. A stale base shows the user removed behaviour as if it were the proposal. |
 | "I'll update the board once the ports settle" | The user QAs from the board. Write each note when its report lands; a lagging board costs a catch-up check, and that check reads code and tests on a mid-tier model, not screenshots. |
 | "The demo needs a test suite / cleaner code before the user sees it" | A demo only has to be operable and match the proposal. Check it by operating it; put the rigour into the port. |
 | "The demo already works on real data; serve it as the app and keep patching it" | The demo guards UI/UX only; its code has zero maintainability. Rebuild the behaviour in the product stack. A demo patched in place is unreviewable, untested code the user believes was shipped. |
@@ -87,6 +91,8 @@ On a live app with real data: browse read-only, click only exact labels, never d
 - Clicking Delete/Remove/Save in an app that holds real data.
 - Two porting agents on the same files; running a migration on live data.
 - Demo files served as the product, copied or moved into the product tree, or edited as if they were product code.
-- A `demo/<id>` branch merged or cherry-picked into a product branch; a mirror demo built on a stale mirror.
+- A `demo/<id>` branch merged or cherry-picked into a product branch; a mirror demo built on a stale mirror, or stacked on another demo without saying so.
+- A demo showing values the product does not record, with no line saying so; a demo audited only at full windows, not at the board pane.
+- Starting a demo or a port on agreement reached in a discussion, without asking.
 - A port brief with no packages table, or a hand-rolled mechanism where a mature package fits.
 - A port with no commit in the product's own codebase, or `shipped` set on evidence taken from a demo.

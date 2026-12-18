@@ -6,6 +6,15 @@ Part of demo-review-flow, steps 1–7: reference, measure, fit into what exists,
 edits the product's real components on the latest UI. §2 is skipped (the mirror is the real UI) and §3's markup is
 the product's own; the `feat()` entry only frames the build in an iframe. §1, §1b, §4 and §5 apply as written.
 
+**Before building, two checks from the code (any demo, and every brief to a demo agent carries their results):**
+- **Every place the change reaches.** Search the code for each view, state and component that renders what the
+  change touches (every inspector view with a frame, every place a button or string appears) and list them. The
+  demo covers the whole list; a brief names it, because an agent builds what the brief names and nothing else.
+- **Data the product does not produce yet.** For every value the demo shows (scores, coordinates, flags, counts),
+  read the product's logs or API read-only and note whether it is recorded today. A value it does not produce is
+  made up in the demo: the ticket says so in `sub`, `follow` lists producing it, and the port brief includes it.
+  Finding out at the port is how a UI-only estimate becomes a runtime change.
+
 ## 1. Reference first
 
 Before drawing anything, look up how the apps the user already knows do it. The project config lists them per area; if the area is new, pick the two most familiar apps for that job (an editor → the user's main notes/docs app; find → browsers, VS Code; table borders → Word, Google Docs) and add them to the config.
@@ -89,6 +98,8 @@ Fill this before the user test (§4b) and paste it in the handover. Evidence com
 | Repetition | the distinct looks used for controls, with the role of each (e.g. primary, secondary, single choice, multi choice); same role, same look |
 | Alignment | label columns and number columns line up (screenshot) |
 | Proximity | each action sits next to what it acts on (list them) |
+| Coverage | each place on the "every place the change reaches" list, opened in the demo and measured |
+| Board pane | the same checks at the config's board demo pane size, not only at full windows: the user judges the demo inside that pane |
 | Transition | for every appear and disappear, including each close path: computed `opacity`/`transform` sampled every ~35 ms over 200 ms, showing intermediate values, not a jump. Elements stay mounted and toggle classes; anything rebuilt with `innerHTML` cannot animate. |
 
 ## 4b. Users judge it

@@ -54,7 +54,14 @@ framework, same components, same styles, always the latest UI.
   with relative paths (e.g. `VITE_DEMO=1`, `base: './'`, into `demo-dist/`). No product file changes behaviour.
 - **One branch per demo:** `demo/<id>` off `demo/mirror`. The demo edits the real components that the change
   touches, nothing else. Before building or revising, move `demo/mirror` to the product's latest HEAD and rebase
-  the demo branch onto it: a mirror going stale is normal, a demo shown on a stale UI is not.
+  the demo branch onto it: a mirror going stale is normal, a demo shown on a stale UI is not. Check it before
+  every build: `git merge-base --is-ancestor <product HEAD> demo/<id>` must succeed. A demo whose base lacks a
+  shipped change shows the user superseded behaviour (an old message format, a removed control), and the user
+  judges the wrong thing.
+- **Stacked demos:** a demo that needs another demo's unported change branches from that demo
+  (`demo/<id>` off `demo/<base-id>`) and its ticket says so in its first line ("on top of <base-id>"). When the
+  base is revised, rebase and rebuild the stacked demo; when the base is ported, move the stacked demo onto the
+  refreshed mirror. Its port reads `git diff demo/<base-id>..demo/<id>`.
 - **Never merged, never cherry-picked.** A mirror demo validates the UX in the front end, like any demo. Writing
   it in the product's framework does not make it product code: the port is written in the product branch to the
   product's standard (`port-brief.md`), reading `git diff demo/mirror..demo/<id>` for what changed where.
@@ -62,7 +69,10 @@ framework, same components, same styles, always the latest UI.
   renders it in an `<iframe>`, with its ticket text as usual and one line naming the mirror commit it was built on.
   The iframe is `width: 100%` of the demo pane, so the board's pane-width buttons and splitter set the demo's
   viewport: the user checks every width there, and nobody else sweeps widths.
-  A revision rebuilds and republishes only `features/<id>/`.
+  A revision rebuilds and republishes only `features/<id>/`, and removes the previous build's hashed assets
+  under `features/<id>/` in the same publish (list the artifact's files; every old asset not in the new build
+  goes in `remove`). Without it the board keeps every build ever made.
+- **Retire the worktree** of a demo once its item is `shipped`; the branch stays as the record.
 - The project config names the mirror path, the build command and the publish line (template below).
 
 ## Page contract (the template already follows it — keep it when editing)
@@ -98,6 +108,7 @@ One file per project, checked in. Every session reads it first.
 ## Widths to check
 - Pane widths the user works at: 580 px, 715 px
 - Also: 400 px (phone), both light and dark
+- Board demo pane: <width x height of the demo pane at the user's window, e.g. 1000x650> — audits measure here too
 
 ## Product code
 - Where the ports land: src/web/ — <language + framework the user chose>, built by `npm run build`

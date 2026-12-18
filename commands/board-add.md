@@ -19,8 +19,11 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
    its reason), then write the `feat()` entry (proposal only; a `Decision:`
    line first when user content is kept/replaced/dropped).
    With a mirror (config "Mirror demos"): skip the measuring; the demo is a
-   `demo/<id>` branch off the refreshed mirror that edits the real
-   components, built and framed by the `feat()` entry. Either way, make it
+   `demo/<id>` branch off the refreshed mirror (or, stacked, off the demo it
+   needs, said in the ticket) that edits the real components, built and
+   framed by the `feat()` entry. Before building, list every place the change
+   reaches and what data the demo shows that the product does not record yet
+   (add-feature.md, "Before building"). Either way, make it
    actually work (clicks, keys, motion incl. exits, light + dark, laid
    out for the config's widths and narrow docking while you write it; not
    verified width by width, which is the port's job). Then the user test (§4b): simulated users do the task

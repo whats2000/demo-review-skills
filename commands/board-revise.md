@@ -17,8 +17,10 @@ were done when the demo was first built and still hold.
    and a measurement of the real UI; nothing else is redone. A request that
    amounts to a new feature → stop and use `/board-add`.
    A mirror demo (`references/board-setup.md`, "Mirror demos"): move
-   `demo/mirror` to the product's latest HEAD, rebase `demo/<id>` onto it,
-   edit the components the request touches, and run the demo build. No
+   `demo/mirror` to the product's latest HEAD, rebase `demo/<id>` onto it
+   (a stacked demo: onto its refreshed base demo), check it contains the
+   product's HEAD, edit the components the request touches, and run the demo
+   build. No
    measurement: the mirror is the real UI. Demo code only: strings inline,
    no tests, no locale files, no checks at every width and theme (the port
    does those). A change of a few lines is done by the main session itself;
@@ -31,7 +33,8 @@ were done when the demo was first built and still hold.
    revision says this too; it never asks for more.
 5. Publish only the changed files (`publish_files`, patch mode, on the live
    version) when the board is split into files: the feature file, or a mirror
-   demo's `features/<id>/` build. A single-file board is republished whole
+   demo's `features/<id>/` build with the previous build's assets in `remove`.
+   A single-file board is republished whole
    (`references/board-setup.md`).
 6. One pinned `batch`: the next `changes/<id>-v<N>` row (summary: what
    changed in answer to the request) and `features/<id>` → `review`,
