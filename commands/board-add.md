@@ -17,7 +17,8 @@ Add or revise a feature demo on this project's review board: `$ARGUMENTS`.
    chat, which is a Request changes. Record it first (pinned): `changes`,
    `note` = what they asked; then revise.
    Otherwise this is a new feature.
-5. Follow add-feature.md in order: reference apps first (record placement,
+5. A revision: follow add-feature.md "Revising after `changes`" only (change
+   what the note asks, check it runs, go to 6). A new feature: follow add-feature.md in order: reference apps first (record placement,
    keys, motion), measure the real UI read-only at the config's widths, fit
    it into what exists (today's path, existing carriers, each addition with
    its reason), then write the `feat()` entry (proposal only; a `Decision:`

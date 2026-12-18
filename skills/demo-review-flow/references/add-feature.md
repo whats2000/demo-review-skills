@@ -108,3 +108,7 @@ Working is not the same as good, and whether a placement is natural is not yours
 ## Revising after `changes`
 
 The `note` in `features/<id>` is the user's request. Revise the demo to answer every point in it, then a new `changes` row (next version, summary says what changed in response) and `status:'review'` with `note:''`. Answer the note in the summary, not in chat only.
+
+A revision changes only what the note asks. The reference apps, the measurements of the real UI, the fit into what exists and the principles audit were done when the demo was first built; they still hold, so a revision does not redo them, and no simulated-user test either. Edit the demo, check it runs (no console errors, the changed path works), publish. A revision takes minutes; a demo that takes as long to change as the product does has lost its purpose.
+
+Redo a step only for the part the request makes new: a new control or a new place on screen gets its reference and measurement; the rest of the demo does not.
