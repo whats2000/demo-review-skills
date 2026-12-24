@@ -4,7 +4,7 @@ argument-hint: "<feature id> [what to change, if said in chat]"
 ---
 
 Revise the demo of one board item: `$ARGUMENTS`. A revision changes only what
-was asked and takes minutes; the reference apps, measurements, fit and audit
+was asked and takes minutes; the reference apps, measurements, fit and principles check
 were done when the demo was first built and still hold.
 
 1. Read `.claude/demo-board.md` (board URL, where the demo files live, the

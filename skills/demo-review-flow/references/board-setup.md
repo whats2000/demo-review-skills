@@ -112,7 +112,7 @@ One file per project, checked in. Every session reads it first.
 ## Widths to check
 - Pane widths the user works at: 580 px, 715 px
 - Also: 400 px (phone), both light and dark
-- Board demo pane: <width x height of the demo pane at the user's window, e.g. 1000x650> — audits measure here too
+- Board demo pane: <width x height of the demo pane at the user's window, e.g. 1000x650> — demos are laid out for it and ship checks measure here too
 
 ## Product code
 - Where the ports land: src/web/ — <language + framework the user chose>, built by `npm run build`

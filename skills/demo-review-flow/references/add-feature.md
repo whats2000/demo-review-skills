@@ -1,6 +1,6 @@
 # Add or revise a feature demo
 
-Part of demo-review-flow, steps 1–7: reference, measure, fit into what exists, build the demo, principles audit, user test, record it.
+Part of demo-review-flow, steps 1–7: reference, measure, fit into what exists, build the demo, principles check, user test, record it.
 
 **With a mirror** (the config has a "Mirror demos" section, `board-setup.md`): the demo is a branch `demo/<id>` that
 edits the product's real components on the latest UI. §2 is skipped (the mirror is the real UI) and §3's markup is
@@ -76,18 +76,19 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 ## 4. The demo must actually work
 
-Before the principles audit (§4a), operate it yourself in the page (headless is fine):
+A demo is checked for two things only: what it shows works, and it sits well with the elements around it. Operate it yourself once in the page (by hand, or one headless pass with a screenshot), measure the feature and its surroundings quickly, and check:
 - every click and key in `try` does what `expect` says;
 - every control answers within 300 ms, and appear **and disappear** animate (ui-principles.md: Motion, Actions that take time);
 - light and dark;
+- it sits well with its neighbours, measured at the main width: its size and spacing, its alignment with the elements next to it (their rects), same control styles; nothing overlaps, overflows, jumps or scrolls;
 - it is designed for each width in `paneWidths`, 400 px and the narrow docking: decide while writing it what moves, wraps or hides there (the product's own breakpoints and flex/grid rules). Do not spend time verifying width by width; the port proves every width;
 - content is the project's real content (real titles, real text), not lorem ipsum. A mirror demo may run on fake data (no backend), as long as it reads like the project's own: real-shaped names, values and states.
 
-## 4a. Principles audit
+## 4a. Principles check
 
-Fill this before the user test (§4b) and paste it in the handover. Evidence comes from the running demo, headless is fine: `node <skill>/scripts/audit.mjs <config.json>` (run where `playwright` resolves) takes the URL, sizes (with the board pane), themes, steps and named selectors, and prints rects, page and element scrolling, per-frame transition samples and errors for each size and theme. A row with no evidence, or with your opinion as evidence, is a fail: fix the demo and measure again.
+Done in the same pass as §4: while operating the demo, look at each row below and fix what it breaks. Paste in the handover only the rows the demo breaks on purpose, each with its reason. Measure what the feature itself touches; skip what is time-consuming: no full `audit.mjs` run, no frame sampling of every transition, no width sweeps for a demo. Those are the ship evidence (SKILL.md step 11).
 
-| Section of `ui-principles.md` | Evidence to record |
+| Section of `ui-principles.md` | What to look at |
 |---|---|
 | Immediate reaction | each control's visible change within 300 ms (list the controls checked) |
 | Direct manipulation | each value edited where it is shown; ranges use a slider |
@@ -98,13 +99,13 @@ Fill this before the user test (§4b) and paste it in the handover. Evidence com
 | Repetition | the distinct looks used for controls, with the role of each (e.g. primary, secondary, single choice, multi choice); same role, same look |
 | Alignment | label columns and number columns line up (screenshot) |
 | Proximity | each action sits next to what it acts on (list them) |
-| Coverage | each place on the "every place the change reaches" list, opened in the demo and measured |
-| Board pane | the same checks at the config's board demo pane size, not only at full windows: the user judges the demo inside that pane |
-| Transition | for every appear and disappear, including each close path: computed `opacity`/`transform` sampled every ~35 ms over 200 ms, showing intermediate values, not a jump. Elements stay mounted and toggle classes; anything rebuilt with `innerHTML` cannot animate. |
+| Coverage | each place on the "every place the change reaches" list, opened in the demo |
+| Board pane | it is laid out for the config's board demo pane size, not only full windows: the user judges the demo inside that pane |
+| Transition | every appear and disappear, including each close path, visibly fades or slides instead of jumping. Elements stay mounted and toggle classes; anything rebuilt with `innerHTML` cannot animate. |
 
 ## 4b. Users judge it
 
-**Skip this section when the config's `User test` is `owner`, or the user said in chat that they review this item themselves.** Then the user's review of the demo is the user test: hand over without simulated users and say so in one line ("No simulated-user test: you review it"). Everything else stays: the reference, the fit, the principles audit.
+**Skip this section when the config's `User test` is `owner`, or the user said in chat that they review this item themselves.** Then the user's review of the demo is the user test: hand over without simulated users and say so in one line ("No simulated-user test: you review it"). Everything else stays: the reference, the fit, the principles check.
 
 Working is not the same as good, and whether a placement is natural is not yours to decide. Before handing over:
 
@@ -124,7 +125,7 @@ Working is not the same as good, and whether a placement is natural is not yours
 
 ## Revising an existing demo
 
-Not this file: a revision follows `/board-revise` (`commands/board-revise.md`). It changes only what was asked, keeps the references, measurements, fit and audit made here, and takes minutes; a demo as slow to change as the product has lost its purpose.
+Not this file: a revision follows `/board-revise` (`commands/board-revise.md`). It changes only what was asked, keeps the references, measurements, fit and principles check made here, and takes minutes; a demo as slow to change as the product has lost its purpose.
 
 ## One file per feature
 
