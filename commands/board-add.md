@@ -11,6 +11,9 @@ Add a new feature demo to this project's review board: `$ARGUMENTS`.
 3. Resume the board (`references/board-setup.md`, "Resume a board"): Artifact
    `read` the URL, edit the saved copy, and `ArtifactData list` `features`
    and `changes`.
+   Many screens or a whole app: one operable demo app with sample data, and
+   the items frame its screens (add-feature.md §3b). Never add an item that
+   holds only text, and build open decisions as switches instead of asking.
 4. If `$ARGUMENTS` names an existing feature, this is a revision: use
    `/board-revise` instead and stop here. Otherwise this is a new feature.
 5. Follow add-feature.md in order: reference apps first (record placement,

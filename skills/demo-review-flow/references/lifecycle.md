@@ -37,6 +37,8 @@ Every allowed transition:
 | `suspended` | a newer feature changes this item's design; it waits for the user to archive it or keep it going | Claude | when a new or revised demo, or a port, changes what this item shows or how it is operated. `note`: `Affected by <feature id>: <what changes>` |
 | `archived` | closed without being accepted (replaced, dropped, overruled); kept for the record | user (page: Archive on a `suspended` item, or a drag), or Claude when the user says in chat that this item is archived | never on Claude's own judgement |
 
+**No demo, no ticket.** An item goes on the board together with its first operable demo, as `review`. Never use `changes` as "not built yet": it means the user asked for something different.
+
 **Never delete a ticket.** Its demo, notes and `changes` rows are the record of why the design is what it is. A ticket that is no longer wanted is `archived` by the user. When you think one is obsolete, set it `suspended` with the reason and let the user archive it.
 
 **A `suspended` item is frozen.** No revision, no new port. A port already running on it finishes the step it is on, commits, and stops; tell the user what landed. The user's Request changes on it is the go-ahead, with the note as the request.

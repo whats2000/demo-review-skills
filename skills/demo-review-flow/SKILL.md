@@ -9,6 +9,8 @@ Tests and code review prove the mechanism. They cannot tell you the menu is in t
 
 **A demo exists to validate the UI/UX fast.** Build the quickest thing the user can operate, and spend the engineering effort on the port. A demo is checked for two things only: **what it shows works** (each click, key and motion in the ticket does what it says) and **it sits well with the elements around it** (alignment, spacing, size and style match its neighbours; nothing overlaps, jumps or scrolls). Check both by operating it once and measuring the feature and its surroundings at the main width: its own size and spacing, its alignment with the elements next to it, no overflow or scrolling, its motion visibly animating. Measure that much, quickly; skip what is time-consuming: no automated test suite, no end-to-end run, no sweep of every width, no frame sampling of every transition, no refactoring and no code review. Design it for the user's widths, narrow docking and both themes while writing it (the config lists them). Full verification (every width, per-frame motion, tests) is the port's job (step 11). Why: demos that were fully measured were still sent back, because what the user rejects is the design, and no measurement shows that. A demo handed over fast gets that feedback while it is cheap to act on; time spent proving a demo is lost when it comes back.
 
+**The user decides by operating, never by reading.** A board item exists only once it holds a UI the user can operate, on sample data. A list of what a screen will contain, a flow chart, a data table or a written plan is not a demo and never goes on the board. Anything the user has to decide that shows on screen (including rules: who may edit, what happens when someone leaves) is built as versions they switch between in the demo; it is never asked as a question in chat. → `references/add-feature.md` §3b
+
 **UI principles:** `references/ui-principles.md` — what every demo is designed to and every port is checked against.
 
 **Project config:** `.claude/demo-board.md` (board URL, reference apps per area, widths to check, live app + whether it holds real data, workspace-copy ports, gate commands, spec file). Missing → create the board first: `references/board-setup.md`.
@@ -57,6 +59,9 @@ On a live app with real data: browse read-only, click only exact labels, never d
 | "This placement is natural / intuitive" | Not yours to judge. Simulated users doing the task without hints decide (or the user, when the config says `User test: owner`); report what they did. |
 | "Simulated users are slow; I'll skip them this time" | Only the user turns them off (config `User test: owner`, or for one item in chat). Skipping on your own hands over a design nobody tried. |
 | "A current-vs-proposed toggle helps them compare" | The current state gets read as the design. Show the proposal only; describe today's behaviour in words. |
+| "There are many screens; I'll list what each will hold and ask for confirmation first" | The user cannot judge a list. Build the screens with sample data, all in one demo, and let them correct what they see (`add-feature.md` §3b). |
+| "These decisions are about rules, not looks, so I'll ask them in chat" | If the answer changes what is on screen, build each answer and let the user switch. A sensible default plus a switch beats a question. |
+| "I'll add the ticket now and the demo later" | An item with nothing to operate wastes the user's review. Keep your own to-do list off the board. |
 | "Keep the old version too, just in case" | Two looks for one thing is two formats to learn. A changed thing looks exactly like one made that way. |
 | "The quote is replaced — that's in the summary" | Keeping, replacing or dropping the user's content is a decision they must see first: the description opens with it. |
 | "I'll invent a clearer status" | Eight statuses only; the page and the user read these. |
@@ -83,6 +88,7 @@ On a live app with real data: browse read-only, click only exact labels, never d
 ## Red flags — stop
 
 - Changing a product component on a product branch before the demo shows the design (on a mirror demo branch it is the demo).
+- A board item whose panel holds only text, or a chat message that asks the user to pick between UI behaviours they cannot operate.
 - A design with no named reference app, or (without a mirror) no measurement of the real UI.
 - A design that adds an entry point, button or display state without first listing what users do today and which existing element could carry it.
 - Handing over a demo you have not operated once, or one that does not sit well with the elements around it.

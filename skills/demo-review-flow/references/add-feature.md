@@ -74,6 +74,14 @@ feat({id:'table-style',            // stable slug = DB key features/<id>; never 
 
 **Show the proposal only.** No "current / proposed" toggle: the current state gets read as the design. Describe today's behaviour in words in `follow` if the comparison matters.
 
+## 3b. Many screens, and open decisions
+
+**A new app, or a change across many screens, is one demo app.** Build one operable app with sample data in which every screen is reachable the way a user reaches it (log in, open, edit, leave), not one build per screen and never a list of screens to come. Each board item frames that same app opened at its own screen (an address such as `#members/list`), so the user can judge one screen and still walk on from it. Think through the whole flow and the life of each kind of data (created, changed, handed over, ended) for yourself first: its result is the states the demo has, not a document for the user.
+
+**An open decision is a switch in the demo.** When two or three answers are sensible, build each and put a small switch above the design, marked as the demo's own control. Start on the one you recommend. The label names what the user will see, not the trade-off. This is for alternatives nobody has chosen yet; it is not a current/proposed toggle (§3). After the user picks, remove the others.
+
+**States get the same switch:** first use, empty, waiting, refused, offline. The user should not have to break something to see how it looks broken.
+
 ## 4. The demo must actually work
 
 A demo is checked for two things only: what it shows works, and it sits well with the elements around it. Operate it yourself once in the page (by hand, or one headless pass with a screenshot), measure the feature and its surroundings quickly, and check:
