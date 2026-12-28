@@ -71,7 +71,9 @@ framework, same components, same styles, always the latest UI.
   stale. Write `meta.json` right after the build; it refuses a stale base:
   `uv run --no-project python <skill>/scripts/mirror_meta.py --repo <demo worktree> --id <id> --product <product branch> --dist <build dir> [--on demo/<base-id>]`.
   The iframe is `width: 100%` of the demo pane, so the board's pane-width buttons and splitter set the demo's
-  viewport: the user checks every width there, and nobody else sweeps widths.
+  viewport: the user checks every width there, and nobody else sweeps widths. The iframe also fills the pane's
+  height, so the pane never scrolls around it; the user drags the pane's lower edge for another height, or presses
+  "Focus preview" to put the rest of the board away and review with the demo filling the window.
   A revision rebuilds and republishes only `features/<id>/`, and removes the previous build's hashed assets
   under `features/<id>/` in the same publish. Save the board's `list_files` answer to a file, then
   `uv run --no-project python <skill>/scripts/mirror_publish.py --id <id> --dist <build dir> --listing <file>`
@@ -91,7 +93,9 @@ framework, same components, same styles, always the latest UI.
 
 ## Check the page before publishing
 
-After structural edits (not needed for adding a `feat()`), run the page headless — `uv run --with playwright python <script>` from your scratchpad — at 1440 and 400 px, light and dark: no console errors, no horizontal scroll, the demo's clicks/keys work. To exercise the review buttons, inject a fake `window.claude.use` with `add_init_script` in the test; **never put a fake db into the published file**.
+After structural edits (not needed for adding a `feat()`), run the page headless — `uv run --with playwright python <script>` from your scratchpad — at 1440 and 400 px, light and dark: no console errors, no horizontal scroll, the demo's clicks/keys work. To exercise the review buttons, inject a fake `window.claude.use` with `add_init_script` in the test; **never put a fake db into the published file**. After editing the template itself, run `scripts/board-template.test.mjs` (its header has the command).
+
+**An existing board is a copy of the template and does not update by itself.** To bring a template change to it, apply the same edits to its live `index.html` (Resume a board, above) and publish only that file.
 
 ## Project config: `.claude/demo-board.md`
 

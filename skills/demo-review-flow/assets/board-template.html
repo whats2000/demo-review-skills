@@ -54,7 +54,7 @@ svg.i{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .langsel select{border:0;border-radius:6px;background:var(--bg);padding:3px 6px;font-size:12.5px}
 .layout{display:grid;grid-template-columns:250px minmax(0,1fr) 10px minmax(0,var(--pane,520px));gap:20px;column-gap:14px;align-items:start}
 /* the description | demo boundary: drag (or arrow keys) to set the demo pane to any width, for RWD checks */
-.split{position:sticky;top:12px;align-self:start;height:min(760px,calc(100vh - 40px));min-height:480px;margin-top:var(--splitTop,0px);cursor:col-resize;touch-action:none;display:flex;justify-content:center;border-radius:6px;outline:none}
+.split{position:sticky;top:12px;align-self:start;height:var(--pnh,max(480px,min(760px,calc(100vh - 40px))));margin-top:var(--splitTop,0px);cursor:col-resize;touch-action:none;display:flex;justify-content:center;border-radius:6px;outline:none}
 .split::before{content:'';width:2px;height:100%;border-radius:2px;background:var(--border);transition:background .15s ease-out,width .15s ease-out}
 .split:hover::before,.split:focus-visible::before,.split.drag::before{width:4px;background:var(--accent,#3b82f6)}
 .split-w{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--border-strong);border-radius:6px;padding:2px 6px;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg);box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s ease-out}
@@ -99,7 +99,7 @@ body.resizing .pn{pointer-events:none}
 @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* demo panel shell: give it the size of the real pane the feature lives in */
 .stage{min-width:0}
-.pn{position:relative;height:min(760px,calc(100vh - 40px));min-height:480px;border:1px solid var(--border);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.pn{position:relative;height:var(--pnh,max(480px,min(760px,calc(100vh - 40px))));border:1px solid var(--border);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 .pn-top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted-fg);min-height:38px}
 .pn-top .sp{flex:1}
 .pn-body{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:clip;padding:16px 20px 60px}
@@ -119,6 +119,37 @@ body.resizing .pn{pointer-events:none}
 .mir-meta{font-size:12px;margin:0 0 6px}.mir-meta.mir-stale{color:var(--rv-changes)}
 .mir-if{width:100%;height:clamp(520px,78vh,760px);border:1px solid var(--border);border-radius:8px;background:var(--bg)}
 .hint svg{margin-top:2px}
+/* a mirror demo fills the pane, so only the demo itself ever scrolls */
+.pn-body:has(>.fv>.mir-if){display:flex;flex-direction:column;overflow:hidden;padding:12px}
+.pn-body>.fv:has(>.mir-if){flex:1;min-height:0;display:flex;flex-direction:column}
+.fv>.mir-if{flex:1;min-height:0;height:auto}
+/* the pane's lower edge: drag (or arrow keys) to set its height */
+.hsplit{position:relative;height:14px;cursor:row-resize;touch-action:none;display:flex;align-items:center;border-radius:6px;outline:none}
+.hsplit::before{content:'';height:2px;width:100%;border-radius:2px;background:var(--border);transition:background .15s ease-out,height .15s ease-out}
+.hsplit:hover::before,.hsplit:focus-visible::before,.hsplit.drag::before{height:4px;background:var(--accent,#3b82f6)}
+.hsplit:hover .split-w,.hsplit:focus-visible .split-w,.hsplit.drag .split-w{opacity:1}
+body.resizing.rh{cursor:row-resize}
+.panew .btn,.fbar .btn{min-height:28px}
+/* focus: everything the preview does not need is put away, the page is exactly one window high */
+.fbar{display:none}
+body.focus{overflow:hidden}
+body.focus .wrap{max-width:none;height:100vh;height:100dvh;padding-block:8px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+body.focus :is(.top,.idxcol,.cap,.split,.panew,.hsplit,.stage-note),body.focus .mir-meta:not(.mir-stale),body.focus .pn-top:not(:has(button,input,select)){display:none}
+body.focus #featView{display:block;height:100%}
+body.focus .stage{display:flex;flex-direction:column;height:100%;max-width:none!important}
+body.focus .pn{flex:1;min-height:0;height:auto}
+body.focus .pn-body:has(>.fv>.mir-if){padding:0}
+body.focus .fv>.mir-if:not(.ph-if){border:0;border-radius:0}
+body.focus .fbar{display:block;flex:none;padding-bottom:8px}
+.fbar .fb{display:flex;align-items:center;gap:8px;min-width:0}
+.fbar .fnav{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:7px;color:var(--muted-fg)}
+.fbar .fnav:hover:not(:disabled){background:var(--hover);color:var(--fg)}.fbar .fnav:disabled{opacity:.35;cursor:default}
+.fbar .ft{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fbar .ferr{color:var(--rv-changes);font-size:12px;min-width:0}.fbar .ferr.info{color:var(--muted-fg)}
+.fbar .sp{flex:1}.fbar .btn{flex:none}.fbar .btn[hidden]{display:none}
+.fbar textarea{height:64px;min-height:64px}
+.fbar .rvform .row{margin-top:8px}
+@media (max-width:760px){.fbar .fb{flex-wrap:wrap}.fbar .ft{flex:1 1 40%}.fbar .sp{display:none}}
 /* review layer */
 [data-rs="review"]{--c:var(--rv-review)}[data-rs="changes"]{--c:var(--rv-changes)}[data-rs="approved"]{--c:var(--rv-approved)}[data-rs="porting"]{--c:var(--rv-porting)}[data-rs="shipped"]{--c:var(--rv-shipped)}[data-rs="verified"]{--c:var(--rv-verified)}[data-rs="suspended"]{--c:var(--rv-suspended)}[data-rs="archived"]{--c:var(--rv-archived)}
 .rvp{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10.5px;font-weight:600;line-height:1.5;border-radius:999px;padding:0 7px 0 6px;white-space:nowrap;color:var(--c);background:color-mix(in oklch,var(--c) 11%,transparent);border:1px solid color-mix(in oklch,var(--c) 42%,transparent)}
@@ -204,7 +235,7 @@ body.bdrag{cursor:grabbing;user-select:none}
 }
 @media (min-width:761px) and (max-width:1099px){.bcol.vcol{grid-column:1/-1}}
 @media (max-width:1180px){.layout{grid-template-columns:230px minmax(0,1fr)}.cap{grid-column:2;position:static}.stage{grid-column:2}.split{display:none}}
-@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}.idx-sel{display:block}.idxcol{position:static;max-height:none}.cap,.stage{grid-column:1}.pn{height:560px;min-height:0}.pn-body{padding:12px 14px 60px}}
+@media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.idx{display:none}.idx-sel{display:block}.idxcol{position:static;max-height:none}.cap,.stage{grid-column:1}.pn{height:var(--pnh,560px)}.pn-body{padding:12px 14px 60px}}
 /* ===== sample feature styles (delete with the sample) ===== */
 .smp-bar{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);padding:0 0 10px;margin-bottom:12px}
 .smp-pop{position:absolute;z-index:30;min-width:180px;background:var(--card);border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--shadow);padding:4px;transform-origin:top right;transform:scale(.95);opacity:0;transition:transform .15s ease-out,opacity .15s ease-out}
@@ -243,12 +274,14 @@ body.bdrag{cursor:grabbing;user-select:none}
     <section class="cap" id="cap" aria-live="polite"></section>
     <div class="split" id="split" role="separator" aria-orientation="vertical" aria-controls="pn" tabindex="0"><span class="split-w" id="splitW"></span></div>
     <section class="stage">
+      <div class="fbar" id="fbar"></div>
       <div class="panew" id="paneW" hidden></div>
       <div class="pn" id="pn">
         <div class="pn-top" id="pnTop"></div>
         <div class="pn-body" id="pnBody" tabindex="-1"></div>
         <div class="toasts" id="toasts"></div>
       </div>
+      <div class="hsplit" id="hsplit" role="separator" aria-orientation="horizontal" aria-controls="pn" tabindex="0"><span class="split-w" id="hsplitH"></span></div>
       <p class="stage-note" id="stageNote"></p>
     </section>
   </div>
@@ -296,6 +329,7 @@ const IP={
  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
  globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+ focus:'<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>',unfocus:'<path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/>',
  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
  trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
@@ -328,7 +362,7 @@ const STR={
   errReadOnly:'You do not have permission to change review status; view only',errQuota:'Review data is full; cannot save',errRetry:'Not saved, please try again',errUnconfirmed:'The save was not confirmed; reload the page and check this item’s status',
   boardIntro:'One card per demo feature. Approve or request changes; Claude ports approved items in order and updates the status here. Click a card to open its feature.',
   noItems:'No items',expand:'Expand',collapseCol:'Collapse',changeReq:'Change request',demoError:'This demo hit an error: {m}',mirrorBuilt:'Built from {c} on {b} {bc}; product {p}',mirrorStale:'Built on an old base: it lacks the product\'s {p}',mirrorNoMeta:'No build info (meta.json)',
-  stageNote:'The panel is a simulation; nothing here touches real data.',dragCard:'Click to open · drag to another column to change its status',paneWidth:'Pane width',fill:'Fill',split:'Drag to set the demo pane width · ←/→ 10 px, Shift 50 px · double-click: default',prev:'Previous feature',next:'Next feature',
+  stageNote:'The panel is a simulation; nothing here touches real data.',dragCard:'Click to open · drag to another column to change its status',paneWidth:'Pane width',fill:'Fill',split:'Drag to set the demo pane width · ←/→ 10 px, Shift 50 px · double-click: default',focus:'Focus preview',focusTitle:'Put everything else away so the demo fills the window',unfocus:'Restore',unfocusTitle:'Show everything again (Esc)',paneHeight:'Pane height',hsplit:'Drag to set the demo pane height · ↑/↓ 10 px, Shift 50 px · double-click: default',prev:'Previous feature',next:'Next feature',
   st:{suspended:'Paused',archived:'Archived',review:'Review',changes:'Changes requested',approved:'Approved',porting:'Porting',shipped:'Shipped',verified:'Verified'},
   help:{suspended:'A newer feature changes this design, so Claude paused it; the note says which. Archive it, or press Request changes to keep it going',archived:'You archived it: kept for the record, no longer tracked (Request changes reopens it)',review:'A new or revised demo waiting for you',changes:'You asked for changes; Claude revises the demo and sends it back to Review',approved:'You approved it; queued to be ported into the app',porting:'Claude is porting it into the app',shipped:'Live in the app; waiting for you to check it there',verified:'You checked it in the app; no longer tracked (Request changes reopens it)'}},
  'zh-TW':{lang:'語言',auto:'自動',viewGroup:'檢視',views:{feat:'功能',board:'審閱看板'},themeGroup:'主題',themes:{'':'系統',light:'淺色',dark:'深色'},
@@ -347,7 +381,7 @@ const STR={
   errReadOnly:'你沒有修改審閱狀態的權限，只能檢視',errQuota:'審閱資料已滿，無法再儲存',errRetry:'沒有存到，請再試一次',errUnconfirmed:'沒有確認到已儲存；請重新整理頁面，檢查這一項的狀態',
   boardIntro:'每個示範功能一張卡片。你核可或要求修改，Claude 依序移植並在這裡更新狀態。點卡片打開那個功能。',
   noItems:'沒有項目',expand:'展開',collapseCol:'收起',changeReq:'修改要求',demoError:'這個示範出錯了：{m}',mirrorBuilt:'用 {c} 建，起點 {b} {bc}；產品 {p}',mirrorStale:'起點太舊：沒有包含產品的 {p}',mirrorNoMeta:'沒有建置資訊（meta.json）',
-  stageNote:'面板只是示範模擬，不會動到真實資料。',dragCard:'點擊開啟 · 拖到另一欄可改變狀態',paneWidth:'面板寬度',fill:'填滿',split:'拖曳調整展示區寬度 · ←/→ 10 px，Shift 50 px · 雙擊：預設',prev:'上一個功能',next:'下一個功能',
+  stageNote:'面板只是示範模擬，不會動到真實資料。',dragCard:'點擊開啟 · 拖到另一欄可改變狀態',paneWidth:'面板寬度',fill:'填滿',split:'拖曳調整展示區寬度 · ←/→ 10 px，Shift 50 px · 雙擊：預設',focus:'專注預覽',focusTitle:'收起其他內容，讓展示區填滿視窗',unfocus:'還原',unfocusTitle:'重新顯示其他內容（Esc）',paneHeight:'面板高度',hsplit:'拖曳調整展示區高度 · ↑/↓ 10 px，Shift 50 px · 雙擊：預設',prev:'上一個功能',next:'下一個功能',
   st:{suspended:'暫停',archived:'已封存',review:'待審',changes:'需修改',approved:'已核可',porting:'移植中',shipped:'已上線',verified:'已驗收'},
   help:{suspended:'較新的功能改到這個設計，Claude 先暫停它，備註寫了是哪個。按『封存』結案，或按『需要修改』讓它繼續',archived:'你封存了：留作紀錄，不再追蹤（按『需要修改』可重開）',review:'新的或剛改過的示範，等你看',changes:'你要求修改，Claude 依備註改示範後會送回待審',approved:'你核可了，排隊等移植到應用程式',porting:'Claude 正在移植到應用程式',shipped:'已在應用程式上線，等你在應用程式驗收',verified:'你在應用程式驗收過了，不再追蹤（按『需要修改』可重開）'}},
  'zh-CN':{lang:'语言',auto:'自动',viewGroup:'视图',views:{feat:'功能',board:'审阅看板'},themeGroup:'主题',themes:{'':'系统',light:'浅色',dark:'深色'},
@@ -366,7 +400,7 @@ const STR={
   errReadOnly:'你没有修改审阅状态的权限，只能查看',errQuota:'审阅数据已满，无法再保存',errRetry:'没有保存成功，请再试一次',errUnconfirmed:'没有确认到已保存；请刷新页面，检查这一项的状态',
   boardIntro:'每个演示功能一张卡片。你批准或要求修改，Claude 依次移植并在这里更新状态。点卡片打开那个功能。',
   noItems:'没有项目',expand:'展开',collapseCol:'收起',changeReq:'修改要求',demoError:'这个演示出错了：{m}',mirrorBuilt:'用 {c} 构建，起点 {b} {bc}；产品 {p}',mirrorStale:'起点太旧：没有包含产品的 {p}',mirrorNoMeta:'没有构建信息（meta.json）',
-  stageNote:'面板只是演示模拟，不会改动真实数据。',dragCard:'点击打开 · 拖到另一栏可改变状态',paneWidth:'面板宽度',fill:'填满',split:'拖动调整展示区宽度 · ←/→ 10 px，Shift 50 px · 双击：默认',prev:'上一个功能',next:'下一个功能',
+  stageNote:'面板只是演示模拟，不会改动真实数据。',dragCard:'点击打开 · 拖到另一栏可改变状态',paneWidth:'面板宽度',fill:'填满',split:'拖动调整展示区宽度 · ←/→ 10 px，Shift 50 px · 双击：默认',focus:'专注预览',focusTitle:'收起其他内容，让展示区填满窗口',unfocus:'还原',unfocusTitle:'重新显示其他内容（Esc）',paneHeight:'面板高度',hsplit:'拖动调整展示区高度 · ↑/↓ 10 px，Shift 50 px · 双击：默认',prev:'上一个功能',next:'下一个功能',
   st:{suspended:'暂停',archived:'已归档',review:'待审',changes:'需修改',approved:'已批准',porting:'移植中',shipped:'已上线',verified:'已验收'},
   help:{suspended:'较新的功能改到这个设计，Claude 先暂停了它，备注写了是哪个。点“归档”结案，或点“需要修改”让它继续',archived:'你归档了：留作记录，不再跟踪（点“需要修改”可重新打开）',review:'新的或刚改过的演示，等你看',changes:'你要求修改，Claude 按备注改演示后会送回待审',approved:'你批准了，排队等待移植到应用',porting:'Claude 正在移植到应用',shipped:'已在应用上线，等你在应用里验收',verified:'你在应用里验收过了，不再跟踪（点“需要修改”可重新打开）'}},
  ja:{lang:'言語',auto:'自動',viewGroup:'表示',views:{feat:'機能',board:'レビューボード'},themeGroup:'テーマ',themes:{'':'システム',light:'ライト',dark:'ダーク'},
@@ -385,7 +419,7 @@ const STR={
   errReadOnly:'レビュー状況を変更する権限がありません（閲覧のみ）',errQuota:'レビューデータが上限に達し、保存できません',errRetry:'保存できませんでした。もう一度お試しください',errUnconfirmed:'保存を確認できませんでした。ページを再読み込みして、この項目の状況を確かめてください',
   boardIntro:'デモ機能ごとに 1 枚のカードです。承認または修正を依頼すると、Claude が順に移植し、ここで状況を更新します。カードを押すとその機能を開きます。',
   noItems:'項目なし',expand:'展開',collapseCol:'閉じる',changeReq:'修正依頼',demoError:'このデモでエラーが発生しました：{m}',mirrorBuilt:'{c} からビルド、ベース {b} {bc}、製品 {p}',mirrorStale:'古いベース：製品の {p} を含んでいません',mirrorNoMeta:'ビルド情報なし（meta.json）',
-  stageNote:'パネルはデモ用の再現で、実データには触れません。',dragCard:'クリックで開く · 別の列へドラッグで状態を変更',paneWidth:'パネル幅',fill:'全幅',split:'ドラッグで表示領域の幅を調整 · ←/→ 10 px、Shift 50 px · ダブルクリック：既定',prev:'前の機能',next:'次の機能',
+  stageNote:'パネルはデモ用の再現で、実データには触れません。',dragCard:'クリックで開く · 別の列へドラッグで状態を変更',paneWidth:'パネル幅',fill:'全幅',split:'ドラッグで表示領域の幅を調整 · ←/→ 10 px、Shift 50 px · ダブルクリック：既定',focus:'プレビューに集中',focusTitle:'ほかの内容をしまい、デモをウィンドウいっぱいに表示',unfocus:'元に戻す',unfocusTitle:'ほかの内容を再表示（Esc）',paneHeight:'パネルの高さ',hsplit:'ドラッグで表示領域の高さを調整 · ↑/↓ 10 px、Shift 50 px · ダブルクリック：既定',prev:'前の機能',next:'次の機能',
   st:{suspended:'一時停止',archived:'アーカイブ済み',review:'レビュー待ち',changes:'要修正',approved:'承認済み',porting:'移植中',shipped:'リリース済み',verified:'検収済み'},
   help:{suspended:'新しい機能がこの設計を変えるため、Claude が一時停止しました（どれかはメモ参照）。「アーカイブ」で終えるか、「修正を依頼」で続けてください',archived:'アーカイブ済み：記録として残し、追跡しません（「修正を依頼」で再開）',review:'新規または直したデモ。確認をお待ちしています',changes:'修正を依頼済み。Claude がメモに沿ってデモを直し、レビュー待ちに戻します',approved:'承認済み。アプリへの移植待ち',porting:'Claude がアプリへ移植中',shipped:'アプリでリリース済み。アプリでの検収待ち',verified:'アプリで検収済み。追跡終了（「修正を依頼」で再開）'}},
 };
@@ -432,17 +466,18 @@ const CTX={onKey,onCleanup,later,toast,setPanelTop,I,H,esc,$,$$,mod,RM,panel:PN,
 /* the demo pane's width: a preset button, or any width dragged on the splitter; the row always shows the pane's real width */
 function renderPaneWidths(){const el=$('#paneW');el.hidden=false;
   const cur=store.get('pane',0);
-  el.innerHTML=(BOARD.paneWidths.length?`<span>${esc(t('paneWidth'))}</span><div class="seg">${[...BOARD.paneWidths,0].map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===cur}">${w?w+' px':esc(t('fill'))}</button>`).join('')}</div>`:'')+`<span class="pnow" id="pnNow"></span>`;
-  const sp=$('#split');sp.setAttribute('aria-label',t('paneWidth'));sp.title=t('split');
+  el.innerHTML=(BOARD.paneWidths.length?`<span>${esc(t('paneWidth'))}</span><div class="seg">${[...BOARD.paneWidths,0].map(w=>`<button type="button" data-w="${w}" aria-pressed="${w===cur}">${w?w+' px':esc(t('fill'))}</button>`).join('')}</div>`:'')+`<span class="pnow" id="pnNow"></span><button type="button" class="btn" id="focusOn" title="${esc(t('focusTitle'))}">${I('focus')}${esc(t('focus'))}</button>`;
+  $('#focusOn').onclick=()=>setFocus(true);
+  const sp=$('#split');sp.setAttribute('aria-label',t('paneWidth'));sp.title=t('split');const hs=$('#hsplit');hs.setAttribute('aria-label',t('paneHeight'));hs.title=t('hsplit');buildBar();
   applyPane(cur)}
 const PANE_MIN=280;
 function paneMax(){const lay=$('#featView').getBoundingClientRect();return Math.max(PANE_MIN,Math.floor(lay.width-250-14*3-10-240))}
 function applyPane(w){const lay=$('#featView');const st=$('.stage');if(w){w=Math.round(Math.min(Math.max(w,PANE_MIN),paneMax()));lay.style.setProperty('--pane',w+'px');st.style.maxWidth=w+'px'}else{lay.style.removeProperty('--pane');st.style.maxWidth=''}
-  $$('#paneW button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===w)));store.set('pane',w);showPaneW()}
-function showPaneW(){const pn=$('#pn'),sp=$('#split');if(!pn||!sp)return;const w=Math.round(pn.getBoundingClientRect().width);$('#splitW').textContent=w+' px';const n=$('#pnNow');if(n)n.textContent=w+' px';
+  $$('#paneW [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===w)));store.set('pane',w);showPaneW()}
+function showPaneW(){const pn=$('#pn'),sp=$('#split');if(!pn||!sp)return;const w=pn.offsetWidth,h=pn.offsetHeight;$('#hsplitH').textContent=h+' px';$('#hsplit').setAttribute('aria-valuenow',String(h));$('#splitW').textContent=w+' px';const n=$('#pnNow');if(n)n.textContent=w+' × '+h+' px';
   sp.setAttribute('aria-valuenow',String(w));sp.setAttribute('aria-valuemin',String(PANE_MIN));sp.setAttribute('aria-valuemax',String(paneMax()));
   /* the splitter starts where the pane does, below the width row */
-  $('#featView').style.setProperty('--splitTop',(pn.getBoundingClientRect().top-$('.stage').getBoundingClientRect().top)+'px')}
+  $('#featView').style.setProperty('--splitTop',(pn.offsetTop-$('.stage').offsetTop)+'px')}
 new ResizeObserver(showPaneW).observe($('#pn'));
 {const sp=$('#split');let drag=null;
   sp.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();sp.setPointerCapture(e.pointerId);drag={x:e.clientX,w:$('#pn').getBoundingClientRect().width};sp.classList.add('drag');document.body.classList.add('resizing')});
@@ -456,6 +491,52 @@ new ResizeObserver(showPaneW).observe($('#pn'));
     if(n!=null){e.preventDefault();applyPane(n)}});
   addEventListener('resize',()=>{const w=store.get('pane',0);if(w)applyPane(w);else showPaneW()})}
 $('#paneW').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)applyPane(+b.dataset.w)});
+/* the pane's height: 0 = the default */
+const PANE_HMIN=280,PANE_HMAX=3000;
+function applyPaneH(h){h=h?Math.round(Math.min(Math.max(h,PANE_HMIN),PANE_HMAX)):0;const s=$('#featView').style;if(h)s.setProperty('--pnh',h+'px');else s.removeProperty('--pnh');store.set('paneH',h);showPaneW()}
+{const hs=$('#hsplit');let drag=null;hs.setAttribute('aria-valuemin',String(PANE_HMIN));hs.setAttribute('aria-valuemax',String(PANE_HMAX));
+  hs.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();hs.setPointerCapture(e.pointerId);drag={y:e.clientY,h:PN.offsetHeight};hs.classList.add('drag');document.body.classList.add('resizing','rh')});
+  hs.addEventListener('pointermove',e=>{if(drag)applyPaneH(drag.h+e.clientY-drag.y)});
+  const end=()=>{if(!drag)return;drag=null;hs.classList.remove('drag');document.body.classList.remove('resizing','rh')};
+  hs.addEventListener('pointerup',end);hs.addEventListener('pointercancel',end);hs.addEventListener('lostpointercapture',end);
+  hs.addEventListener('dblclick',()=>applyPaneH(0));
+  hs.addEventListener('keydown',e=>{const h=PN.offsetHeight,d=e.shiftKey?50:10,n={ArrowDown:h+d,ArrowUp:h-d,Home:PANE_HMIN,Enter:0}[e.key];if(n==null)return;e.preventDefault();applyPaneH(n)});
+  applyPaneH(store.get('paneH',0))}
+
+/* ---------- focus: the preview alone, one window high, with one bar to review from ---------- */
+const FOCUS={on:store.get('focus',false),y:0,tok:0};
+const inFocus=()=>document.body.classList.contains('focus');
+function syncFocus(){document.body.classList.toggle('focus',FOCUS.on&&RV.view==='feat');showPaneW()}
+function setFocus(on){if(on===FOCUS.on)return;FOCUS.on=on;store.set('focus',on);const tok=++FOCUS.tok;
+  const go=()=>{if(tok!==FOCUS.tok)return;const a=PN.getBoundingClientRect(),y=scrollY;moveDraft(on);syncFocus();if(on){FOCUS.y=y;scrollTo(0,0)}else scrollTo(0,FOCUS.y);
+    (on?$('#focusOff'):$('#focusOn')).focus({preventScroll:true});if(RM.matches)return;
+    const b=PN.getBoundingClientRect();PN.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:200,easing:'ease-out'});
+    (on?[$('#fbar')]:rest()).forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}))};
+  const rest=()=>['.top','.idxcol','.cap','.split','#paneW','#hsplit','#stageNote'].map(s=>$(s));
+  if(RM.matches)return go();
+  const out=(on?rest():[$('#fbar')]).map(x=>x.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-in',fill:'forwards'}));
+  setTimeout(()=>{go();out.forEach(x=>x.cancel())},110)}
+/* a change request being typed moves along with the reviewer */
+function moveDraft(on){const ta=$('#rvTa'),fa=$('#fTa');if(!ta)return;const open=RV.formOpen;if(on)fa.value=ta.value;else ta.value=fa.value;
+  setShut($('#fForm'),!(on&&open));$('.fchg').setAttribute('aria-expanded',String(on&&open));setShut($('#rvForm'),!(!on&&open));$('.rvchg').setAttribute('aria-expanded',String(!on&&open))}
+function buildBar(){const b=$('#fbar');b.innerHTML=`<div class="fb"><button type="button" class="fnav" data-d="-1" title="${esc(t('prev'))}" aria-label="${esc(t('prev'))}">${I('chevL')}</button><span class="ft"></span><button type="button" class="fnav" data-d="1" title="${esc(t('next'))}" aria-label="${esc(t('next'))}">${I('chevR')}</button><span class="fcur"></span><span class="ferr" role="status"></span><span class="sp"></span><button type="button" class="btn pri fok">${I('check')}<span></span></button><button type="button" class="btn fchg" aria-expanded="false" aria-controls="fForm">${I('pencil')}${esc(t('reqChanges'))}</button><button type="button" class="btn" id="focusOff" title="${esc(t('unfocusTitle'))}">${I('unfocus')}${esc(t('unfocus'))}</button></div>
+   <div class="rvx rvform shut" id="fForm" inert><div><label class="small muted" for="fTa">${esc(t('whatChange'))}</label><textarea id="fTa" placeholder="${esc(t('placeholder'))}" spellcheck="false"></textarea><div class="row"><button type="button" class="btn pri fsend">${I('send')}${esc(t('send'))}</button><button type="button" class="btn fcancel">${esc(t('cancel'))}</button><span class="small muted">${t('sendHint',{k1:'<kbd>Ctrl</kbd>+<kbd>Enter</kbd>',k2:'<kbd>Esc</kbd>'})}</span></div></div></div>`;
+  $$('.fnav',b).forEach(x=>x.onclick=()=>{const f=F[F.findIndex(f=>f.id===curId)+ +x.dataset.d];if(f)select(f.id)});
+  $('#focusOff').onclick=()=>setFocus(false);
+  $('.fok',b).onclick=()=>$('.rvok').click();
+  $('.fchg',b).onclick=()=>RV.formOpen?barForm(false,true):openForm();
+  $('.fcancel',b).onclick=()=>barForm(false,true);$('.fsend',b).onclick=barSend;
+  $('#fTa').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();barForm(false,true)}else if(e.key==='Enter'&&mod(e)){e.preventDefault();barSend()}}}
+function barForm(open,refocus){RV.formOpen=open;setShut($('#fForm'),!open);$('.fchg').setAttribute('aria-expanded',String(open));$('.ferr').textContent='';
+  if(open){const ta=$('#fTa'),d=RV.docs[curId];if(!ta.value&&d&&d.status==='changes'&&d.note)ta.value=d.note;ta.focus({preventScroll:true})}else if(refocus)$('.fchg').focus()}
+async function barSend(){const ta=$('#fTa'),note=ta.value.trim(),id=curId;if(!note){$('.ferr').textContent=t('writeSomething');ta.focus();return}
+  if(await writeStatus(id,'changes',note)&&curId===id){ta.value='';barForm(false,true)}}
+/* the bar mirrors the review block in the caption */
+function updateBar(){const b=$('#fbar'),f=F.find(x=>x.id===curId);if(!f||!b.firstChild)return;const i=F.indexOf(f),s=statusOf(f.id),ok=$('.rvok'),fo=$('.fok',b);
+  $('.ft',b).textContent=f.title;$('.ft',b).title=f.title;$$('.fnav',b).forEach(x=>x.disabled=!F[i+ +x.dataset.d]);
+  const c=$('.fcur',b),p=$('.rvp',c);if(!p||p.dataset.rs!==s||c.dataset.id!==f.id){c.innerHTML=pill(s,p&&c.dataset.id===f.id?'bump':'');c.dataset.id=f.id}
+  fo.disabled=ok.disabled;fo.title=ok.title;fo.lastChild.textContent=ok.lastChild.textContent;showBtn(fo,!TAIL.includes(s));$('.fchg',b).disabled=$('.rvchg').disabled;
+  $('.ferr',b).classList.toggle('info',RV.mode==='off');$('.ferr',b).textContent=RV.mode==='off'?t('offShort'):RV.mode==='error'?t('errorShort'):RV.writeErr||''}
 
 /* =====================================================================
    FEATURES — one feat({...}) per functional point under review.
@@ -602,11 +683,11 @@ function bindReview(){
   lb.onclick=()=>{const o=lb.getAttribute('aria-expanded')!=='true';lb.setAttribute('aria-expanded',String(o));setShut($('#rvLeg',rv),!o);store.set('rvLegend',o);if(o)later(210,()=>$('#rvLeg',rv).scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'}))};
   rv.addEventListener('click',e=>{const b=e.target.closest('.rvmore');if(!b)return;RV.histOpen=!RV.histOpen;const o=$('.rvolder',rv);setShut(o,!RV.histOpen);b.setAttribute('aria-expanded',String(RV.histOpen));b.firstChild.textContent=RV.histOpen?t('collapse'):t('showAll',{n:b.dataset.n});if(RV.histOpen)later(210,()=>o.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'}))});
 }
-function openForm(){const rv=$('#rv');if(!rv||$('.rvchg',rv).disabled)return;RV.formOpen=true;const ta=$('#rvTa',rv),d=RV.docs[curId];
+function openForm(){const rv=$('#rv');if(!rv||$('.rvchg',rv).disabled)return;if(inFocus())return barForm(true);RV.formOpen=true;const ta=$('#rvTa',rv),d=RV.docs[curId];
   if(!ta.value&&d&&d.status==='changes'&&d.note)ta.value=d.note;$('.err',rv).textContent='';
   const f=$('#rvForm',rv);setShut(f,false);$('.rvchg',rv).setAttribute('aria-expanded','true');ta.focus({preventScroll:true});
   later(210,()=>f.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'}))}
-function closeForm(refocus){const rv=$('#rv');if(!rv)return;RV.formOpen=false;setShut($('#rvForm',rv),true);$('.rvchg',rv).setAttribute('aria-expanded','false');if(refocus)$('.rvchg',rv).focus()}
+function closeForm(refocus){const rv=$('#rv');if(!rv)return;if(inFocus())return barForm(false,refocus);RV.formOpen=false;setShut($('#rvForm',rv),true);$('.rvchg',rv).setAttribute('aria-expanded','false');if(refocus)$('.rvchg',rv).focus()}
 async function sendForm(){const rv=$('#rv');if(!rv)return;const ta=$('#rvTa',rv),note=ta.value.trim();
   if(!note){$('.err',rv).textContent=t('writeSomething');ta.focus();return}
   const ok=await writeStatus(curId,'changes',note);if(ok&&$('#rv')===rv){ta.value='';closeForm(true)}}
@@ -644,6 +725,7 @@ function updateReview(){
   if(h.dataset.sig!==sig){h.dataset.sig=sig;const head=`<div class="small muted" style="font-weight:600;margin-bottom:2px">${esc(t('history'))}</div>`;
     if(!ch.length)h.innerHTML=head+`<div class="none">${esc(t('noHistory'))}</div>`;
     else h.innerHTML=head+item(ch[0])+(ch.length>1?`<div class="rvx rvolder${RV.histOpen?'':' shut'}"${RV.histOpen?'':' inert'}><div>${ch.slice(1).map(item).join('')}</div></div><button type="button" class="rvlink rvmore" data-n="${ch.length}" aria-expanded="${RV.histOpen}">${esc(RV.histOpen?t('collapse'):t('showAll',{n:ch.length}))}${I('chevD')}</button>`:'')}
+  updateBar();
 }
 /* a review button that leaves or returns shrinks / grows in place */
 function showBtn(b,show){if(b.dataset.gone===undefined){b.dataset.gone=show?'':'1';b.hidden=!show;return}const hid=b.dataset.gone==='1';if(show===!hid)return;b.getAnimations().forEach(a=>a.cancel());
@@ -699,7 +781,7 @@ function showView(v,o={}){
   $$('#viewSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
   if(!o.keepHash){try{history.replaceState(null,'',v==='board'?'#board':'#'+curId)}catch(_){}}
   if(v===RV.view&&!o.instant)return;
-  RV.view=v;if(v==='board')renderBoard();
+  RV.view=v;if(v==='board')renderBoard();syncFocus();
   const inEl=v==='board'?bv:fv,outEl=v==='board'?fv:bv,dir=v==='board'?1:-1,tok=++viewTok;
   [fv,bv].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));
   if(o.instant||RM.matches||outEl.hidden){outEl.hidden=true;inEl.hidden=false;if(!o.instant&&!RM.matches)inEl.animate([{opacity:0,transform:`translateX(${24*dir}px)`},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'});return}
@@ -733,13 +815,16 @@ function select(id,noHash){
   const i=F.indexOf(f),prev=F[i-1],next=F[i+1];
   const cap=$('#cap');cap.innerHTML=`<div class="capc swap">${stageChip(f)}<h2>${esc(f.title)}</h2><p class="sub">${esc(f.sub||'')}</p><h4>${esc(t('tryIt'))}</h4><ul>${(f.try||[]).map(x=>`<li>${x}</li>`).join('')}</ul><h4>${esc(t('expect'))}</h4><p>${f.expect||''}</p><p class="follow">${f.follow||''}</p>${reviewShell()}</div><div class="capnav">${prev?`<button type="button" data-id="${esc(prev.id)}" aria-label="${esc(t('prev'))}">${I('chevL')}<span>${esc(prev.title)}</span></button>`:'<span></span>'}${next?`<button type="button" data-id="${esc(next.id)}" aria-label="${esc(t('next'))}"><span>${esc(next.title)}</span>${I('chevR')}</button>`:''}</div>`;
   $$('.capnav [data-id]',cap).forEach(b=>b.onclick=()=>select(b.dataset.id));
+  $('#fTa').value='';setShut($('#fForm'),true);$('.fchg').setAttribute('aria-expanded','false');
   bindReview();updateReview();
   setPanelTop('');
   BODY.innerHTML='';BODY.scrollTop=0;const fv=document.createElement('div');fv.className='fv swap';BODY.appendChild(fv);
   try{f.render(fv,CTX)}catch(err){fv.innerHTML=`<div class="hint">${I('alert')}<span>${esc(t('demoError',{m:err.message}))}</span></div>`;console.error(err)}
   if(!noHash&&RV.view==='feat'){try{history.replaceState(null,'','#'+f.id)}catch(_){}}
 }
-document.addEventListener('keydown',e=>{for(const h of keyHandlers){if(h(e))return}});
+document.addEventListener('keydown',e=>{for(const h of keyHandlers){if(h(e))return}
+  /* Esc inside the demo belongs to the demo */
+  if(e.key==='Escape'&&inFocus()&&!e.defaultPrevented&&!PN.contains(e.target))setFocus(false)});
 
 /* chrome text: rebuilt when the language changes */
 function renderChrome(){
@@ -796,5 +881,5 @@ applyTheme(THEME.cur);renderChrome();buildIndex();
 {const h=decodeURIComponent(location.hash.slice(1));
  select(F.some(f=>f.id===h)?h:(BOARD.defaultFeature||(F[0]&&F[0].id)),true);
  if(h==='board')showView('board',{instant:true,keepHash:true});
- refreshAll();initReview();}
+ syncFocus();refreshAll();initReview();}
 </script>
