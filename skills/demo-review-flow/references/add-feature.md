@@ -17,6 +17,8 @@ the product's own; the `feat()` entry only frames the build in an iframe. §1, �
 
 ## 1. Reference first
 
+**This app is the first reference.** Find what it already has of the same kind (how a new item is created, how a name is edited, how something opens), operate it, take pictures while it unfolds, and copy the way it does it: shape, place, fields, buttons, motion. Go outside only for what it has no pattern for. A demo that invented its own input for a new item was sent back three times while the same app already had one for three other kinds of item.
+
 Before drawing anything, look up how the apps the user already knows do it. The project config lists them per area; if the area is new, pick the two most familiar apps for that job (an editor → the user's main notes/docs app; find → browsers, VS Code; table borders → Word, Google Docs) and add them to the config.
 
 Record, for the reference app:
